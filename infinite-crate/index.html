@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinite Crate</title>
+<meta name="description" content="A record shop you dig through. Tell Digby what you want and he presses it.">
+<style>
+  /* Self-contained on purpose: no fonts, scripts or images to upload.
+     Colours lifted from the shop itself so the page and the app match. */
+  :root{
+    --wall:#33232c; --wall2:#4a3340;
+    --wood:#8a5a34; --wood2:#6e4526; --wood3:#4e2f19; --wood4:#35200f;
+    --paper:#e8e0cc; --ink:#241a22;
+    --gold:#f0c04a; --teal:#5ec8c0; --dim:#9c8468;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:40px 20px 80px;
+    background:var(--wall); color:var(--paper);
+    font:16px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto}
+
+  h1{
+    font-size:30px; letter-spacing:.18em; text-transform:uppercase;
+    margin:0 0 6px; font-weight:400; color:var(--paper);
+  }
+  .tag{color:var(--teal); margin:0 0 34px; font-size:14px}
+
+  .card{
+    background:var(--wall2); border:3px solid #000;
+    box-shadow:8px 8px 0 #00000088; padding:22px 24px; margin:0 0 26px;
+  }
+  .card.wood{
+    background:repeating-linear-gradient(90deg,
+      var(--wood2) 0 36px, var(--wood3) 36px 39px);
+  }
+
+  h2{
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--dim); margin:0 0 14px; font-weight:400;
+  }
+
+  a.get{
+    display:block; text-align:center; text-decoration:none;
+    background:var(--gold); color:var(--ink);
+    border:3px solid #000; box-shadow:6px 6px 0 #00000088;
+    padding:20px; font-size:22px; letter-spacing:.2em; text-transform:uppercase;
+  }
+  a.get:hover{transform:translate(2px,2px); box-shadow:4px 4px 0 #00000088}
+  a.get small{display:block; font-size:11px; letter-spacing:.12em; opacity:.7; margin-top:6px}
+
+  ul{margin:0; padding-left:20px}
+  li{margin:0 0 7px}
+  li b{color:var(--gold); font-weight:400}
+
+  code{
+    display:block; background:#1b1218; color:var(--teal);
+    border:2px solid #000; padding:12px 14px; margin:12px 0;
+    font-size:13px; overflow-x:auto; white-space:pre;
+  }
+  .note{color:var(--dim); font-size:13px; margin:10px 0 0}
+  .warn{color:var(--gold)}
+  footer{color:var(--dim); font-size:12px; text-align:center; margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Infinite Crate</h1>
+  <p class="tag">A record shop you dig through. Tell Digby what you want,
+     and he presses it while you wait.</p>
+
+  <!-- Point href at wherever the zip ends up. If it sits beside this file,
+       "Infinite%20Crate.zip" is all it needs. -->
+  <a class="get" href="https://github.com/Gadbaruch/Hinkis/releases/download/infinite-crate-v0.1/InfiniteCrate.zip">
+    Download
+    <small>macOS · Apple Silicon · 123 MB</small>
+  </a>
+
+  <div class="card" style="margin-top:26px">
+    <h2>Before you start</h2>
+    <ul>
+      <li><b>Apple Silicon only.</b> M1 or newer. Intel Macs cannot run it.</li>
+      <li><b>macOS 13</b> or later.</li>
+      <li><b>About 8 GB free.</b> The app is small; the models it fetches are not.</li>
+    </ul>
+  </div>
+
+  <div class="card wood">
+    <h2>Opening it the first time</h2>
+    <p style="margin-top:0">This is a test build, so it isn&rsquo;t signed by a
+      registered Apple developer yet. macOS will refuse to open it and say it
+      can&rsquo;t be checked for malicious software. That&rsquo;s expected.</p>
+    <p>Quickest way through &mdash; paste this into Terminal and press return:</p>
+    <code>xattr -dr com.apple.quarantine "/Applications/Infinite Crate.app"</code>
+    <p class="note">After that it opens normally every time, with no warnings.</p>
+    <p class="note">Prefer not to touch Terminal? Double-click the app, let it be
+      blocked, then open <b>System Settings &rarr; Privacy &amp; Security</b>,
+      scroll to the bottom and click <b>Open Anyway</b>.
+      <span class="warn">On recent macOS the old right-click &rarr; Open trick
+      no longer works</span>, so it has to be one of these two.</p>
+  </div>
+
+  <div class="card">
+    <h2>First launch is slow</h2>
+    <p style="margin-top:0">It downloads about <b style="color:var(--gold)">6.9&nbsp;GB</b>
+      of models the first time you open it. That happens once. Every launch after
+      that is quick, and no account or sign-up is needed.</p>
+  </div>
+
+  <div class="card">
+    <h2>Where your records go</h2>
+    <p style="margin-top:0"><code style="display:inline;border:0;padding:0;background:none">~/Music/Infinite Crate</code>
+      &mdash; WAV files, with a small text file beside each one saying what it was
+      asked for. Drag them straight into your DAW.</p>
+  </div>
+
+  <footer>Something broken or strange? Tell me what you did and what you saw.</footer>
+
+</div>
+</body>
+</html>
