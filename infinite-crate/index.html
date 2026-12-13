@@ -15,7 +15,8 @@
 <style>
   /* Colours lifted from the shop itself so the page and the app match.
      No fonts and no scripts to fetch: the only things beside this file are
-     two screenshots and six MP3s, all in media/. */
+     two screenshots and five MP3s, all in media/. The install drawings are
+     inline SVG, so they cost no request and scale with the text. */
   :root{
     --wall:#33232c; --wall2:#4a3340;
     --wood:#8a5a34; --wood2:#6e4526; --wood3:#4e2f19; --wood4:#35200f;
@@ -135,6 +136,8 @@
   width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;
   background:var(--gold);color:#241a16;font-weight:700;font-size:18px}
 .steps>li b.h{display:block;font-size:17px;color:#fff;margin:0 0 5px}
+.stepart{display:block;width:100%;max-width:330px;margin:14px 0 2px;
+  border:2px solid #000;background:#241a22;shape-rendering:crispEdges}
 .steps .or{margin:14px 0 5px;color:var(--gold);font-weight:700;
   letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 /* Before/after: two ordinary record rows, labelled and tied together. */
@@ -181,22 +184,96 @@
     <ol class="steps">
       <li><b class="h">Drag it into Applications</b>
         Double-click the download to unzip it, then drag <b>Infinite&nbsp;Crate</b>
-        into your Applications folder.</li>
+        into your Applications folder.
+        <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a1t">
+  <title id="a1t">The app icon being dragged into the Applications folder</title>
+  <rect width="320" height="150" fill="#241a22"/>
+  <!-- the app icon: Digby's head, same as the one on the tab -->
+  <rect x="26" y="34" width="72" height="72" fill="#2b2027"/>
+  <rect x="58" y="40" width="8" height="8" fill="#f2577d"/>
+  <rect x="60" y="46" width="4" height="6" fill="#8e97a3"/>
+  <rect x="38" y="52" width="48" height="34" fill="#c3ccd6"/>
+  <rect x="34" y="58" width="6" height="18" fill="#f2577d"/>
+  <rect x="84" y="58" width="6" height="18" fill="#f2577d"/>
+  <rect x="44" y="58" width="36" height="16" fill="#1b2730"/>
+  <rect x="50" y="62" width="8" height="8" fill="#5ec8c0"/>
+  <rect x="66" y="62" width="8" height="8" fill="#5ec8c0"/>
+  <rect x="46" y="78" width="32" height="4" fill="#8e97a3"/>
+  <rect x="38" y="86" width="48" height="20" fill="#e8e0cc"/>
+  <text x="62" y="128" fill="#9c8468" font-size="11" text-anchor="middle">Infinite Crate</text>
+  <!-- the drag -->
+  <rect x="112" y="68" width="44" height="6" fill="#f0c04a"/>
+  <path d="M156 62 L174 71 L156 80 Z" fill="#f0c04a"/>
+  <!-- Applications -->
+  <rect x="192" y="40" width="40" height="8" fill="#8a5a34"/>
+  <rect x="192" y="46" width="104" height="60" fill="#8a5a34"/>
+  <rect x="200" y="54" width="88" height="44" fill="#6e4526"/>
+  <text x="244" y="88" fill="#f0c04a" font-size="30" text-anchor="middle">A</text>
+  <text x="244" y="128" fill="#9c8468" font-size="11" text-anchor="middle">Applications</text>
+</svg></li>
       <li><b class="h">Open it once and let it be refused</b>
         Double-click the app. macOS puts up a panel saying it cannot be opened.
         Click <b>Done</b>. <span class="warn">Do not click Move&nbsp;to&nbsp;Trash</span>
-        &mdash; that deletes it and you start again.</li>
+        &mdash; that deletes it and you start again.
+        <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a2t">
+  <title id="a2t">The macOS panel refusing to open the app, with Done to the right of Move to Trash</title>
+  <rect width="320" height="150" fill="#241a22"/>
+  <rect x="54" y="14" width="212" height="122" fill="#e8e0cc"/>
+  <rect x="54" y="14" width="212" height="4" fill="#bdb49c"/>
+  <!-- the stop glyph -->
+  <rect x="148" y="28" width="24" height="24" fill="#d2443f"/>
+  <rect x="158" y="33" width="4" height="11" fill="#e8e0cc"/>
+  <rect x="158" y="46" width="4" height="4" fill="#e8e0cc"/>
+  <!-- the words it says, as bars -->
+  <rect x="76" y="64" width="168" height="6" fill="#9c8468"/>
+  <rect x="76" y="76" width="134" height="6" fill="#bdb49c"/>
+  <rect x="76" y="86" width="150" height="6" fill="#bdb49c"/>
+  <!-- the two buttons -->
+  <rect x="70" y="104" width="94" height="22" fill="#cdc3ad"/>
+  <text x="117" y="119" fill="#7d7466" font-size="10" text-anchor="middle">Move to Trash</text>
+  <!-- struck through, not decorated: a bare marker beside it reads as a plus -->
+  <path d="M74 106 L160 124 M160 106 L74 124" stroke="#d2443f" stroke-width="3"
+        fill="none" opacity=".95"/>
+  <rect x="186" y="100" width="68" height="30" fill="#f0c04a"/>
+  <rect x="190" y="104" width="60" height="22" fill="#ffc93c"/>
+  <text x="220" y="120" fill="#241a22" font-size="12" text-anchor="middle">Done</text>
+</svg></li>
       <li><b class="h">Let it through</b>
         <div class="or">No Terminal needed</div>
         Open <b>System Settings &rarr; Privacy &amp; Security</b> and scroll down
         to <b>Security</b>. There is a line saying Infinite Crate was blocked,
         with an <b>Open Anyway</b> button beside it. Click that, then confirm
         with <b>Open Anyway</b> once more.
+        <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a3t">
+  <title id="a3t">System Settings, Privacy and Security, showing the Open Anyway button</title>
+  <rect width="320" height="150" fill="#241a22"/>
+  <rect x="16" y="12" width="288" height="126" fill="#3a2c33"/>
+  <rect x="16" y="12" width="288" height="14" fill="#4a3340"/>
+  <!-- sidebar -->
+  <rect x="16" y="26" width="80" height="112" fill="#2b2027"/>
+  <rect x="26" y="38" width="48" height="5" fill="#6b5a62"/>
+  <rect x="26" y="50" width="56" height="5" fill="#6b5a62"/>
+  <rect x="22" y="60" width="68" height="14" fill="#4a3340"/>
+  <rect x="26" y="64" width="60" height="5" fill="#f0c04a"/>
+  <rect x="26" y="82" width="44" height="5" fill="#6b5a62"/>
+  <!-- the Security block -->
+  <text x="108" y="44" fill="#9c8468" font-size="11">Security</text>
+  <rect x="108" y="54" width="182" height="60" fill="#4a3340"/>
+  <rect x="118" y="64" width="112" height="5" fill="#cfc4ab"/>
+  <rect x="118" y="74" width="84" height="5" fill="#8c7b84"/>
+  <!-- the button sits in the row, where macOS puts it; the arrow stops short
+       of it so it cannot sit on top of the first letter -->
+  <path d="M120 86 L136 94 L120 102 Z" fill="#f0c04a"/>
+  <rect x="144" y="84" width="134" height="22" fill="#f0c04a"/>
+  <text x="211" y="99" fill="#241a22" font-size="12" text-anchor="middle">Open Anyway</text>
+</svg>
         <div class="or">Or, if you prefer one line</div>
         <code>xattr -dr com.apple.quarantine "/Applications/Infinite Crate.app"</code>
       </li>
     </ol>
-    <p class="note">After that it opens normally every time, with no warnings.
+    <p class="note">The three pictures above are drawings of those panels,
+      not screenshots &mdash; yours will look like your own macOS.
+      After that it opens normally every time, with no warnings.
       <span class="warn">The old right-click &rarr; Open trick stopped working
       in macOS&nbsp;15</span>, so it has to be one of the two routes above.</p>
   </div>
