@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Infinite Crate</title>
-<meta name="description" content="Type what you want to hear and get an original sample back about ten seconds later. Runs on your own Mac — no subscription, no credits, no sign-up.">
+<title>Infinite Crate (beta)</title>
+<meta name="description" content="Public beta. Type what you want to hear and get an original sample back about ten seconds later. Runs on your own Mac — no subscription, no credits, no sign-up.">
 <!-- Digby's own head, off the app icon. The 32 and 64 are nearest-neighbour
      cuts of the 512, which lands on whole pixels because the icon is drawn on
      a 32-pixel grid: anything else turns him to porridge in a tab. -->
@@ -134,6 +134,13 @@
 .steps>li b.h{display:block;font-size:17px;color:#fff;margin:0 0 5px}
 .free p.sub{margin:0 0 14px;color:var(--teal);font-size:14px}
 /* One line, large, because it is the whole pitch. */
+/* Said plainly rather than hidden in the small print: the build is unsigned
+   and unfinished, and someone should know that before the download. */
+.beta{display:inline-block;vertical-align:middle;background:var(--teal);
+  color:#17282a;font-size:12px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;padding:4px 9px;margin-left:10px;
+  position:relative;top:-4px}
+p.beta-note{margin:22px 0 26px}
 .pitch{font-size:24px;font-weight:700;color:var(--gold);margin:30px 0 12px;
   letter-spacing:-.01em;text-wrap:balance}
 .facts{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 26px;padding:0}
@@ -194,7 +201,7 @@ code.inline{display:inline;border:0;padding:0;background:none;color:var(--teal)}
 
 <div class="wrap">
 
-  <h1>Infinite Crate</h1>
+  <h1>Infinite Crate <span class="beta">Beta</span></h1>
   <p class="tag">Type what you want to hear &mdash; a funk drum break, an
     upright bass line, some unidentifiable alien noise &mdash; and get an
     original sample back about ten seconds later. It runs on your own Mac.</p>
@@ -225,6 +232,9 @@ code.inline{display:inline;border:0;padding:0;background:none;color:var(--teal)}
     Download
     <small>macOS &middot; Apple Silicon &middot; 123 MB</small>
   </a>
+  <p class="hint beta-note">This is an early beta, and it behaves like one:
+    unsigned, rough in places, and still changing. If something breaks or
+    sounds wrong, tell me &mdash; that is what this build is for.</p>
 
   <!-- Open, because someone who hits the refusal without having read this
        concludes the app is broken and never comes back. -->
