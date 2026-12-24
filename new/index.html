@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>גד ברוך חינקיס, מפיק מוזיקלי</title>
-<meta name="claude:search" content="Draft homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has his photo in front of giant letters drawn by the sound, a player with clips from records he produced, a fader that strips each song to the voice and builds it back to the mix, and recommendations. Below: bio, services, history, discography and contact.">
+<meta name="claude:search" content="Draft homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has a black and white photo of him in headphones and sunglasses in front of giant letters drawn by the sound, a player with clips from records he produced, a fader that strips each song to the voice and builds it back to the mix, and recommendations. Below: bio, services, history, discography and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="הפקה מוזיקלית, ביטים, כתיבת שירים וליווי ראפרים באולפן ועל הבמה. מהרעיון ועד המיקס הסופי.">
@@ -33,8 +33,10 @@ header a:hover,footer a:hover{text-decoration:underline}
 #lang{margin-inline-start:auto}
 .stage{grid-column:2;grid-row:1/-1;position:relative;overflow:clip}
 canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage img{position:absolute;left:2%;bottom:0;height:74%;width:auto;max-width:none;filter:grayscale(calc(1 - var(--v))) contrast(calc(1.5 - var(--v)*.5))}
-.stage small{position:absolute;right:0;bottom:0;background:var(--g);padding:3px 10px}
+.me{position:absolute;left:0;bottom:0;height:71%;aspect-ratio:1662/1516}
+.me *{position:absolute;inset:0;width:100%;height:100%}
+.me i{background:var(--g);-webkit-mask:url(media/gad-shape.webp) 0 0/100% 100%;mask:url(media/gad-shape.webp) 0 0/100% 100%}
+html[lang=en] .top{direction:rtl}html[lang=en] .top>*{direction:ltr}html[lang=en] :is(header,.who,.box){padding-left:0;padding-right:var(--x)}
 .who{padding-inline-start:var(--x)}
 h1{font-size:clamp(38px,4.5vw,76px);line-height:.95;letter-spacing:-.04em}
 .who p{font-size:clamp(17px,1.45vw,22px);line-height:1.3;margin-top:10px;max-width:30em}
@@ -97,7 +99,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
 
 @media(max-width:760px){
 .top{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
-header{padding-inline-end:var(--x);order:0}.stage{order:1;height:36svh;min-height:250px}.stage img{height:80%;left:3%}
+header{padding-inline-end:var(--x);order:0}html[lang=en] :is(header,.who,.box){padding-left:var(--x)}.stage{order:1;height:36svh;min-height:250px}.me{height:84%}
 .who{order:2;padding:12px var(--x) 0}.who p{margin-top:6px}.box{order:3;padding:12px var(--x) 0}
 #picks{gap:4px}#picks [aria-current=true]::after{inset:-2px;border-width:3px}
 .now{margin-top:8px}.fade{margin-top:4px}
@@ -117,7 +119,7 @@ figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height
     <a href="#send"><span class="he">קשר</span><span class="en">Contact</span></a>
     <button id="lang" type="button"><span class="he" lang="en">EN</span><span class="en" lang="he">עב</span></button>
   </header>
-  <div class="stage"><canvas id="mark" role="img" aria-label="גד"></canvas><img src="media/gad.webp" alt="Gad Baruch Hinkis"><small dir="ltr">Photo: Tsofit Barbi</small></div>
+  <div class="stage"><canvas id="mark" role="img" aria-label="גד"></canvas><div class="me"><i></i><img src="media/gad.webp" alt="Gad Baruch Hinkis"><canvas id="lens" aria-hidden="true"></canvas></div></div>
   <div class="who">
     <h1><span class="he">גד ברוך חינקיס</span><span class="en">Gad Baruch Hinkis</span></h1>
     <p><span class="he">מפיק מוזיקלי. ביטים, כתיבה וליווי ראפרים, מהרעיון ועד המיקס הסופי.</span><span class="en">Music producer. Beats, songwriting and coaching for rappers, from the idea to the final mix.</span></p>
@@ -306,6 +308,20 @@ function draw(t){
     }
     g.stroke();
   }
+  lenses();
+}
+/* The same wave, inside the sunglasses. Coordinates are pixels of the original photo. */
+const lc=$('#lens'), lg=lc.getContext('2d'), LENS=[[828,768,118,94],[1152,782,112,92]];
+function lenses(){
+  const r=lc.clientWidth*Math.min(devicePixelRatio||1,2); if(lc.width!==Math.round(r)){lc.width=r;lc.height=r*1516/1662}
+  const k=lc.width/1662; lg.setTransform(k,0,0,k,0,16*k); lg.clearRect(0,-16,1662,1516);
+  if(!playing) return;
+  lg.strokeStyle=value<.3?'#fff':'#ff4a1c'; lg.lineWidth=9; lg.lineJoin='round';
+  LENS.forEach(([x,y,rx,ry],n)=>{
+    lg.save(); lg.beginPath(); lg.ellipse(x,y,rx,ry,.08,0,7); lg.clip(); lg.beginPath();
+    for(let i=0;i<=60;i++){const u=i/60; lg.lineTo(x-rx+u*rx*2, y+(u-.5)*20+Math.tanh(wave[(n*500+i*12)%2048]*2.2)*ry*.8*Math.sin(Math.PI*u)**.5)}
+    lg.stroke(); lg.restore();
+  });
 }
 new ResizeObserver(size).observe(cv);
 new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(cv);
