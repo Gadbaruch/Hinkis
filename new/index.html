@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>גד ברוך חינקיס, מפיק מוזיקלי</title>
+<meta name="claude:search" content="Draft homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. Two giant Hebrew letters are drawn by a sound wave, and one fader takes the sound and the page from a phone recording to a finished mix. Below: services, records, quotes and contact.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="הפקה מוזיקלית, ביטים, כתיבת שירים וליווי ראפרים באולפן ועל הבמה. מהרעיון ועד המיקס הסופי.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4a1c' d='M0 0h32v32H0z'/%3E%3Cpath d='M6 8h20M22 8v18' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:ML;src:url(fonts/miriam-libre-hebrew-400-normal.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA;font-display:swap}
+@font-face{font-family:ML;src:url(fonts/miriam-libre-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2013-2026;font-display:swap}
+@font-face{font-family:ML;font-weight:700;src:url(fonts/miriam-libre-hebrew-700-normal.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA;font-display:swap}
+@font-face{font-family:ML;font-weight:700;src:url(fonts/miriam-libre-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2013-2026;font-display:swap}
+:root{color-scheme:light;--v:.72;--ink:#0b0b0b;--g:color-mix(in oklab,#ff4a1c min(100%,calc(var(--v)*140%)),#fff);--x:clamp(16px,3.2vw,48px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--g);color:var(--ink);font:17px/1.5 ML,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:start}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+html[lang=he] .en,html[lang=en] .he{display:none}
+section,footer{padding:clamp(72px,11vw,168px) var(--x) 0}
+h2{font-size:17px;font-weight:400;margin-bottom:20px}
+
+.hero{height:100svh;min-height:540px;padding:0;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px var(--x) 0}
+header>*{min-height:44px;display:flex;align-items:center}
+h1{font-size:17px;font-weight:700}
+header div{gap:24px}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+header a:hover,footer a:hover{text-decoration:underline}
+canvas{flex:1;min-height:0;width:100%;display:block}
+.desk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,44px);padding:0 var(--x) clamp(20px,3vw,36px)}
+#play{width:64px;height:64px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+#play svg{width:22px;fill:#fff}
+#play .stop,#play[aria-pressed=true] .go{display:none}#play[aria-pressed=true] .stop{display:block}
+.lead{font-size:clamp(20px,2.1vw,30px);line-height:1.2;font-weight:700;max-width:13em}
+.fade{display:grid}
+.fade label{display:flex;justify-content:space-between}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:48px;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;cursor:grab;touch-action:pan-y}
+input[type=range]:active{cursor:grabbing}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:48px;border:0;border-radius:3px;background:linear-gradient(90deg,transparent 14px,#fff 14px 16px,transparent 16px) var(--ink)}
+input::-moz-range-thumb{width:30px;height:48px;border:0;border-radius:3px;background:linear-gradient(90deg,transparent 14px,#fff 14px 16px,transparent 16px) var(--ink)}
+
+.do p{font-size:clamp(32px,6.6vw,104px);line-height:1.04;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+
+.rec{border-top:2px solid}
+.rec>button{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,1.3fr) 3em;gap:4px 24px;align-items:baseline;padding:16px 0}
+.rec b{font-size:clamp(24px,3vw,44px);line-height:1.1}
+.rec .t{font-size:clamp(18px,1.7vw,24px)}
+.rec time{text-align:end}
+.rec>button:hover b,.rec>button[aria-expanded=true] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.rec .in{padding:4px 0 28px}
+.rec iframe{width:100%;height:352px;border:0;border-radius:12px;display:block;margin-bottom:12px;background:#0002}
+#list{border-bottom:2px solid}
+
+#quotes{display:grid;gap:clamp(48px,7vw,104px)}
+figure{max-width:1100px}figure:nth-child(even){margin-inline-start:auto;width:min(100%,62vw)}
+blockquote{font-size:clamp(26px,4vw,60px);line-height:1.12;font-weight:700;letter-spacing:-.02em;text-wrap:pretty}
+figcaption{margin-top:12px}
+.wait blockquote{height:1.12em;border-bottom:2px dashed}
+
+.send a.big{display:inline-block;font-size:clamp(46px,12.5vw,210px);line-height:.95;font-weight:700;letter-spacing:-.05em;text-decoration:none}
+.send a.big:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
+.send p{margin-top:24px;font-size:clamp(18px,1.7vw,24px)}
+footer{display:flex;flex-wrap:wrap;gap:0 28px;padding-bottom:28px}
+footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+
+@media(max-width:700px){
+.desk{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}.fade{grid-column:1/-1;grid-row:2}#play{grid-column:2;grid-row:1}.lead{grid-column:1;grid-row:1}
+.rec>button{grid-template-columns:minmax(0,1fr) auto}.rec b{grid-column:1}.rec time{grid-column:2;grid-row:1}.rec .t,.rec .r{grid-column:1/-1}
+figure:nth-child(even){width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <header>
+    <h1><span class="he">גד ברוך חינקיס</span><span class="en">Gad Baruch Hinkis</span></h1>
+    <div>
+      <a href="#work"><span class="he">עבודות</span><span class="en">Work</span></a>
+      <a href="#send"><span class="he">קשר</span><span class="en">Contact</span></a>
+      <button id="lang" type="button"><span class="he" lang="en">EN</span><span class="en" lang="he">עב</span></button>
+    </div>
+  </header>
+  <canvas id="mark" role="img" aria-label="גד"></canvas>
+  <div class="desk">
+    <button id="play" type="button" aria-pressed="false" aria-label="נגן"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1l15 9-15 9z"/></svg><svg class="stop" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2z"/></svg></button>
+    <div class="fade">
+      <label for="fader"><span class="he">סקיצה</span><span class="en">Sketch</span><output id="stage" for="fader"></output><span class="he">מיקס</span><span class="en">Mix</span></label>
+      <input id="fader" type="range" min="0" max="1" step="0.005" value="0.72">
+    </div>
+    <p class="lead"><span class="he">מפיק מוזיקלי. מהרעיון ועד המיקס הסופי.</span><span class="en">Music producer. From the idea to the final mix.</span></p>
+  </div>
+</section>
+
+<section class="do">
+  <div class="he"><p>ביטים.</p><p>כתיבת שירים.</p><p>ליווי ראפרים, באולפן ועל הבמה.</p><p>הפקה מלאה, כולל מיקס.</p></div>
+  <div class="en"><p>Beats.</p><p>Songwriting.</p><p>Coaching rappers, in the studio and on stage.</p><p>Full production, mix included.</p></div>
+</section>
+
+<section id="work">
+  <h2><span class="he">עבודות</span><span class="en">Work</span></h2>
+  <div id="list"></div>
+</section>
+
+<section id="said"><h2><span class="he">אומרים</span><span class="en">They say</span></h2><div id="quotes"></div></section>
+
+<section id="send" class="send">
+  <a class="big" href="mailto:gbhinkis@gmail.com?subject=%D7%A1%D7%A7%D7%99%D7%A6%D7%94"><span class="he">שלחו סקיצה</span><span class="en">Send a sketch</span></a>
+  <p><span class="he">גם הקלטה מהטלפון זה בסדר.</span><span class="en">A phone recording is fine.</span> <a href="mailto:gbhinkis@gmail.com" dir="ltr">gbhinkis@gmail.com</a></p>
+</section>
+</main>
+<footer>
+  <a href="../live/"><span class="he">הופעות</span><span class="en">Live</span></a>
+  <a href="../products/"><span class="he">כלים שבניתי</span><span class="en">Tools I built</span></a>
+  <a href="https://www.instagram.com/abagada_mcdaddy_g/">Instagram</a>
+  <a href="https://he.wikipedia.org/wiki/%D7%92%D7%93_%D7%91%D7%A8%D7%95%D7%9A_%D7%97%D7%99%D7%A0%D7%A7%D7%99%D7%A1"><span class="he">ויקיפדיה</span><span class="en">Wikipedia</span></a>
+</footer>
+
+<script>
+{
+/* ---------- Content. Edit here. ---------- */
+// DRAFT shows an empty slot for each person who hasn't sent a quote. Set to false before going live:
+// people without a quote then disappear, and so does the section if nobody has one.
+const DRAFT = true;
+const QUOTES = [ // he / en: their real words only
+  {name:['יוסי פיין','Yossi Fine'], he:'', en:''},
+  {name:['פלד','Peled'], he:'', en:''},
+  {name:['רביד פלוטניק','Ravid Plotnik'], he:'', en:''},
+  {name:['רע מוכיח','Rea Mochiach'], he:'', en:''},
+  {name:['אודי קומרן','Udi Koomran'], he:'', en:''},
+];
+const WORK = [ // artist, album, role, year, Spotify path
+  [['פלד ואורטגה','Peled & Ortega'],'ממשיכים לבעוט',['הפקה, מיקס עם יוסי פיין','Production, mix with Yossi Fine'],2007,'album/2C41ZtQssGeUPfRhOpQjcF'],
+  [['תכל״ס','Tachles'],'לא נורא',['הפקה, מיקס, כתיבה משותפת','Production, mix, co-writing'],2009,'album/7aqghWxuez4oX6FONnS3I1'],
+  [['פי.אר. טרופרז','PR Troopers'],'מתוך הזוהמה',['הפקה, מיקס','Production, mix'],2004,'artist/1dvRHA0XFrTivR7SKlGlbS'],
+  [['פרברים רפיוג׳יז','Parvarim Refugeez'],'Rapperarium',['חבר הלהקה, הפקה','Band member, production'],2006,'album/5O2AkTnRo1v18kbRLInzEN'],
+  [['Hoodska Explosive','Hoodska Explosive'],'The Misleading',['הקלטה, הפקה, מיקס','Recording, production, mix'],2008,'album/27kkRb3aZGCC9U73WywP5r'],
+  [['Dirty Honkers','Dirty Honkers'],'Self Portrait in 3 Colors',['חבר הלהקה, הפקה','Band member, production'],2016,'album/09g7W6QRRXWNGDvfDtBtJe'],
+  [['Abagada','Abagada'],'Koko',['אלבום סולו','Solo album'],2024,'album/1AYBQVfXtZrfzTy789Sqa2'],
+];
+const STAGES = [['הקלטה בטלפון','Phone recording'],['נכנס ביט','Beat in'],['נכנס בס','Bass in'],['נכנסים כלים','Parts in'],['מיקס סופי','Final mix']];
+
+const $ = s => document.querySelector(s), root = document.documentElement;
+const el = (tag, props={}, ...kids) => { const n=Object.assign(document.createElement(tag),props); n.append(...kids); return n };
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let en = 0;
+
+/* ---------- Lists ---------- */
+function render(){
+  $('#list').replaceChildren(...WORK.map(([who,title,role,year,path])=>{
+    const btn = el('button',{type:'button'}, el('b',{textContent:who[en]}), el('span',{className:'t'},el('bdi',{textContent:title})), el('span',{className:'r',textContent:role[en]}), el('time',{textContent:year}));
+    btn.setAttribute('aria-expanded','false');
+    const row = el('div',{className:'rec'},btn);
+    btn.onclick = () => {
+      const open = btn.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.rec .in').forEach(n=>{n.previousSibling.setAttribute('aria-expanded','false');n.remove()});
+      if(open) return;
+      stop();
+      btn.setAttribute('aria-expanded','true');
+      row.append(el('div',{className:'in'},
+        el('iframe',{src:'https://open.spotify.com/embed/'+path,title:who[en]+' - '+title,allow:'encrypted-media; clipboard-write',loading:'lazy'}),
+        el('a',{href:'https://open.spotify.com/'+path,target:'_blank',rel:'noopener',textContent:en?'Open in Spotify':'לפתוח בספוטיפיי'})));
+    };
+    return row;
+  }));
+  const shown = QUOTES.filter(q=>q.he||DRAFT);
+  $('#said').hidden = !shown.length;
+  $('#quotes').replaceChildren(...shown.map(q=>{
+    const text = (en&&q.en)||q.he;
+    return el('figure',{className:text?'':'wait'}, el('blockquote',{textContent:text,dir:'auto'}), el('figcaption',{textContent:q.name[en]+(text?'':en?' (waiting for a quote)':' (מחכה לציטוט)')}));
+  }));
+}
+
+/* ---------- Sound: temporary beat, built live. To be replaced with real stems. ---------- */
+let ctx, bus, phoneHi, phoneLo, layers, scope, wave, timer, step=0, next=0, playing=false;
+const BPM=86, S=60/BPM/4, hz=m=>440*2**((m-69)/12);
+const TUNE=[62,,,63,,66,,,67,,66,,63,,62,, 62,,,69,,67,,66,,63,,66,,63,62,,];
+const KICK=[1,,,,,,,1,,,1,,,,,, 1,,,1,,,,,,,1,,,1,,,], SNARE=[,,,,1,,,,,,,,1,,,.3, ,,,,1,,,,,.3,,,1,,.4,,];
+const BASS=[38,,,,,,,38,,,39,,,,,, 38,,,38,,,,,,,43,,,42,39,,];
+const clamp01=x=>Math.max(0,Math.min(1,x));
+function build(c){
+  const node=(t,o={})=>{const n=c['create'+t]();for(const k in o)n[k].value!==undefined?n[k].value=o[k]:n[k]=o[k];return n};
+  const curve=Float32Array.from({length:1025},(_,i)=>Math.tanh((i/512-1)*2.2));
+  const sat=node('WaveShaper'); sat.curve=curve;
+  const hi=node('BiquadFilter',{type:'highpass',frequency:20}), lo=node('BiquadFilter',{type:'lowpass',frequency:18000});
+  const input=node('Gain',{gain:.55}), out=node('Gain',{gain:.6}), an=node('Analyser',{fftSize:2048});
+  input.connect(sat).connect(hi).connect(lo).connect(out).connect(an).connect(c.destination);
+  const L={}; for(const k of ['hum','beat','bass','parts']){L[k]=node('Gain',{gain:0});L[k].connect(input)}
+  const echo=node('Delay',{delayTime:S*3}), fb=node('Gain',{gain:.42}), ef=node('BiquadFilter',{type:'bandpass',frequency:1400,Q:.6});
+  L.parts.connect(echo).connect(ef).connect(fb).connect(echo); ef.connect(input);
+  const noise=c.createBuffer(1,c.sampleRate,c.sampleRate), d=noise.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const env=(t,peak,len,to,at=.004)=>{const g=node('Gain',{gain:0});g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+at);g.gain.exponentialRampToValueAtTime(.0008,t+len);g.connect(to);return g};
+  const osc=(type,f,t,len,to)=>{const o=node('Oscillator',{type});o.frequency.setValueAtTime(f,t);o.connect(to);o.start(t);o.stop(t+len+.02);return o};
+  const hiss=(t,len,type,f,to)=>{const s=c.createBufferSource(),q=node('BiquadFilter',{type,frequency:f,Q:.8});s.buffer=noise;s.connect(q).connect(to);s.start(t,Math.random()*.5,len+.02)};
+  const hit=(i,t)=>{
+    if(TUNE[i]){const f=hz(TUNE[i]),o=osc('triangle',f*.96,t,.46,env(t,.42,.45,L.hum,.05));o.frequency.linearRampToValueAtTime(f,t+.07);o.frequency.linearRampToValueAtTime(f*1.012,t+.3);
+      const p=node('BiquadFilter',{type:'lowpass',frequency:2600,Q:5});p.frequency.exponentialRampToValueAtTime(500,t+.25);p.connect(env(t,.22,.3,L.parts));osc('square',f*2,t,.3,p);osc('sawtooth',f*2.012,t,.3,p)}
+    if(KICK[i]){const o=osc('sine',150,t,.32,env(t,1.1,.32,L.beat,.002));o.frequency.exponentialRampToValueAtTime(44,t+.09)}
+    if(SNARE[i]){hiss(t,.2,'bandpass',1900,env(t,.95*SNARE[i],.2,L.beat,.001));osc('triangle',190,t,.12,env(t,.5*SNARE[i],.12,L.beat,.001))}
+    if(BASS[i]){const p=node('BiquadFilter',{type:'lowpass',frequency:700,Q:4});p.frequency.exponentialRampToValueAtTime(130,t+.3);p.connect(env(t,.6,.42,L.bass,.006));osc('sawtooth',hz(BASS[i]),t,.42,p);osc('sine',hz(BASS[i]),t,.42,env(t,.55,.42,L.bass,.006))}
+    if(i%2===0||i%11===5)hiss(t,.045,'highpass',7500,env(t,i%4===2?.34:.17,i%16===14?.16:.045,L.parts,.001));
+  };
+  return {input,hi,lo,an,L,hit};
+}
+let rig;
+function desk(r,v,t,glide=.06){ // one fader drives everything
+  const to=(p,x)=>p.setTargetAtTime(x,t,glide);
+  to(r.L.hum.gain,1-.55*clamp01((v-.3)/.5)); to(r.L.beat.gain,clamp01((v-.14)/.12)); to(r.L.bass.gain,clamp01((v-.36)/.12)); to(r.L.parts.gain,clamp01((v-.58)/.14));
+  to(r.hi.frequency,20+680*(1-clamp01(v/.85))**2); to(r.lo.frequency,1900*(18000/1900)**clamp01(v/.95));
+}
+function play(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();rig=build(ctx);wave=new Float32Array(2048)}
+  ctx.resume(); playing=true; step=0; next=ctx.currentTime+.06; desk(rig,value,ctx.currentTime,.01);
+  timer=setInterval(()=>{while(next<ctx.currentTime+.18){rig.hit(step%32,next+(step%2?S*.16:0));next+=S;step++}},40);
+  ui();
+}
+function stop(){ if(!playing)return; playing=false; clearInterval(timer); ctx.suspend(); ui() }
+function ui(){const p=$('#play');p.setAttribute('aria-pressed',playing);p.setAttribute('aria-label',en?(playing?'Stop':'Play'):(playing?'עצור':'נגן'))}
+$('#play').onclick=()=>playing?stop():play();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+
+/* ---------- Fader ---------- */
+const fader=$('#fader'); let value=.72, intro=!calm;
+function setValue(v){
+  value=v; root.style.setProperty('--v',v.toFixed(3));
+  const s=STAGES[v<.16?0:v<.38?1:v<.6?2:v<.9?3:4][en]; $('#stage').textContent=s; fader.setAttribute('aria-valuetext',s);
+  if(playing) desk(rig,v,ctx.currentTime);
+  if(calm) draw(0);
+}
+fader.oninput=()=>{intro=false;setValue(+fader.value)};
+
+/* ---------- The letters, drawn by the wave ---------- */
+const cv=$('#mark'), g=cv.getContext('2d'); let W=0,H=0,visible=true;
+const STROKES=[ // x 0-150, y 0-100. Dalet on the left, gimel on the right.
+  [[0,0],[86,0]], [[66,0],[66,100]],
+  [[106,0],[137,0],[142,100]], [[140,58],[104,100]],
+];
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw(performance.now())};
+function draw(t){
+  if(!W) return;
+  g.clearRect(0,0,W,H);
+  const lw=1.5+(value**1.35)*Math.min(W*.17,H*.24), pad=Math.max(16,W*.032), m=lw/2+(playing?24:8);
+  const x0=pad+4, sx=(W-2*pad-8)/150, y0=m+6, sy=(H-2*m-16)/100;
+  if(playing) rig.an.getFloatTimeDomainData(wave);
+  g.lineWidth=lw; g.strokeStyle='#0b0b0b'; g.lineJoin='miter'; g.miterLimit=3;
+  const amp=Math.min(W,H)*.16; let k=0;
+  for(const pts of STROKES){
+    g.beginPath(); let first=true;
+    for(let s=1;s<pts.length;s++){
+      const ax=x0+pts[s-1][0]*sx, ay=y0+pts[s-1][1]*sy, bx=x0+pts[s][0]*sx, by=y0+pts[s][1]*sy;
+      const len=Math.hypot(bx-ax,by-ay), nx=-(by-ay)/len, ny=(bx-ax)/len, n=Math.ceil(len/3);
+      for(let i=0;i<=n;i++){
+        const u=i/n, taper=Math.sin(Math.PI*u)**.6;
+        const o=playing? 28*Math.tanh(wave[(k+i*2)%2048]*amp/28) : calm?0:(Math.sin(u*9+t*.0016+s)+Math.sin(u*17-t*.0023))*3;
+        const x=ax+(bx-ax)*u+nx*o*taper, y=ay+(by-ay)*u+ny*o*taper;
+        first?g.moveTo(x,y):g.lineTo(x,y); first=false;
+      }
+      k+=n*2;
+    }
+    g.stroke();
+  }
+}
+new ResizeObserver(size).observe(cv);
+new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(cv);
+let t0; const ease=x=>1-(1-x)**3;
+function loop(t){
+  t0??=t;
+  if(intro){const p=Math.min(1,(t-t0)/1800);setValue(.72*ease(p));fader.value=value;if(p===1)intro=false}
+  if(visible) draw(t);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Language ---------- */
+function setLang(n){en=n;root.lang=n?'en':'he';root.dir=n?'ltr':'rtl';document.title=n?'Gad Baruch Hinkis, music producer':'גד ברוך חינקיס, מפיק מוזיקלי';render();setValue(value);ui()}
+$('#lang').onclick=()=>setLang(en?0:1);
+setLang(new URLSearchParams(location.search).get('lang')==='en'?1:0);
+if(!calm) requestAnimationFrame(loop);
+window.__audio={build,desk,S}; // used to check levels offline
+}
+</script>
+</body>
+</html>
