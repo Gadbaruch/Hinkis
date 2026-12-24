@@ -2,3 +2,5 @@
 .gstack/
 .claude/
 .gstack/
+# Photos, covers and song clips stay out of this public repo until Gad approves them
+new/media/
