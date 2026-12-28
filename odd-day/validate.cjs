@@ -5,6 +5,7 @@ for (const p of PUZZLES) {
   const all = p.groups.flatMap(g => g.items), errs = [];
   if (p.groups.length !== 4 || p.groups.some(g => g.items.length !== 4) || new Set(all).size !== 16) errs.push('not 4 x 4 different drawings');
   if (p.layout.slice().sort().join() !== all.slice().sort().join()) errs.push('layout does not match the groups');
+  if (p.groups.map(g => g.level).sort().join() !== '1,2,3,4') errs.push('levels must be 1 to 4, once each');
   const tags = {};
   for (const g of p.groups) tags[g.name] = new Set(g.items);
   for (const [t, xs] of Object.entries(p.also)) for (const x of xs) { if (!all.includes(x)) errs.push(`unknown ${x}`); (tags[t] ??= new Set()).add(x); }

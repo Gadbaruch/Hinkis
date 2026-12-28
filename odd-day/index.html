@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Special+Elite&display=swap">
 <style>
-:root{color-scheme:light;--paper:#efe9db;--ink:#17130f}
+:root{color-scheme:light;--paper:#efe9db;--ink:#17130f}.l1{--c:#f7d532}.l2{--c:#8fce7d}.l3{--c:#82bdf0}.l4{--c:#d39af0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;display:flex;background:var(--paper);color:var(--ink);font:700 19px/1.1 Gaegu,"Comic Sans MS",cursive;overflow-x:clip}
@@ -33,7 +33,7 @@ h1{margin:0}#logo{height:62px;aspect-ratio:2.8}
 .tile[aria-pressed=true] .ring{stroke-dashoffset:0;transition:stroke-dashoffset .32s steps(7)}
 .group{display:grid;grid-template-columns:58% 1fr;align-items:center;gap:8px;height:calc(max(288px,var(--w))*.165)}
 .minis{display:grid;grid-template-columns:repeat(4,1fr);height:100%;align-items:center}
-.cap{background:var(--ink);color:var(--paper);padding:.45em .7em;font-size:clamp(17px,4.6vw,22px);line-height:1;transform:rotate(var(--r));clip-path:polygon(0 9%,18% 0,41% 7%,70% 1%,100% 10%,97% 48%,100% 91%,74% 100%,50% 93%,22% 100%,2% 92%,4% 50%)}
+.cap{background:var(--c);color:var(--ink);padding:.45em .7em;font-size:clamp(17px,4.6vw,22px);line-height:1;transform:rotate(var(--r));clip-path:polygon(0 9%,18% 0,41% 7%,70% 1%,100% 10%,97% 48%,100% 91%,74% 100%,50% 93%,22% 100%,2% 92%,4% 50%)}
 #say{min-height:1.1em;margin:0;text-align:center;font-size:21px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #picked{height:28px;width:90px;fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;overflow:visible}
@@ -49,7 +49,7 @@ h1{margin:0}#logo{height:62px;aspect-ratio:2.8}
 #end{text-align:center;display:grid;justify-items:center;gap:8px}
 #end h2{margin:0;font-size:40px;line-height:.95;transform:rotate(-1.5deg);text-wrap:balance}
 #end .who{display:flex;align-items:center;justify-content:center;gap:10px}#end .sp{width:92px}
-#hist{font:22px/1.12 "Special Elite","Apple Symbols","Segoe UI Symbol",monospace;letter-spacing:.22em;white-space:pre;margin:0}
+#hist{display:grid;gap:3px}#hist div{display:flex;gap:3px}#hist i,#key i{display:grid;place-items:center;width:27px;height:21px;background:var(--c);font:14px/1 "Apple Symbols","Segoe UI Symbol",sans-serif;clip-path:polygon(3% 8%,60% 0,100% 6%,96% 94%,45% 100%,0 92%)}#key{display:flex;align-items:center;gap:4px;font-size:18px}#key i{width:18px;height:14px}
 #end .row{width:100%}
 #copyBox{width:100%;font:16px/1.3 "Special Elite",monospace;background:none;border:2px solid var(--ink);color:inherit;padding:8px;border-radius:0}
 .lab{margin:0}#game{flex:1;display:flex;flex-direction:column;gap:8px}
@@ -81,7 +81,7 @@ h1{margin:0}#logo{height:62px;aspect-ratio:2.8}
   </footer>
   <section id="end" hidden>
     <div class="who"><span class="sp" id="mascot"></span><h2 id="verdict"></h2></div>
-    <pre id="hist"></pre>
+    <div id="hist" role="img"></div><div id="key">easy <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> hard</div>
     <div class="row"><button class="plain" id="again">play it again</button><button id="copy" class="plain">copy result</button></div>
     <textarea id="copyBox" rows="6" readonly hidden aria-label="Your result, ready to copy"></textarea>
     <p class="lab" id="streak"></p><p class="lab" id="next"></p>
@@ -89,5 +89,5 @@ h1{margin:0}#logo{height:62px;aspect-ratio:2.8}
   </div>
   <section id="shelf" hidden><h2>The pile of old ones</h2><div id="pile"></div><button class="plain" id="back">back to the drawings</button></section>
 </main>
-<script src="ink.js?v=2"></script><script src="art.js?v=2"></script><script src="art2.js?v=2"></script><script src="puzzles.js?v=2"></script><script src="game.js?v=2"></script>
+<script src="ink.js?v=3"></script><script src="art.js?v=3"></script><script src="art2.js?v=3"></script><script src="puzzles.js?v=3"></script><script src="game.js?v=3"></script>
 </body></html>

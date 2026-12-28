@@ -60,7 +60,7 @@ function layout() {
     el.className = 'group'; el.dataset.g = gi;
     const m = document.createElement('div'); m.className = 'minis'; m.setAttribute('role', 'img'); m.setAttribute('aria-label', g.items.map(altOf).join('. '));
     g.items.forEach(i => { const s = sprite(i, n < S.found ? 'good' : 'idle'); s.dataset.id = i; m.append(s); });
-    const c = document.createElement('div'); c.className = 'cap'; c.textContent = g.name; c.style.setProperty('--r', [-2, 1.5, -1, 2][n] + 'deg');
+    const c = document.createElement('div'); c.className = 'cap l' + g.level; c.textContent = g.name; c.style.setProperty('--r', [-2, 1.5, -1, 2][n] + 'deg');
     el.append(m, c); return el;
   }));
   rules(); hud();
@@ -146,7 +146,7 @@ function fly(el, a, delay, spin) {
   if (Math.abs(x) + Math.abs(y) < 1) return;
   return move(el, [{ transform: `translate(${x}px,${y}px) scale(${k})` }, { transform: `translate(${x * .3}px,${y * .3 - 14}px) scale(${(k + 1) / 2}) rotate(${spin}deg)`, offset: .6 }, { transform: 'none' }], 480, delay);
 }
-const rowsOf = () => S.tries.map(t => t.map(id => PZ.groups[groupOf(id)].mark).join('')).join('\n');
+const rowsOf = () => S.tries.map(t => t.map(id => ['🟨', '🟩', '🟦', '🟪'][PZ.groups[groupOf(id)].level - 1]).join('')).join('\n');
 // Solved days in a row, counting back from today (or yesterday, if today is still open).
 function streak() { const d = days(); let n = today(), k = 0; if (!(d[n] >= 0)) n--; while (d[n] >= 0) { k++; n--; } return k; }
 function finish(quiet) {
@@ -158,7 +158,7 @@ function finish(quiet) {
   $('again').hidden = NO === today(); tick();
   $('verdict').textContent = won ? ['Suspiciously good.', 'One slip. Forgiven.', 'Crooked, but there.', 'By a whisker!'][w] : 'The drawings win.';
   sprite('odd', won ? 'good' : 'bad', $('mascot'));
-  $('hist').textContent = rowsOf(); $('hist').setAttribute('aria-label', `${S.tries.length} guesses, ${w} wrong`);
+  $('hist').replaceChildren(...S.tries.map(t => { const row = document.createElement('div'); row.append(...t.map(id => { const g = PZ.groups[groupOf(id)], i = document.createElement('i'); i.className = 'l' + g.level; i.textContent = g.mark; return i; })); return row; })); $('hist').setAttribute('aria-label', `${S.tries.length} guesses, ${w} wrong`);
   $('play').hidden = $('how').hidden = $('say').hidden = true; $('end').hidden = false; say('');
   if (!quiet) { hop($('mascot'), 100, 40); if (won) document.querySelectorAll('#done .sp').forEach((el, i) => { hop(el, i * 70, 40); hop(el, 1300 + i * 70, 40); }); }
 }
