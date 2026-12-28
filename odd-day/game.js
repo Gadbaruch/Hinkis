@@ -110,9 +110,11 @@ async function submit() {
   if (hit >= 0) {
     say(pickOne(['Yes. Obviously.', 'Correct, you weirdo.', 'They were hoping you\'d notice.', 'Yep. Family reunion.']));
     const ids = picked.slice(); S.found++;
+    if (S.found === 4) Friends.finished(NO, wrong());
     await collect(hit, ids, 'good');
     busy = false; if (S.solved.length === 4) return finish();
   } else {
+    if (wrong() >= MAX) Friends.finished(NO, MAX);
     hud(); say(Math.max(...counts) === 3 ? 'So close. One is an impostor.' : pickOne(['No. They\'ve never met.', 'Nope. Awkward.', 'They don\'t like each other.', 'Absolutely not.']));
     save();
     picked.forEach((id, i) => { setMood(tiles[id], 'bad'); move(tiles[id].firstChild, [0, -9, 8, -7, 6, 0].map(x => ({ transform: `translateX(${x}%) rotate(${x}deg)` })), 450, i * 40); });
@@ -155,7 +157,7 @@ function finish(quiet) {
   if (!quiet && NO === today()) { const d = days(); if (!(NO in d)) { d[NO] = won ? w : -1; store.set('oddday-days', d); } }
   if (!quiet && NO !== today()) { const o = store.get('oddday-old') || {}; if (!(NO in o)) { o[NO] = won ? w : -1; store.set('oddday-old', o); } }
   const k = streak(); $('streak').textContent = NO !== today() ? 'An old one. Doesn\'t count for your streak.' : won ? (k > 1 ? k + ' days in a row.' : 'Day one of your streak.') : 'Your streak starts again tomorrow.';
-  $('again').hidden = NO === today(); tick();
+  $('again').hidden = NO === today(); tick(); Friends.ended();
   $('verdict').textContent = won ? ['Suspiciously good.', 'One slip. Forgiven.', 'Crooked, but there.', 'By a whisker!'][w] : 'The drawings win.';
   sprite('odd', won ? 'good' : 'bad', $('mascot'));
   $('hist').replaceChildren(...S.tries.map(t => { const row = document.createElement('div'); row.append(...t.map(id => { const g = PZ.groups[groupOf(id)], i = document.createElement('i'); i.className = 'l' + g.level; i.textContent = g.mark; return i; })); return row; })); $('hist').setAttribute('aria-label', `${S.tries.length} guesses, ${w} wrong`);
@@ -197,9 +199,11 @@ function start() {
   layout(); if (over) finish(true);
 }
 const enter = () => left().forEach((id, i) => move(tiles[id].firstChild, [{ transform: `translateY(-${innerHeight}px) rotate(${i % 2 ? 60 : -60}deg)` }, { transform: 'translateY(0) scale(1.15,.75)', offset: .8 }, { transform: 'rotate(var(--r))' }], 520, 60 + i * 45));
+// One thing on the page at a time.
+function pane(id) { for (const p of ['game', 'shelf', 'friends', 'curtain']) $(p).hidden = p !== id; $('how').hidden = id !== 'game' || S.over; if (id !== 'game') scrollTo(0, 0); }
 function open(n) {
   NO = n; PZ = puzzleFor(n); KEY = 'oddday-' + n; S = fresh(); picked = []; busy = false;
-  $('no').textContent = 'No. ' + n; $('string').innerHTML = ''; $('shelf').hidden = true; $('game').hidden = false;
+  $('no').textContent = 'No. ' + n; $('string').innerHTML = ''; pane('game');
   deal();
   const d = store.get(KEY);
   if (d && d.S && d.S.order?.length === 16 && d.S.order.every(id => tiles[id])) {
@@ -207,7 +211,8 @@ function open(n) {
     // closed mid-reveal: finish the reveal
     if (!S.over && (wrong() >= MAX || S.solved.length === 4)) { S.over = true; for (const g of [0, 1, 2, 3]) if (!S.solved.includes(g)) S.solved.push(g); picked = []; }
   }
-  start(); if (!S.tries.length) enter();
+  start(); Friends.tock();
+  if (Friends.waiting()) Friends.curtain(); else if (!S.tries.length) enter();
 }
 // ---- old ones ----
 function shelf() {
@@ -222,7 +227,7 @@ function shelf() {
     b.append(t, u); b.onclick = () => open(i); list.push(b);
   }
   $('pile').replaceChildren(...list);
-  $('game').hidden = true; $('shelf').hidden = false; $('back').focus({ preventScroll: true }); scrollTo(0, 0);
+  pane('shelf');
 }
 $('olds').onclick = () => { if (!busy) $('shelf').hidden ? shelf() : open(NO); };
 $('back').onclick = () => open(NO);
@@ -232,7 +237,7 @@ let shown = today();
 function tick() {
   const now = new Date(), t = today(), m = Math.max(1, Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 6e4));
   $('next').textContent = `No. ${t + 1} turns up in ${m >= 60 ? Math.floor(m / 60) + 'h ' : ''}${m % 60}m.`;
-  if (t !== shown && !busy) { const wasToday = NO === shown; shown = t; if (wasToday && (S.over || !S.tries.length)) open(t); }
+  if (t !== shown && !busy) { const wasToday = NO === shown; shown = t; if (wasToday && (S.over || !S.tries.length) && $('friends').hidden) open(t); }
 }
 setInterval(tick, 15000); document.addEventListener('visibilitychange', tick);
 
@@ -241,5 +246,7 @@ if (innerWidth > 1180) for (const [side, name, m] of [['left', 'odd', 'idle'], [
 dirt();
 let lastW = innerWidth, lastH = innerHeight;
 addEventListener('resize', () => { rules(); if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 120) { lastW = innerWidth; lastH = innerHeight; dirt(); } });
-open(NO); tick();
+const Game = { sprite, open, today, enter, say, save, pane, no: () => NO, state: () => S, busy: () => busy };
+if (/^#(gang|me)-/.test(location.hash)) { deal(); const d = store.get(KEY); if (d?.S?.order?.every(id => tiles[id])) S = d.S; start(); $('no').textContent = 'No. ' + NO; Friends.init(Game); } else { Friends.init(Game); open(NO); }
+tick();
 }
