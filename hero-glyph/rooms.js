@@ -21,25 +21,26 @@ const ROOMS = [
 '#############^^^###########^^^^^^^####',
 '######################################',
 '######################################'] },
-{ rank: 0, name: 'The stone that walks', text: [[3.0,11.6,["legs","stone"]],[4.4,11.6,["stone","legs","stone"]],[5.8,11.6,["man","stone","legs"]],[7.2,11.6,["stone","legs","horizon"]],[28.5,11.6,["stone","legs"]],[29.9,11.6,["man","stone","legs"]],[31.3,11.6,["stone","legs","horizon"]],[35.0,6.6,["man","stone","legs"]],[36.4,6.6,["stone","legs","horizon"]],[37.8,6.6,["legs","stone","horizon"]]], light: 'quarry', tip: '<b>Legs</b> were written after every word for coming and going. <b>X</b> lifts a sign or sets it in a stone. Whatever is written on a stone, the stone does.',
-  map: [
-'###########################################',
-'##...............................###.....##',
-'##...............................###.....##',
-'##...............................###.....##',
-'##...........*.................*.........##',
-'##..................................T...E##',
-'##....T....................T.....##########',
-'##..........==...................##########',
-'##...............................##########',
-'##...............................##########',
-'##..P...l........................##########',
-'#############.............#################',
-'#############.............#################',
-'#############^^^^^^^^^^^^^#################',
-'###########################################',
-'###########################################'],
-  blocks: [{ x: 10, y: 9, w: 2, h: 2 }, { x: 28, y: 9, w: 2, h: 2 }] },
+{ rank: 0, name: 'The stone that walks', text: [[7.8,11.6,["legs","stone","horizon"]]], light: 'quarry', tip: '<b>Legs</b> were written after every word for coming and going. <b>X</b> lifts a sign or sets it in a stone. Whatever is written on a stone, the stone does.',
+  // the first lesson with a sign: one sign, one stone, and a pit nobody can jump. There must be no other way over
+  blocks: [{ x: 10.5, y: 9, w: 2, h: 2 }], map: [
+'#################################',
+'#################################',
+'##.............................##',
+'##.............................##',
+'##.............................##',
+'##.............................##',
+'##...T........................T##',
+'##.............................##',
+'##.................*...........##',
+'##.............................##',
+'##..P...l....................E.##',
+'#############.............#######',
+'#############.............#######',
+'#############^^^^^^^^^^^^^#######',
+'#################################',
+'#################################',
+'#################################'] },
 { rank: 1, name: 'What is above', text: [[1.8,6.6,["stone","sky","up","legs","horizon"]],[3.2,6.6,["sky","stone","up","horizon","man"]],[7.0,14.6,["stone","legs"]],[8.4,14.6,["stone","sky"]],[9.8,14.6,["stone","legs","sky"]],[11.2,14.6,["man","up","horizon"]],[32.6,0.6,["stone","sky","up","legs","horizon"]],[34.0,0.6,["sky","stone","up","horizon","man"]],[34.0,14.6,["stone","legs","sky"]],[35.4,14.6,["man","up","horizon"]]], light: 'dusk', tip: '<b>Sky</b> also means above. If your hands are full, <b>X</b> swaps the sign you carry with the one in the stone, even while you ride it.',
   map: [
 '############################################',
@@ -779,5 +780,5 @@ ROOMS.push(
 '##################################'] },
 );
 // loose bricks on the way to a loaf in older rooms: practice, never the only way
-for (const [i, ...b] of [[1, [17, 6], [23, 5]], [11, [44, 8]], [20, [16, 10]]]) (ROOMS[i].blocks = ROOMS[i].blocks || []).push(...b.map(([x, y]) => ({ x, y, w: 2, h: 1, loose: 40 })));
+for (const [i, ...b] of [[11, [44, 8]], [20, [16, 10]]]) (ROOMS[i].blocks = ROOMS[i].blocks || []).push(...b.map(([x, y]) => ({ x, y, w: 2, h: 1, loose: 40 })));
 if (typeof module !== 'undefined') module.exports = { ROOMS, ORDER, STAIR };
