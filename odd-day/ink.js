@@ -44,6 +44,7 @@ const Ink = (() => {
         const pr = noise(seed + 500), n = pts.length - 1;
         ctx.strokeStyle = c; ctx.lineCap = ctx.lineJoin = 'round';
         for (let i = 0; i < n; i++) {
+          if (look === 'dotted' && n > 14 && i % 6 > 2) continue;
           const end = Math.min(1, .5 + Math.min(i, n - i) * .14);
           ctx.lineWidth = w * (1 + pr(i / 6) * .38) * end;
           ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[i + 1][0], pts[i + 1][1]); ctx.stroke();
@@ -85,7 +86,24 @@ const Ink = (() => {
           });
           return;
         }
+        const E = [[x1, y1, r1, 1], [x2, y2, r2, -1]], calm = mood === 'idle' || mood === 'picked';
+        if (look === 'shades') {
+          for (const [x, y, , k] of E) { g.s(`M${x - R * 1.35} ${y - R * .9}L${x + R * 1.35} ${y - R * .9}Q${x + R * 1.3} ${y + R * 1.2} ${x} ${y + R * 1.2}Q${x - R * 1.3} ${y + R * 1.2} ${x - R * 1.35} ${y - R * .9}z`, { f: c, w: 4, c, a: .4 }); g.s(`M${x - R * .6} ${y - R * .3}l${R * .5} ${R * .6}`, { w: 3, c: c === INK ? PAPER : INK, a: .2 }); g.s(`M${x - k * R * 1.3} ${y - R * .7}L${x - k * R * 2.2} ${y - R * 1.1}`, { w: 5, c, a: .3 }); }
+          return g.s(`M${x1} ${y1 - R * .8}L${x2} ${y2 - R * .8}`, { w: 6, c, a: .3 });
+        }
+        if (look === 'lovestruck' && calm) return E.forEach(([x, y]) => { const q = R * (mood === 'picked' ? 1.5 : 1.25); g.s(`M${x} ${y + q}Q${x - q * 1.7} ${y - q * .1} ${x - q * .8} ${y - q * .85}Q${x - q * .1} ${y - q} ${x} ${y - q * .25}Q${x + q * .1} ${y - q} ${x + q * .8} ${y - q * .85}Q${x + q * 1.7} ${y - q * .1} ${x} ${y + q}z`, { f: c, w: 3, c, a: .3 }); });
+        if (look === 'dizzy' && calm) return E.forEach(([x, y]) => { const q = R * 1.3; let d = ''; for (let i = 0; i <= 26; i++) { const t = i * .6, u = q * i / 26; d += `${i ? 'L' : 'M'}${(x + Math.cos(t) * u).toFixed(1)} ${(y + Math.sin(t) * u).toFixed(1)}`; } g.e(x, y, q, q, { f: PAPER, w: 0 }); g.s(d, { w: 3.6, a: .3, c }); });
+        if (look === 'crosseyed' && calm) return E.forEach(([x, y, , k]) => { g.e(x, y, R * 1.15, R * 1.2, { f: PAPER, w: 4, a: .5 }); g.dot(x + k * R * .62, y + R * .1, R * .42); });
+        if (look === 'wink' && calm) { g.eye(x1, y1, R, dir, 1, c); g.s(`M${x2 - R} ${y2 - 1}Q${x2} ${y2 + R * 1.3} ${x2 + R} ${y2 - 1}`, { w: 5.5, c, a: .4 }); for (const k of [-.6, 0, .6]) g.s(`M${x2 + R * k} ${y2 + R * .6}l${k * 6} ${R * .55}`, { w: 3.4, c, a: .2 }); return; }
+        if (look === 'eyepatch') {
+          g.s(`M${x1 - R * 1.7} ${y1 - R * 1.9}L${x2 + R * 1.9} ${y2 + R * .1}`, { w: 4, c, a: .4 }); g.eye(x1, y1, r1, dir, 1, c);
+          return g.s(`M${x2 - R * 1.25} ${y2 - R}L${x2 + R * 1.25} ${y2 - R * .7}Q${x2 + R * 1.2} ${y2 + R * 1.3} ${x2} ${y2 + R * 1.35}Q${x2 - R * 1.3} ${y2 + R * 1.1} ${x2 - R * 1.25} ${y2 - R}z`, { f: c, w: 4, c, a: .4 });
+        }
         g.eye(x1, y1, r1, dir, 1, c); g.eye(x2, y2, r2, dir, -1, c);
+        if (look === 'threeeyes') g.eye(mx, my - R * 2, R * .95, dir, 0, c);
+        if (look === 'furious') { g.s(`M${x1 - R * 1.3} ${y1 - R * 2.1}L${x1 + R * 1.2} ${y1 - R * .9}`, { w: 8, c, a: .4 }); g.s(`M${x2 + R * 1.3} ${y2 - R * 2.1}L${x2 - R * 1.2} ${y2 - R * .9}`, { w: 8, c, a: .4 }); }
+        if (look === 'clown') { const y = Math.max(y1, y2) + R * 1.15; g.dot(mx, y, R * .95, c); g.s(`M${mx - R * .45} ${y - R * .3}q${R * .1} ${-R * .3} ${R * .4} ${-R * .3}`, { w: 3, c: c === INK ? PAPER : INK, a: .2 }); }
+        if (look === 'lipstick') { const y = Math.max(y1, y2) + R * 2.05, q = R * 1.35; g.s(`M${mx - q} ${y}Q${mx - q * .5} ${y - q * .85} ${mx} ${y - q * .35}Q${mx + q * .5} ${y - q * .85} ${mx + q} ${y}Q${mx} ${y + q * 1.2} ${mx - q} ${y}z`, { f: c, w: 3, c, a: .3 }); g.s(`M${mx - q * .75} ${y}Q${mx} ${y + q * .18} ${mx + q * .75} ${y}`, { w: 2.4, c: c === INK ? PAPER : INK, a: .2 }); }
         if (look === 'crying') for (const [x, y, r] of [[x1, y1, r1], [x2, y2, r2]]) {
           g.s(`M${x - r * .45} ${y + r * 1.1}Q${x - r * .8} ${y + r * 2.2} ${x - r * .5} ${y + r * 3.2}`, { w: 3, c, a: .4 });
           g.s(`M${x + r * .5} ${y + r * 1.1}Q${x + r * .8} ${y + r * 1.8} ${x + r * .5} ${y + r * 2.4}`, { w: 3, c, a: .4 });
@@ -100,9 +118,9 @@ const Ink = (() => {
       face(x, y, s, mouth, dir, c = INK) {
         const odd = base % 2;
         g.eyes(x - s * 1.25, y + (odd ? 2 : 0), odd ? s : s * .8, x + s * 1.2, y - (odd ? 0 : 2), odd ? s * .78 : s, dir, c);
-        if (!mouth || look === 'blank' || look === 'moustache') return;
-        const m = y + s * (look === 'cyclops' ? 2.3 : 1.95), o = { w: 4, c, a: .5 };
-        if (look === 'crying') mouth = 'frown';
+        if (!mouth || look === 'blank' || look === 'moustache' || look === 'lipstick') return;
+        const m = y + s * (look === 'cyclops' ? 2.3 : look === 'clown' ? 2.9 : 1.95), o = { w: 4, c, a: .5 };
+        if (look === 'crying' || look === 'furious') mouth = 'frown';
         if (mouth === 'o') g.e(x, m, s * .34, s * .42, { f: c, w: 3, c, a: .4 });
         else g.s(`M${x - s * .75} ${m}Q${x} ${m + s * ({ smile: .8, frown: -.8, flat: .12 })[mouth]} ${x + s * .8} ${m - 2}`, o);
       },
@@ -128,12 +146,26 @@ const Ink = (() => {
       ctx.beginPath(); ctx.rect(f * fw, 0, fw, px); ctx.clip();
       ctx.translate(f * fw, 0); ctx.scale(px / UNIT, px / UNIT);
       if (look === 'flipped') { ctx.translate(vw, UNIT); ctx.rotate(Math.PI); }
+      if (look === 'sideways') { ctx.translate(vw, 0); ctx.rotate(Math.PI / 2); }
+      if (look === 'tiny') { ctx.translate(vw * .27, UNIT * .4); ctx.scale(.46, .46); }
       fn(pen(ctx, name, f, mood, look));
+      if (look === 'bitten') { // three round bites out of the edge, with an inked rim
+        const [bx, by] = ART[name].bite || [168, 60], B = [[0, -20, 19], [-14, 4, 19], [4, 24, 18]];
+        for (const [op, k] of [['source-atop', 5], ['destination-out', 0]]) { ctx.globalCompositeOperation = op; ctx.fillStyle = INK; ctx.beginPath(); for (const [x, y, q] of B) { ctx.moveTo(bx + x + q + k, by + y); ctx.arc(bx + x, by + y, q + k, 0, 7); } ctx.moveTo(bx + 60, by - 40); ctx.rect(bx, by - 34 - k, 60, 72 + 2 * k); ctx.fill(); }
+        ctx.globalCompositeOperation = 'source-over';
+      }
       // bad photocopier: toner drops out in specks
       const r = rng(hash(name) + 5);
       ctx.globalCompositeOperation = 'destination-out';
       for (let i = 0; i < 150; i++) { ctx.beginPath(); ctx.arc(r() * vw, r() * UNIT, .35 + r() * r() * 1.3, 0, 7); ctx.fill(); }
       ctx.restore();
+    }
+    if (look === 'negative') { // swap ink and paper, then lay it on a black scrap
+      const im = ctx.getImageData(0, 0, cv.width, px), D = im.data, A = [23, 19, 15], B = [239, 233, 219];
+      for (let i = 0; i < D.length; i += 4) if (D[i + 3]) { const t = Math.min(1, Math.max(0, (D[i] - 23) / 216)); for (let j = 0; j < 3; j++) D[i + j] = B[j] + (A[j] - B[j]) * t; }
+      ctx.putImageData(im, 0, 0); ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = INK;
+      for (let f = 0; f < FRAMES; f++) { const r = rng(hash(name) + f), j = () => (r() - .5) * px * .03, o = f * fw, a = px * .03, z = px * .97; ctx.beginPath(); ctx.moveTo(o + a + j(), a + j()); ctx.lineTo(o + px * .5, a + j()); ctx.lineTo(o + z + j(), a + j()); ctx.lineTo(o + z + j(), px * .5); ctx.lineTo(o + z + j(), z + j()); ctx.lineTo(o + px * .4, z + j()); ctx.lineTo(o + a + j(), z + j()); ctx.fill(); }
+      ctx.globalCompositeOperation = 'source-over';
     }
   }
 

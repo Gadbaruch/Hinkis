@@ -10,7 +10,8 @@ let NO = today(), PZ = puzzleFor(NO), KEY = 'oddday-' + NO;
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 // days: { [number]: mistakes made, or -1 for a loss }. First finish counts, replays don't.
 const days = () => store.get('oddday-days') || {};
-const LOOKS = { asleep: 'fast asleep', moustache: 'with a big moustache', cyclops: 'with a single eye', flipped: 'upside down', crying: 'in tears', blank: 'with no face' };
+const LOOKS = { asleep: 'fast asleep', moustache: 'with a big moustache', cyclops: 'with a single eye', flipped: 'upside down', crying: 'in tears', blank: 'with no face',
+  shades: 'wearing sunglasses', lovestruck: 'with hearts for eyes', dizzy: 'with spinning eyes', crosseyed: 'cross-eyed', wink: 'winking', eyepatch: 'wearing an eyepatch', threeeyes: 'with three eyes', furious: 'looking furious', clown: 'wearing a clown nose', lipstick: 'wearing lipstick', dotted: 'drawn in dotted lines', tiny: 'very tiny', sideways: 'lying on its side', bitten: 'with a bite taken out of it', negative: 'in white on black' };
 const lookOf = (id, p = PZ) => p.groups.find(g => g.look && g.items.includes(id))?.look || '';
 const altOf = id => ART[id].alt + (LOOKS[lookOf(id)] ? ', ' + LOOKS[lookOf(id)] : PZ.groups.some(g => g.look === 'blank') ? ', with a face' : '');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
