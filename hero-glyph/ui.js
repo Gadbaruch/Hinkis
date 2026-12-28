@@ -2,7 +2,7 @@
 // cuts it into a slab as a groove, rubs a little pigment in, and lights it from the lamp's side.
 // data-g: >name is a plain mark everybody knows (arrows, sound, pause). Otherwise a sign (~ after it faces the other way, - before it is struck out). data-n: a number in strokes. data-k: which key to press.
 const Tablets = (() => {
-  const LIGHT = { x: -.6 }, SEL = '.slab,.card,.chip,#cue,button';
+  const LIGHT = { x: -.6 }, SEL = '.slab,.card,.chip,#cue,button:not(.sun)';
   const PATH = {}, subs = n => PATH[n] || (PATH[n] = SIGNS[n].split(/(?=M)/).map(d => new Path2D(d)));
   // the letter on a key is cut as strokes, so it looks like everything else on the wall
   const CAP = { act: 'M-15-19L15 19M15-19L-15 19', turn: 'M15-13C9-21-17-22-17 0C-17 22 9 21 15 13', redo: 'M-13 20L-13-19L3-19C17-19 17 1 3 1L-13 1M1 1L15 20' };

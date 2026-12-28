@@ -105,7 +105,7 @@ function setHead(C, hd, Z) {
   C.part(hd(SV('M-2 6.4L3.4 6.8L5 21L-1 21Z')), { z: Z + 8, h: 2.6, bev: 1.8, tint: PIG.dark, ts: .6, cuts: [9, 11.6, 14.2, 16.8, 19.2].map(y => [hd(LN([-3, y], [6, y])), .5, .7]) });
 }
 // ---- sprites are carved once, then kept ----
-const CACHE = new Map(); const sprite = (k, w, h, res, ox, oy, f, soft = 1, sunk) => { let s = CACHE.get(k); if (!s) { const C = new Carver(w, h, res, ox, oy); f(C); C.soften(soft); if (sunk === 'hack') C.hack(); else if (sunk) C.press(sunk); s = C.finish(k.length + k.charCodeAt(0) % 7); CACHE.set(k, s); } return s; };
+let REC = null; const CACHE = new Map(); const sprite = (k, w, h, res, ox, oy, f, soft = 1, sunk) => { let s = CACHE.get(k); if (!s) { const job = raw => { const C = new Carver(w, h, res, ox, oy); f(C); C.soften(soft); if (sunk === 'hack') C.hack(); else if (sunk) C.press(sunk); return C.finish(k.length + k.charCodeAt(0) % 7, raw); }; if (REC) { REC.set(k, job); return null; } s = job(); CACHE.set(k, s); } return s; };
 const NRUN = 12, high = k => KINDS[k].crown || KINDS[k].hat || KINDS[k].beast || KINDS[k].load || KINDS[k].lotus || KINDS[k].star, man = (kind, pose, i = 0) => sprite(`${kind}-${pose}-${i}`, pose === 'bow' ? 120 : 92, high(kind) ? 128 : 112, 3.6, 44, high(kind) ? 116 : 100, C => figure(C, { ...KINDS[kind], ...POSES[pose](i) }), 1, {});
 // what is left when a figure is chiselled off the wall
 const scar = (kind, pose, i = 0) => sprite(`scar-${kind}-${pose}-${i}`, 92, high(kind) ? 128 : 112, 3, 44, high(kind) ? 116 : 100, C => figure(C, { ...KINDS[kind], ...POSES[pose](i) }), 0, 'hack');

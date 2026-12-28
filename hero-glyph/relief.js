@@ -61,17 +61,19 @@ class Carver {
   // hacked out: the same outline, but gouged away with a chisel
   hack() { const { w, h, H, A, res } = this; this.halo = new Float32Array(w * h); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (A[i] > 127) { const a = x / res, b = y / res, u = a * .8 + b * .6, v = b * .8 - a * .6, s = Math.floor(v / 3.2), e = v / 3.2 - s; this.halo[i] = 1; H[i] = this.floor - 1.4 - 3.4 * vnoise(u * .22 + s * 7.3, s) - 1.8 * (1 - e) - vnoise(a * 1.3, b * 1.3) * 1.2; A[i] = 0; } this.T.fill(0); return this; }
   // finished sprite: colour + (height, normal). The mirrored facing gets its own normals, because light does not mirror
-  finish(seed = 1) {
+  finish(seed = 1, raw) {
     const { w, h, H, A, T, res } = this, S = new Float32Array(w * h).fill(this.floor), P = new Uint8ClampedArray(w * h * 4), M = new Uint8ClampedArray(w * h * 4), off = seed * 31;
     for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (A[i] > 127 || this.halo) { const a = x / res + off, b = y / res; S[i] = H[i] + (this.halo ? 0 : 1) * ((vnoise(a * 1.9, b * 1.9) - .5) * .13 - Math.max(0, vnoise(a * .45, b * .45) - .86) * 2.5); }
     for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const hl = this.halo ? this.halo[i] : 0; if (!A[i] && !hl) continue; const al = A[i] > 127 ? A[i] : Math.max(A[i], hl * 190), k = i * 4, ux = x / res + off, uy = y / res, F = this.floor;
       let nx = -((x < w - 1 ? S[i + 1] : F) - (x ? S[i - 1] : F)) * res / 2, ny = -((y < h - 1 ? S[i + w] : F) - (y ? S[i - w] : F)) * res / 2; const q = 1 / Math.sqrt(1 + nx * nx + ny * ny); nx *= q; ny *= q;
       const v = .9 + fbm2(ux * .09, uy * .09) * .2 + (vnoise(ux * 2.2, uy * 2.2) - .5) * .07, ts = T[k + 3], wear = ts ? (T[k] === PIG.red[0] ? .5 : T[k] === PIG.dark[0] ? .45 : .14) * ts / 255 * Math.min(1, Math.max(0, (fbm2(ux * .13 + 40, uy * .13) - .3) * 4)) * (.75 + .25 * vnoise(ux * 1.4, uy * 1.4)) : 0;
       for (let c = 0; c < 3; c++) P[k + c] = (STONE[c] + (T[k + c] - STONE[c]) * wear) * v; P[k + 3] = al; M[k] = (A[i] > 127 || hl ? H[i] : this.floor + 2) / HMAX * 255; M[k + 1] = 128 + nx * 127; M[k + 2] = 128 + ny * 127; M[k + 3] = al; }
-    this.H = this.A = this.T = null;
+    this.H = this.A = this.T = null; const o = { P, M, w, h, uw: this.uw, uh: this.uh, ox: this.ox, oy: this.oy }; return raw ? o : Carver.mount(o);
+  }
+  static mount({ P, M, w, h, uw, uh, ox, oy }) {
     const cv = (d, flip, vf) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); if (flip) { const o = new Uint32Array(w * h), s = new Uint32Array(d.buffer); for (let y = 0; y < h; y++) for (let q = 0; q < w; q++) o[y * w + q] = s[y * w + w - 1 - q]; d = new Uint8ClampedArray(o.buffer); } if (vf) { const o = new Uint32Array(w * h), s = new Uint32Array(d.buffer); for (let y = 0; y < h; y++) o.set(s.subarray((h - 1 - y) * w, (h - y) * w), y * w); d = new Uint8ClampedArray(o.buffer); } x.putImageData(new ImageData(d, w, h), 0, 0); return c; };
     const make = (flip, vf) => { if (!flip && !vf) return { P: cv(P), M: cv(M) }; const N = M.slice(); if (flip) for (let i = 1; i < N.length; i += 4) N[i] = 256 - N[i]; if (vf) for (let i = 2; i < N.length; i += 4) N[i] = 256 - N[i]; return { P: cv(P, flip, vf), M: cv(N, flip, vf) }; };
-    return { r: make(false), l: null, make, w: this.uw, h: this.uh, ox: this.ox, oy: this.oy };
+    return { r: make(false), l: null, make, w: uw, h: uh, ox, oy };
   }
 }
 // the live layer: two canvases, paint and surface
