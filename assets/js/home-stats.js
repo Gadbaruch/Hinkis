@@ -29,6 +29,7 @@
     const a = e.target.closest('a');
     if (!a) return;
     if (a.closest('.slide-all')) return send('home_see_all_clicked', { row: rowOf(a) });
+    if (a.matches('.job-site')) return send('home_site_clicked', { site: a.pathname.split('/').filter(Boolean).pop() });
     const s = a.closest('.slide');
     if (s) send('home_project_clicked', {
       row: rowOf(a), project: s.querySelector('h4').textContent.trim(),

@@ -118,6 +118,9 @@
 .job-more { position: absolute; inset: 0; opacity: 0; transition: opacity .15s; pointer-events: none; }
 .job.is-open .job-more { opacity: 1; transition: opacity .3s .15s; }
 .job-help { position: absolute; margin: 0; left: var(--right); right: var(--pad); top: calc(var(--title) + 18px); max-width: 74ch; font-size: 1.05rem; line-height: 1.4; }
+.job-site { display: inline-block; font-weight: 700; color: inherit; white-space: nowrap; pointer-events: auto; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.job-site:hover { text-decoration-thickness: 5px; }
+.job:not(.is-open) .job-site { pointer-events: none; }
 
 .slide-copy { flex: none; height: 8.6rem; padding-top: .55rem; }
 /* The highlights, all in view, then one big way in to everything else.
