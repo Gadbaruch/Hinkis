@@ -32,11 +32,12 @@
 
   // Counts which games get opened. Away from gadbaruch.com nothing is sent:
   // window.gameStats lists it instead.
+  // The page is about to be left, so the count can't wait in PostHog's queue.
   const log = window.gameStats = [];
   function count(game, how) {
     const e = ['game_opened', { game, how }];
     log.push(e);
-    if (location.hostname === 'gadbaruch.com') try { window.posthog.capture(...e); } catch {}
+    if (location.hostname === 'gadbaruch.com') try { window.posthog.capture(...e, { send_instantly: true, transport: 'sendBeacon' }); } catch {}
   }
   games.forEach(g => g.addEventListener('click', () => count(g.dataset.game, 'window')));
 
