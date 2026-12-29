@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>גד ברוך חינקיס, מפיק מוזיקלי</title>
-<meta name="claude:search" content="Draft homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has a black and white portrait of him in headphones, looking down at twelve record covers laid out like the pads of a beat machine in front of giant letters drawn by the sound, a player with clips from records he produced, and recommendations. Below: bio, services, history, discography and contact.">
+<meta name="claude:search" content="Homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has a black and white portrait of him in headphones, looking down at twelve record covers laid out like the pads of a beat machine in front of giant letters drawn by the sound, a player with clips from records he produced, and recommendations. Below: bio, services, history, discography and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="הפקה מוזיקלית, ביטים, כתיבת שירים וליווי ראפרים באולפן ועל הבמה. מהרעיון ועד המיקס הסופי.">
@@ -100,6 +100,18 @@ figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height
 .do,.past{grid-template-columns:minmax(0,1fr)}.slot{aspect-ratio:4/3}
 #disc{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
 }
+[hidden]{display:none!important}
+@media(min-width:761px){
+/* No quotes yet: the name takes their place. */
+.top:has(#quotes[hidden]) h1{font-size:min(9.4vw,21svh);line-height:.86}
+.top:has(#quotes[hidden]) h1 span{max-width:min-content}
+html[lang=he] .top:has(#quotes[hidden]) h1 .he,html[lang=en] .top:has(#quotes[hidden]) h1 .en{display:block}
+.top:has(#quotes[hidden]) .who p{font-size:clamp(19px,2vw,32px);margin-top:20px}
+.top:has(#quotes[hidden]) .box{justify-content:flex-end;padding-bottom:clamp(16px,3.2vw,48px)}
+.do:has(#studio[hidden]){grid-template-columns:minmax(0,1fr)}
+.do:has(#studio[hidden]) ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--x)}
+html[lang=he] .do:has(#studio[hidden]) ul.he,html[lang=en] .do:has(#studio[hidden]) ul.en{display:grid}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#play[aria-busy=true]{animation:none;opacity:.5}}
 </style>
 </head>
@@ -163,7 +175,7 @@ figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height
 {
 /* ---------- Content. Edit here. ---------- */
 // DRAFT shows an empty slot for everyone who hasn't sent a quote. Set to false before going live and those slots disappear.
-const DRAFT = true;
+const DRAFT = false;
 const QUOTES = [ // he / en: their real words only. photo: a file in media/
   {name:['יוסי פיין','Yossi Fine'], he:'', en:'', photo:''},
   {name:['פלד','Peled'], he:'', en:'', photo:''},
