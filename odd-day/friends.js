@@ -37,7 +37,7 @@ const Friends = (() => {
     catch { btn.after(el('input', { readOnly: true, value: url, className: 'field', ariaLabel: 'Link to copy' })); btn.nextSibling.select(); }
   }
   const show = (name, ...kids) => { view = name; root.replaceChildren(...kids.filter(Boolean), el('p', { className: 'trouble', role: 'status' }), plain('back to the drawings', () => { clean(); G.open(G.no()); })); G.pane('friends'); };
-  const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+  const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); Track.wake(); };
 
   // ---- who are you? ----
   function whoFields() {
@@ -58,7 +58,7 @@ const Friends = (() => {
     const w = me ? null : whoFields(), name = el('input', { id: 'gang', className: 'field', maxLength: 24, required: true, autocomplete: 'off' });
     const go = big('start the gang');
     const form = el('form', {}, el('label', { htmlFor: 'gang', textContent: 'What\'s the gang called?' }), name, ...(w ? w.nodes : []), latecomer(), go);
-    form.onsubmit = act(go, async () => { await w?.save(); const { code } = await call('/gang', { name: name.value, day: G.today(), seen: played() }); await sync(); at = gangs.findIndex(g => g.code === code); span = 'today'; await table(); });
+    form.onsubmit = act(go, async () => { await w?.save(); const { code } = await call('/gang', { name: name.value, day: G.today(), seen: played() }); Track.event('gang_started'); await sync(); at = gangs.findIndex(g => g.code === code); span = 'today'; await table(); });
     show('founding', el('h2', { textContent: me ? 'Another gang' : 'Race your friends' }), el('p', { textContent: me ? 'Your results count in every gang you\'re in.' : 'Same puzzle, fastest wins. No sign-up: you send a link, they pick a face.' }), form);
   }
   async function joining(code) {
@@ -66,7 +66,7 @@ const Friends = (() => {
     let g; try { g = await call('/peek/' + code); } catch (e) { trouble(e.message); return; }
     if (me) { await sync(); const i = gangs.findIndex(x => x.code === code); if (i >= 0) { at = i; clean(); return table(); } }
     const w = whoFields(), go = big('I\'m in'), form = el('form', {}, ...w.nodes, latecomer(), go);
-    form.onsubmit = act(go, async () => { await w.save(); await call('/join', { code, day: G.today(), seen: played() }); await sync(); at = Math.max(0, gangs.findIndex(x => x.code === code)); clean(); G.open(G.today()); if (!waiting()) await table(); });
+    form.onsubmit = act(go, async () => { await w.save(); await call('/join', { code, day: G.today(), seen: played() }); Track.event('gang_joined'); await sync(); at = Math.max(0, gangs.findIndex(x => x.code === code)); clean(); G.open(G.today()); if (!waiting()) await table(); });
     show('joining', el('h2', { textContent: `Join ${g.name}?` }), el('div', { className: 'line' }, ...g.members.slice(0, 8).map(m => el('figure', {}, mug(m.face), el('figcaption', { textContent: m.nick })))),
       el('p', { textContent: 'One ugly puzzle a day. Fastest wins, and every mistake costs 30 seconds.' }), form);
   }
@@ -99,7 +99,7 @@ const Friends = (() => {
     if (root.hidden && !['table', 'boss'].includes(view)) return;
     view = boss ? 'boss' : 'table';
     const tab = (k, t) => { const b = el('button', { textContent: t, onclick: () => { span = k; table(boss); } }); b.setAttribute('aria-pressed', span === k); return b; };
-    const invite = big(d.rows.length > 1 ? 'invite more' : 'send the invite'); invite.type = 'button'; invite.onclick = () => share(invite, `Join "${d.name}" on Odd Day. Same ugly puzzle, fastest wins.`, `${HOME}#gang-${d.code}`);
+    const invite = big(d.rows.length > 1 ? 'invite more' : 'send the invite'); invite.type = 'button'; invite.onclick = () => { Track.event('invite_shared'); return share(invite, `Join "${d.name}" on Odd Day. Same ugly puzzle, fastest wins.`, `${HOME}#gang-${d.code}`); };
     const mine = plain('my own link', () => share(mine, 'My private way back into Odd Day', `${HOME}#me-${me.key}`));
     show(view,
       gangs.length > 1 && el('div', { className: 'tabs' }, ...gangs.map((x, i) => { const b = el('button', { textContent: x.name, onclick: () => { at = i; table(); } }); b.setAttribute('aria-pressed', i === at); return b; })),
@@ -156,7 +156,8 @@ const Friends = (() => {
   function route() { const h = location.hash; let m; if (m = /^#gang-([a-z0-9]{12})$/i.exec(h)) { joining(m[1].toLowerCase()); return true; } if (m = /^#me-([a-z0-9]{12}\.[a-z0-9]{28})$/.exec(h)) { returning(m[1]); return true; } return false; }
   function init(game) {
     G = game; $('mates').onclick = () => { if (!G.busy()) root.hidden ? open() : (clean(), G.open(G.no())); };
-    addEventListener('hashchange', route); addEventListener('online', () => paying = pay());
+    addEventListener('hashchange', () => { if (route() && Track.awake()) clean(); }); // counting is on: don't leave a secret in the address
+    addEventListener('online', () => paying = pay());
     setInterval(() => { if (!root.hidden && view === 'table' && !document.hidden && !root.querySelector('[data-sure]') && !root.querySelector('input')) table(); }, 20000);
     const routed = route(); paying = pay();
     if (me) sync().then(d => { if (d?.run && !d.run.done && G.no() === G.today()) { const s = G.state(); if (!s.over && !s.clock && !s.tries.length && !s.off) { s.clock = Date.now() - d.run.elapsed; G.save(); if (!$('curtain').hidden) { G.pane('game'); G.enter(); } tock(); } } });

@@ -23,6 +23,14 @@ const shuffled = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { 
 const firstOrder = () => PZ.layout.slice(); // same opening for everyone
 const fresh = () => ({ order: firstOrder(), solved: [], found: 0, tries: [], over: false });
 let S = fresh(), picked = [], busy = false;
+// ---- counting (anonymous, see track.js) ----
+// `version` changes when a puzzle's answers change, so old and new numbers don't mix.
+const version = () => { let h = 7; for (const c of JSON.stringify(PZ.groups.map(g => [g.name, g.items]))) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+const count = (name, more) => Track.event(name, { puzzle: (NO - 1) % PUZZLES.length + 1, day: NO, version: version(), hard: PZ.hard, is_today: NO === today(), replay: !!S.replay, racing: !!S.clock, days_played: Object.keys(days()).length, seconds: S.secs || 0, ...more });
+// Counted once, the first time the drawings are really on screen.
+const seen = () => { if (S.seen || S.over || document.hidden || $('game').hidden || Friends.waiting()) return; S.seen = true; save(); count('puzzle_opened'); };
+setInterval(() => { if (S.seen && !S.over && !document.hidden && !$('game').hidden) S.secs = (S.secs || 0) + 1; }, 1000);
+addEventListener('pagehide', () => { if (S.seen && !S.over) save(); });
 const wrong = () => S.tries.filter(t => new Set(t.map(groupOf)).size > 1).length;
 
 // ---- sprites ----
@@ -108,6 +116,9 @@ async function submit() {
   busy = true; S.tries.push(picked.slice());
   const counts = [0, 0, 0, 0]; picked.forEach(id => counts[groupOf(id)]++);
   const hit = counts.indexOf(4);
+  const over = hit >= 0 ? S.found === 3 : wrong() >= MAX, close = Math.max(...counts) === 3;
+  count('guess', { guess: S.tries.length, right: hit >= 0, one_away: close, group: hit >= 0 ? PZ.groups[hit].name : close ? PZ.groups[counts.indexOf(3)].name : null, picks: picked.slice().sort().join(' '), found: S.found + (hit >= 0 ? 1 : 0), wrong: wrong() });
+  if (over) count('finished', { won: hit >= 0, wrong: wrong(), guesses: S.tries.length, found: S.found + (hit >= 0 ? 1 : 0), missed: hit >= 0 ? [] : PZ.groups.filter((g, i) => !S.solved.includes(i)).map(g => g.name) });
   if (hit >= 0) {
     say(pickOne(['Yes. Obviously.', 'Correct, you weirdo.', 'They were hoping you\'d notice.', 'Yep. Family reunion.']));
     const ids = picked.slice(); S.found++;
@@ -173,8 +184,9 @@ $('mix').onclick = () => {
   S.order = shuffled(S.order); layout(); save();
   left().forEach((id, i) => fly(tiles[id], from[id], i * 12, 20));
 };
-$('again').onclick = () => { S = fresh(); picked = []; save(); start(); enter(); };
+$('again').onclick = () => { S = fresh(); S.replay = true; picked = []; save(); start(); enter(); seen(); };
 $('copy').onclick = async () => {
+  count('result_copied', { won: S.found === 4 });
   const t = `ODD DAY no. ${NO}\n${S.found === 4 ? (wrong() ? wrong() + ' wrong' : 'no mistakes') : 'the drawings won'}\n${rowsOf()}\n${SITE}`;
   try { await navigator.clipboard.writeText(t); $('copy').textContent = 'copied!'; }
   catch { $('copyBox').value = t; $('copyBox').hidden = false; $('copyBox').select(); }
@@ -214,6 +226,7 @@ function open(n) {
   }
   start(); Friends.tock();
   if (Friends.waiting()) Friends.curtain(); else if (!S.tries.length) enter();
+  seen();
 }
 // ---- old ones ----
 function shelf() {
@@ -240,14 +253,14 @@ function tick() {
   $('next').textContent = `No. ${t + 1} turns up in ${m >= 60 ? Math.floor(m / 60) + 'h ' : ''}${m % 60}m.`;
   if (t !== shown && !busy) { const wasToday = NO === shown; shown = t; if (wasToday && (S.over || !S.tries.length) && $('friends').hidden) open(t); }
 }
-setInterval(tick, 15000); document.addEventListener('visibilitychange', tick);
+setInterval(tick, 15000); document.addEventListener('visibilitychange', () => { tick(); if (document.hidden) { if (S.seen && !S.over) save(); } else seen(); });
 
 sprite('logo', 'idle', $('logo'));
 if (innerWidth > 1180) for (const [side, name, m] of [['left', 'odd', 'idle'], ['right', 'gone', 'idle']]) { const s = sprite(name, m); s.classList.add('margin'); s.style[side] = '4vw'; s.setAttribute('aria-hidden', 'true'); document.body.append(s); }
 dirt();
 let lastW = innerWidth, lastH = innerHeight;
 addEventListener('resize', () => { rules(); if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 120) { lastW = innerWidth; lastH = innerHeight; dirt(); } });
-const Game = { sprite, open, today, enter, say, save, pane, no: () => NO, state: () => S, busy: () => busy };
+const Game = { sprite, open, today, enter: () => { enter(); seen(); }, say, save, pane, no: () => NO, state: () => S, busy: () => busy };
 if (/^#(gang|me)-/.test(location.hash)) { deal(); const d = store.get(KEY); if (d?.S?.order?.every(id => tiles[id])) S = d.S; start(); $('no').textContent = 'No. ' + NO; Friends.init(Game); } else { Friends.init(Game); open(NO); }
 tick();
 }
