@@ -5,14 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Products | Gad Baruch Hinkis</title>
-    <meta name="description" content="Music-creation platforms, apps, and instruments. PatchWorld, Jambl, WaveRider, SuperScaler, ChordMaster, LiveQuantizer, ChopTube." />
+    <meta name="description" content="Music-creation platforms, apps, and instruments. PatchWorld, Jambl, WaveRider, SuperScaler, ChordMaster, LiveQuantizer, ChopTube, TEN." />
     <link rel="stylesheet" href="../assets/css/styles.css?v=69" />
     <!-- Gumroad overlay checkout -->
     <script src="https://gumroad.com/js/gumroad.js"></script>
     <!-- PostHog analytics -->
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ai Ri init Vi Yi Rr zi Gi Zi capture calculateEventProperties en register register_once register_for_session unregister unregister_for_session sn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync an identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rn Ki createPersonProfile setInternalOrTestUser nn $i hn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Xi debug Mr tn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-        posthog.init('phc_xnKMLWMtY8jqdWP3FC6jYufoTHCnXN7nycNx5HZGT7gj', {
+        posthog.init('phc_xnKMLWMtY8jqdWP3FC6jYufoTHCnXN7nycNx5HZGT7gj', { before_send: e => /(^|\.)gadbaruch\.com$/.test(location.hostname) ? e : null,
             api_host: 'https://eu.i.posthog.com',
             defaults: '2026-01-30',
             person_profiles: 'identified_only',
@@ -33,6 +33,7 @@
           <a class="nav-link active" href="./">Products</a>
           <a class="nav-link" href="../live/">Live</a>
           <a class="nav-link" href="../music/">Music</a>
+          <a class="nav-link" href="../games/">Games</a>
           <a class="nav-link" href="../ideas/">Ideas</a>
           <a class="nav-link" href="../about/">About</a>
         </nav>
@@ -89,6 +90,42 @@
               <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.jambl.app&pli=1" target="_blank" rel="noopener noreferrer">Android</a>
               <a class="btn btn-secondary" href="https://jambel.app/" target="_blank" rel="noopener noreferrer">Website</a>
               <button class="btn btn-secondary" data-open-modal="jambl">More info</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Infinite Crate ────────────────────────────────────────── -->
+      <section class="home-feature home-feature-tech" id="infinite-crate">
+        <div class="container home-feature-inner">
+          <div class="home-feature-copy">
+            <p class="home-feature-kicker">03 · Apps &amp; Platforms</p>
+            <h2 class="home-feature-title">Infinite Crate</h2>
+            <p class="home-feature-tagline">Mac · Free beta</p>
+            <p class="home-feature-desc">Type what you want to hear and get an original sample to work with.</p>
+            <div class="home-feature-actions">
+              <a class="btn btn-primary" href="../infinite-crate/">Hear examples and get it</a>
+            </div>
+          </div>
+          <a class="home-feature-media" href="../infinite-crate/" aria-label="Open Infinite Crate">
+            <img src="../assets/images/infinite-crate-hero.jpg" alt="Infinite Crate: a pixel-art record shop with a search panel for samples" loading="lazy">
+          </a>
+        </div>
+      </section>
+
+      <!-- ── Fullspectra ───────────────────────────────────────────── -->
+      <section class="home-feature home-feature-tech home-feature-flip" id="fullspectra">
+        <div class="container home-feature-inner">
+          <a class="home-feature-media" href="https://fullspectra.org/" target="_blank" rel="noopener noreferrer" aria-label="Open Fullspectra">
+            <img src="../assets/images/fullspectra-hero.jpg" alt="Fullspectra, a guide to music software" loading="lazy">
+          </a>
+          <div class="home-feature-copy">
+            <p class="home-feature-kicker">04 · Apps &amp; Platforms</p>
+            <h2 class="home-feature-title">Fullspectra</h2>
+            <p class="home-feature-tagline">Web · Free</p>
+            <p class="home-feature-desc">A guide to 2,500 music tools, sorted by how they sound. Every tool links to the people who make it.</p>
+            <div class="home-feature-actions">
+              <a class="btn btn-primary" href="https://fullspectra.org/" target="_blank" rel="noopener noreferrer">Find a tool</a>
             </div>
           </div>
         </div>
@@ -237,6 +274,25 @@
                   <a class="btn btn-primary" style="font-size:.75rem;padding:.4rem .9rem;" href="https://choptube.gadbaruch.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open app</a>
                   <a class="btn btn-secondary" style="font-size:.75rem;padding:.4rem .9rem;" href="https://www.youtube.com/watch?v=dvXRfej62pc" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Watch demo</a>
                   <button class="btn btn-secondary" style="font-size:.75rem;padding:.4rem .9rem;" data-open-modal="choptube">More info</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TEN -->
+            <div class="fumu-card" id="ten" style="cursor:default;">
+              <div class="fumu-card-art" style="background:#413b5d;">
+                <img src="../assets/images/ten-keys.png" alt="TEN — eight coloured computer keys" style="width:auto;height:auto;max-width:86%;max-height:102px;object-fit:contain;">
+                <span class="fumu-card-art-label">Web App</span>
+              </div>
+              <div class="fumu-card-copy">
+                <div class="fumu-card-meta">
+                  <h3>TEN</h3>
+                  <span class="fumu-card-price">Free</span>
+                </div>
+                <div class="fumu-card-platform">Web · Desktop</div>
+                <p class="fumu-card-desc">Your keyboard is a music studio. Loop it, jam on it, play it live. A groovebox you play with your computer keys, free in the browser.</p>
+                <div class="fumu-card-actions">
+                  <a class="btn btn-primary" style="font-size:.75rem;padding:.4rem .9rem;" href="https://gadbaruch.com/ten" target="_blank" rel="noopener noreferrer">Open TEN</a>
                 </div>
               </div>
             </div>

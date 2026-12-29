@@ -6,18 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gad Baruch Hinkis — Music, Tech & Ideas</title>
     <meta name="description" content="The full body of work: artist projects, music-tech products, software instruments, and ideas. One ecosystem." />
-    <link rel="stylesheet" href="./assets/css/styles.css?v=69" />
+    <link rel="stylesheet" href="./assets/css/styles.css?v=70" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=30" />
     <!-- PostHog analytics -->
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ai Ri init Vi Yi Rr zi Gi Zi capture calculateEventProperties en register register_once register_for_session unregister unregister_for_session sn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync an identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rn Ki createPersonProfile setInternalOrTestUser nn $i hn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Xi debug Mr tn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-        posthog.init('phc_xnKMLWMtY8jqdWP3FC6jYufoTHCnXN7nycNx5HZGT7gj', {
+        posthog.init('phc_xnKMLWMtY8jqdWP3FC6jYufoTHCnXN7nycNx5HZGT7gj', { before_send: e => /(^|\.)gadbaruch\.com$/.test(location.hostname) ? e : null,
             api_host: 'https://eu.i.posthog.com',
             defaults: '2026-01-30',
             person_profiles: 'identified_only',
         })
     </script>
   </head>
-  <body>
+  <body class="home">
 
     <!-- Custom cursor -->
     <div class="cursor-dot" aria-hidden="true"></div>
@@ -34,6 +35,7 @@
           <a class="nav-link" href="./products/">Products</a>
           <a class="nav-link" href="./live/">Live</a>
           <a class="nav-link" href="./music/">Music</a>
+          <a class="nav-link" href="./games/">Games</a>
           <a class="nav-link" href="./ideas/">Ideas</a>
           <a class="nav-link" href="./about/">About</a>
         </nav>
@@ -42,201 +44,166 @@
 
     <main>
 
-      <!-- ── Hero ─────────────────────────────────────────────────── -->
-      <section class="hero">
-        <div class="container hero-inner">
-
-          <!-- Left: copy -->
-          <div class="hero-copy">
-            <div class="hero-eyebrow reveal">
-              <span class="hero-status-dot" aria-hidden="true"></span>
-              Music Producer · Instrument Designer · Live Performer · Startup Founder
-            </div>
-
-            <h1 class="hero-name hero-name-row reveal reveal-delay-1" aria-label="Gad Baruch Hinkis">
-              <span class="hero-name-gad">GAD</span><span class="hero-name-baruch">Baruch</span><span class="hero-name-hinkis">Hinkis</span>
-            </h1>
-
-            <p class="hero-tagline reveal reveal-delay-2">
-              Genre-pushing music and next-generation instruments — built around human spontaneity, flow state, and the social side of music-making. New technology in service of immediacy, intuition, and soul.
-            </p>
-
-            <div class="hero-actions reveal reveal-delay-3">
-              <a class="btn btn-primary" href="./music/">Hear the music</a>
-              <a class="btn btn-secondary" href="./products/">See the products</a>
-              <a class="btn btn-secondary" href="./live/">Book for events</a>
-            </div>
-
-            <div class="social-row reveal reveal-delay-3" aria-label="Social links">
-              <a class="home-social" href="https://www.linkedin.com/in/gadhinkis/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38zm.22-4.24C7.16 3.14 6.3 2.3 5.26 2.3S3.38 3.14 3.38 4.26 4.22 6.2 5.24 6.2h.02c1.06 0 1.9-.84 1.9-1.94zM20.62 20h-3.38v-6.17c0-1.55-.55-2.61-1.94-2.61-1.05 0-1.68.71-1.96 1.39-.1.24-.13.58-.13.92V20H9.83s.04-10.52 0-11.5h3.38v1.63c.45-.7 1.24-1.7 3.03-1.7 2.21 0 3.88 1.44 3.88 4.54z"/></svg>
-                <span>LinkedIn</span>
-              </a>
-              <a class="home-social" href="https://www.facebook.com/gadbaruch" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.07c0-.87.24-1.47 1.49-1.47H16.7V3.92c-.31-.04-1.38-.12-2.61-.12-2.58 0-4.34 1.58-4.34 4.48V10H6.8v3h2.95v8z"/></svg>
-                <span>Facebook</span>
-              </a>
-              <a class="home-social" href="https://he.wikipedia.org/wiki/%D7%92%D7%93_%D7%91%D7%A8%D7%95%D7%9A_%D7%97%D7%99%D7%A0%D7%A7%D7%99%D7%A1" target="_blank" rel="noopener noreferrer" aria-label="Wikipedia">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2h-1.22c-.65 0-1.04.12-1.2.37-.16.24-.11.63.15 1.17l3.27 7.1L17.6 20l-3.03-6.52L10.75 20 7.3 12.9l-2.1 4.78L2 8.56l1.93-.92 1.73 4.08 1.9-4.32-.27-.62c-.23-.52-.5-.78-.8-.78H4zm5.72 2 .92 2.08L12.1 12.3 13.7 8.7 12.94 7zm4.78 0 .85 1.83-.9 2.04-1.65-3.87zm-7.25 4.5 1.77 3.83 1.08-2.47-1.78-4.02zm9.42.1-1.43 3.28 1.52 3.28 1.63-2.18z"/></svg>
-                <span>Wikipedia</span>
-              </a>
-            </div>
-          </div>
-
+      <!-- ── The name is an instrument (assets/js/home.js) ─────────── -->
+      <section class="play" aria-label="Play the name">
+        <h1 class="play-name"><span class="t-loud">GAD</span> <span class="t-soul">Baruch</span> <span class="t-slab">Hinkis</span></h1>
+        <div class="play-main">
+          <div class="play-stage" id="play-stage" role="group" aria-label="Playable letters"></div>
+          <button class="face" id="face" type="button" aria-label="Collage of Gad's face, cut from his shows and videos, with scenes from his projects. Press for a new mix."></button>
         </div>
-
-        <!-- Loud-and-proud portrait (drop file at assets/images/hero-portrait.jpg) -->
-        <div class="hero-portrait" aria-hidden="true">
-          <img src="./assets/images/hero-portrait.jpg" alt=""
-               onerror="this.parentNode.remove()">
-        </div>
-
-        <div class="hero-scroll" id="hero-scroll" aria-hidden="true">
-          <span>Scroll</span>
-          <div class="hero-scroll-line"></div>
-        </div>
-      </section>
-
-      <!-- ══════════════════════════════════════════════════════════════
-           ACTIVE PROJECTS — full-flow scroll
-      ══════════════════════════════════════════════════════════════ -->
-
-      <!-- ── Apps & Platforms (compact) ───────────────────────────── -->
-      <section class="section" id="home-apps" style="padding-top: 3rem;">
-        <div class="container">
-          <p class="section-label">Apps &amp; Platforms</p>
-          <div class="big-app-grid">
-
-            <a class="big-app-card" href="./products/#patchworld">
-              <div class="big-app-art">
-                <img src="./assets/images/patchworld-hero.png" alt="PatchWorld" onerror="this.style.display='none'">
-              </div>
-              <div class="big-app-copy">
-                <div class="big-app-platform">XR · Meta Quest</div>
-                <h2>PatchWorld</h2>
-                <p>An immersive music-making platform for Meta Quest. Build worlds, make music, perform live in XR.</p>
-                <div class="big-app-actions">
-                  <span class="btn btn-primary">See on Products →</span>
-                </div>
-              </div>
-            </a>
-
-            <a class="big-app-card" href="./products/#jambl">
-              <div class="big-app-art">
-                <img src="./assets/images/jambl-hero.png" alt="Jambl" onerror="this.style.display='none'">
-              </div>
-              <div class="big-app-copy">
-                <div class="big-app-platform">iOS · Android · Freemium</div>
-                <h2>Jambl</h2>
-                <p>A playful mobile music-creation app. Make beats, jam with loops, share tracks — fun first, powerful second.</p>
-                <div class="big-app-actions">
-                  <span class="btn btn-primary">See on Products →</span>
-                </div>
-              </div>
-            </a>
-
+        <div class="play-bar">
+          <p class="play-hint">Play my name: tap it, drag across it or type it. Start the loop and it repeats whatever you play. Hover my face to recut it, click to change everything.</p>
+          <div class="play-controls">
+            <button class="btn" type="button" id="play-toggle" aria-pressed="false">Start the loop</button>
+            <button class="btn btn-clear" type="button" id="play-beat" hidden>Beat off</button>
+            <button class="btn btn-clear" type="button" id="play-clear" hidden>Clear</button>
           </div>
         </div>
       </section>
 
-      <!-- ── FUMU Plugins ──────────────────────────────────────────── -->
-      <section class="home-feature home-feature-plugins" id="home-fumu">
-        <div class="container">
-          <p class="home-feature-kicker" style="color: var(--aqua);">03 · Plugins &amp; Tools</p>
-          <h2 class="home-feature-title" style="margin-bottom: .4rem;">FUMU</h2>
-          <p class="home-feature-tagline" style="margin-bottom: 1rem;">Plugins &amp; tools for Ableton Live, VST, AU, and the web</p>
-          <p class="home-feature-desc" style="max-width: 60ch; margin-bottom: 2rem;">Studio instruments and MIDI tools that work the way you actually compose. WaveRider, SuperScaler, ChordMaster, LiveQuantizer — each one solves something real.</p>
-
-          <div class="home-fumu-grid">
-            <a class="home-fumu-chip" href="./products/#waverider">
-              <div class="home-fumu-thumb"><img src="https://public-files.gumroad.com/79h3crp112cssyshn5fyinspxqky" alt="WaveRider" onerror="this.style.display='none'"></div>
-              <span class="home-fumu-name">WaveRider</span>
-              <span class="home-fumu-tag">Synth · Free</span>
-            </a>
-            <a class="home-fumu-chip" href="./products/#superscaler">
-              <div class="home-fumu-thumb"><img src="https://public-files.gumroad.com/250hfdmn5b6gymnyg6ugp7h76bj9" alt="SuperScaler" onerror="this.style.display='none'"></div>
-              <span class="home-fumu-name">SuperScaler</span>
-              <span class="home-fumu-tag">M4L · Free</span>
-            </a>
-            <a class="home-fumu-chip" href="./products/#chordmaster">
-              <div class="home-fumu-thumb"><img src="https://public-files.gumroad.com/idrzf01t78fk2k2mn5ordqfuq4qf" alt="ChordMaster" onerror="this.style.display='none'"></div>
-              <span class="home-fumu-name">ChordMaster</span>
-              <span class="home-fumu-tag">M4L · Free</span>
-            </a>
-            <a class="home-fumu-chip" href="./products/#livequantizer">
-              <div class="home-fumu-thumb"><img src="https://public-files.gumroad.com/u0kj4ei411jr3vge78uu90yyg965" alt="LiveQuantizer" onerror="this.style.display='none'"></div>
-              <span class="home-fumu-name">LiveQuantizer</span>
-              <span class="home-fumu-tag">M4L · Free</span>
-            </a>
-          </div>
-
-          <div class="home-feature-actions" style="margin-top: 2.2rem;">
-            <a class="btn btn-primary" href="./fumu/">See all FUMU plugins</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── Voice of Gad ─────────────────────────────────────────── -->
-      <section class="home-feature home-feature-music home-feature-flip" id="home-vog">
-        <div class="container home-feature-inner">
-          <div class="home-vog-embed">
-            <blockquote
-              class="tiktok-embed"
-              cite="https://www.tiktok.com/@voiceofgad/video/7620369624214867233"
-              data-video-id="7620369624214867233"
-              data-embed-from="oembed"
-              style="max-width: 340px; min-width: 280px; margin: 0;"
-            >
-              <section>
-                <a target="_blank" title="@voiceofgad" href="https://www.tiktok.com/@voiceofgad?refer=embed">@voiceofgad</a>
-              </section>
-            </blockquote>
-          </div>
-          <div class="home-feature-copy">
-            <p class="home-feature-kicker" style="color: var(--magenta);">04 · Live Music</p>
-            <h2 class="home-feature-title">Voice of Gad</h2>
-            <p class="home-feature-tagline">Live looping · Vocal · Experimental</p>
-            <p class="home-feature-desc">Voice-driven live performance built around character, rhythm, and real-time composition. Intimate, strange, and rhythmically dense. Growing on TikTok, moving into live venues.</p>
-            <div class="home-feature-actions">
-              <a class="btn btn-primary" href="mailto:gbhinkis@gmail.com">Book a show</a>
-              <a class="btn btn-secondary" href="./live/">Live page</a>
-              <a class="btn btn-secondary" href="https://www.tiktok.com/@voiceofgad" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <section class="intro" aria-label="What I do">
+        <div class="intro-pitch">
+          <h2>I make music, and the instruments that get everyone else playing.</h2>
+          <div>
+            <p>I'm a producer, product builder and performer. All of it comes back to play: finding new ways to make music, and getting more people to make it.</p>
+            <div class="intro-social">
+              <a class="btn" href="#contact">Work with me</a>
+              <a href="https://www.linkedin.com/in/gadhinkis/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://www.facebook.com/gadbaruch" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href="https://he.wikipedia.org/wiki/%D7%92%D7%93_%D7%91%D7%A8%D7%95%D7%9A_%D7%97%D7%99%D7%A0%D7%A7%D7%99%D7%A1" target="_blank" rel="noopener noreferrer">Wikipedia</a>
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- ── DJ Patchy ────────────────────────────────────────────── -->
-      <section class="home-feature home-feature-live" id="home-djpatchy">
-        <div class="container home-feature-inner">
-          <div class="home-feature-copy">
-            <p class="home-feature-kicker" style="color: var(--purple);">05 · Live Music</p>
-            <h2 class="home-feature-title">DJ Patchy</h2>
-            <p class="home-feature-tagline">DJ · Electronic · Club &amp; Festival</p>
-            <p class="home-feature-desc">High-energy DJ sets blending electronic, club, and eclectic sounds. From intimate club nights to festival stages — crowd-tailored journeys with a distinctive ear for musical narrative.</p>
-            <div class="home-feature-actions">
-              <a class="btn btn-primary" href="mailto:gbhinkis@gmail.com">Book a set</a>
-              <a class="btn btn-secondary" href="./live/">Live page</a>
+        <!-- One row is open at a time (assets/js/work.js) -->
+        <div class="work" id="work">
+          <article class="job job-music is-open">
+            <h3><button class="job-title" type="button" aria-expanded="true" aria-controls="job-music"><span data-fit="0">Music production</span></button></h3>
+            <p class="job-what">I write, produce and mix records, from hip-hop to electro-swing to things without a name yet.</p>
+            <div class="job-more" id="job-music">
+              <p class="job-help">Bring me a song, an album or half an idea. I can take it from first sketch to final mix, or join as co-writer and beatmaker.</p>
+              <ul class="slides" aria-label="Music production">
+                <li class="slide">
+                  <a class="slide-media" href="https://open.spotify.com/artist/1dvRHA0XFrTivR7SKlGlbS" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/record-pr.webp" alt="" loading="lazy"><video src="./assets/images/work/pr.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>PR Troopers</h4><p class="slide-sub">2004, hip-hop collective</p><p>It launched a new generation of Israeli rappers.</p><p class="slide-links"><a href="https://open.spotify.com/artist/1dvRHA0XFrTivR7SKlGlbS" target="_blank" rel="noopener noreferrer" aria-label="PR Troopers: Spotify">Spotify</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="https://open.spotify.com/album/2C41ZtQssGeUPfRhOpQjcF" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/record-peled.webp" alt="" loading="lazy"><video src="./assets/images/work/peled.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Peled &amp; Ortega</h4><p class="slide-sub">2007, ממשיכים לבעוט</p><p>I produced the album and mixed it with Yossi Fine.</p><p class="slide-links"><a href="https://open.spotify.com/album/2C41ZtQssGeUPfRhOpQjcF" target="_blank" rel="noopener noreferrer" aria-label="Peled &amp; Ortega: Spotify">Spotify</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="https://open.spotify.com/album/09g7W6QRRXWNGDvfDtBtJe" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/record-honkers.webp" alt="" loading="lazy"><video src="./assets/images/work/honkers.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Dirty Honkers</h4><p class="slide-sub">2010 to 2016, electro-swing</p><p>Three albums of swing, rap and heavy electronics.</p><p class="slide-links"><a href="https://open.spotify.com/album/09g7W6QRRXWNGDvfDtBtJe" target="_blank" rel="noopener noreferrer" aria-label="Dirty Honkers: Spotify">Spotify</a><a href="https://dirty-honkers.bandcamp.com/" target="_blank" rel="noopener noreferrer" aria-label="Dirty Honkers: Bandcamp">Bandcamp</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="https://open.spotify.com/album/1AYBQVfXtZrfzTy789Sqa2" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/record-abagada.webp" alt="" loading="lazy"><video src="./assets/images/work/abagada.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Abagada</h4><p class="slide-sub">2024, Koko</p><p>My solo project. Experimental hip-hop, all my own production.</p><p class="slide-links"><a href="https://open.spotify.com/album/1AYBQVfXtZrfzTy789Sqa2" target="_blank" rel="noopener noreferrer" aria-label="Abagada: Spotify">Spotify</a></p></div>
+                </li>
+                <li class="slide-all"><a href="./music/" aria-label="See all: All my music"><span class="see" aria-hidden="true"><span data-fit="0">SEE</span><span data-fit="0">ALL</span></span><span class="see-label">All my music&nbsp;→</span></a></li>
+              </ul>
             </div>
-          </div>
-          <div class="home-feature-media home-video-panel" id="djpatchy-home-panel" role="button" tabindex="0" aria-label="Play DJ Patchy video">
-            <img class="home-video-thumb" src="./assets/images/djpatchy-hero.jpg" alt="DJ Patchy live"
-                 onerror="this.src='https://img.youtube.com/vi/8Qjd0Ogv3xQ/maxresdefault.jpg'">
-            <div class="home-video-overlay">
-              <div class="home-video-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
+          </article>
+          <article class="job job-products">
+            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-products"><span data-fit="2">Music products</span></button></h3>
+            <p class="job-what">I lead, design and build apps, instruments and plugins that make music feel like play.</p>
+            <div class="job-more" id="job-products" inert>
+              <p class="job-help">I can take a product from idea to release, design how an instrument looks, feels and sounds, or build the prototype that proves it.</p>
+              <ul class="slides" aria-label="Music products">
+                <li class="slide">
+                  <a class="slide-media" href="https://www.meta.com/en-gb/experiences/patchworld-build-worlds-music-games/3715150718552632/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/patchworld.webp" alt="" loading="lazy"><video src="./assets/images/work/patchworld.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>PatchWorld</h4><p class="slide-sub">Meta Quest</p><p>Build worlds, make music and perform live in VR, together.</p><p class="slide-links"><a href="https://www.meta.com/en-gb/experiences/patchworld-build-worlds-music-games/3715150718552632/" target="_blank" rel="noopener noreferrer" aria-label="PatchWorld: Try it on Quest">Try it on Quest</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="https://apps.apple.com/us/app/jambl-dj-band-beat-maker/id1125826534" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/jambl.webp" alt="" loading="lazy"><video src="./assets/images/work/jambl.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Jambl</h4><p class="slide-sub">iOS and Android</p><p>Make beats and jam with loops on your phone.</p><p class="slide-links"><a href="https://apps.apple.com/us/app/jambl-dj-band-beat-maker/id1125826534" target="_blank" rel="noopener noreferrer" aria-label="Jambl: iPhone">iPhone</a><a href="https://play.google.com/store/apps/details?id=com.jambl.app" target="_blank" rel="noopener noreferrer" aria-label="Jambl: Android">Android</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="./infinite-crate/" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/crate.webp" alt="" loading="lazy"></a>
+                  <div class="slide-copy"><h4>Infinite Crate</h4><p class="slide-sub">Mac app, free beta</p><p>Type what you want to hear, get an original sample.</p><p class="slide-links"><a href="./infinite-crate/" aria-label="Infinite Crate: Hear examples and get it">Hear examples and get it</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="https://fullspectra.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/fullspectra.webp" alt="" loading="lazy"><video src="./assets/images/work/spectra.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Fullspectra</h4><p class="slide-sub">Website, free</p><p>A guide to 2,500 music tools, sorted by how they sound.</p><p class="slide-links"><a href="https://fullspectra.org/" target="_blank" rel="noopener noreferrer" aria-label="Fullspectra: Find a tool">Find a tool</a></p></div>
+                </li>
+                <li class="slide-all"><a href="./products/" aria-label="See all: All products"><span class="see" aria-hidden="true"><span data-fit="2">See</span><span data-fit="2">all</span></span><span class="see-label">All products&nbsp;→</span></a></li>
+              </ul>
             </div>
-            <iframe class="home-video-iframe" id="djpatchy-home-iframe" src="about:blank" title="DJ Patchy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          </div>
+          </article>
+          <article class="job job-live">
+            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-live"><span data-fit="1">Performances and workshops</span></button></h3>
+            <p class="job-what">I play live shows and DJ sets, and give workshops and lectures on music and technology.</p>
+            <div class="job-more" id="job-live" inert>
+              <p class="job-help">For festivals, clubs, schools and companies: a looping vocal set, a DJ night, a full band, or a session where everyone makes something.</p>
+              <ul class="slides" aria-label="Performances and workshops">
+                <li class="slide">
+                  <a class="slide-media" href="https://www.youtube.com/watch?v=BseLa7Lgs6o" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/honkers.webp" alt="" loading="lazy"><video src="./assets/images/work/honkers-live.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Dirty Honkers</h4><p class="slide-sub">Live band</p><p>Electro-swing with horns, big beats and bigger outfits.</p><p class="slide-links"><a href="https://www.youtube.com/watch?v=BseLa7Lgs6o" target="_blank" rel="noopener noreferrer" aria-label="Dirty Honkers: Watch a show">Watch a show</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="https://www.tiktok.com/@voiceofgad" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="slide-type" aria-hidden="true"><span data-fit="1">Voice of Gad</span></span></a>
+                  <div class="slide-copy"><h4>Voice of Gad</h4><p class="slide-sub">Live looping show</p><p>Beatbox, loops and characters, made on the spot.</p><p class="slide-links"><a href="https://www.tiktok.com/@voiceofgad" target="_blank" rel="noopener noreferrer" aria-label="Voice of Gad: Watch on TikTok">Watch on TikTok</a></p></div>
+                </li>
+                <li class="slide">
+                  <div class="slide-media"><img src="./assets/images/work/djpatchy.webp" alt="" loading="lazy"><video src="./assets/images/work/djpatchy.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+                  <div class="slide-copy"><h4>DJ Patchy</h4><p class="slide-sub">DJ sets, on stage and in VR</p><p>Electronic and club sets that follow the crowd, from small rooms to festivals.</p></div>
+                </li>
+                <li class="slide">
+                  <div class="slide-media"><img src="./assets/images/work/vr.webp" alt="" loading="lazy"><video src="./assets/images/work/vr.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+                  <div class="slide-copy"><h4>Making music in VR</h4><p class="slide-sub">Workshop, half a day</p><p>Discover a studio without walls, and connect it to your own gear.</p></div>
+                </li>
+                <li class="slide-all"><a href="./live/" aria-label="See all: All shows and workshops"><span class="see" aria-hidden="true"><span data-fit="1">See</span><span data-fit="1">all</span></span><span class="see-label">All shows and workshops&nbsp;→</span></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="job job-art">
+            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-art"><span data-fit="3">Interactive experiences</span></button></h3>
+            <p class="job-what">I make installations and shows where the crowd is the band.</p>
+            <div class="job-more" id="job-art" inert>
+              <p class="job-help">Each one is built around the place it lives in, and nobody needs to know how to play.</p>
+              <ul class="slides" aria-label="Interactive experiences">
+                <li class="slide">
+                  <div class="slide-media"><img src="./assets/images/work/polyjam.webp" alt="" loading="lazy"><video src="./assets/images/work/polyjam.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+                  <div class="slide-copy"><h4>Polyjam</h4><p class="slide-sub">Interactive music installation</p><p>Strangers become an orchestra. Shown at Lollapalooza Berlin and the Jerusalem Film Festival.</p></div>
+                </li>
+                <li class="slide">
+                  <div class="slide-media"><img src="./assets/images/work/xr.webp" alt="" loading="lazy"><video src="./assets/images/work/xr.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+                  <div class="slide-copy"><h4>Live XR music show</h4><p class="slide-sub">Mixed reality performance</p><p>A concert played on virtual instruments in front of a real crowd.</p></div>
+                </li>
+                <li class="slide-all"><a href="./polyjam/" aria-label="See all: All installations"><span class="see" aria-hidden="true"><span data-fit="3">See</span><span data-fit="3">all</span></span><span class="see-label">All installations&nbsp;→</span></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="job job-fun">
+            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-fun"><span data-fit="0">Games and fun stuff</span></button></h3>
+            <p class="job-what">I make small games and web experiments, just because.</p>
+            <div class="job-more" id="job-fun" inert>
+              <p class="job-help">Free, in the browser, nothing to install.</p>
+              <ul class="slides" aria-label="Games and fun stuff">
+                <li class="slide">
+                  <a class="slide-media" href="./hero-glyph/" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/heroglyph.webp" alt="" loading="lazy"><video src="./assets/images/work/heroglyph.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Hero Glyph</h4><p class="slide-sub">Puzzle platformer, no words</p><p>You are carved into an Egyptian wall. Climb from prisoner to god.</p><p class="slide-links"><a href="./hero-glyph/" aria-label="Hero Glyph: Play">Play</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="https://gadbaruch.github.io/adam-stone/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/adamstone.webp" alt="" loading="lazy"><video src="./assets/images/work/adamstone.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Adam Stone and the Clay Name</h4><p class="slide-sub">Point-and-click adventure, beta</p><p>London and Prague, 1989. A restorer, a dead father, a door that is not there.</p><p class="slide-links"><a href="https://gadbaruch.github.io/adam-stone/" target="_blank" rel="noopener noreferrer" aria-label="Adam Stone and the Clay Name: Play">Play</a></p></div>
+                </li>
+                <li class="slide">
+                  <a class="slide-media" href="./odd-day/" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/oddday.webp" alt="" loading="lazy"><video src="./assets/images/work/oddday.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+                  <div class="slide-copy"><h4>Odd Day</h4><p class="slide-sub">Daily puzzle</p><p>Sixteen badly drawn things, four hidden groups. A new one every day.</p><p class="slide-links"><a href="./odd-day/" aria-label="Odd Day: Play">Play</a></p></div>
+                </li>
+                <li class="slide-all"><a href="./games/" aria-label="See all: All games"><span class="see" aria-hidden="true"><span data-fit="0">SEE</span><span data-fit="0">ALL</span></span><span class="see-label">All games&nbsp;→</span></a></li>
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- ── Contact form ─────────────────────────────────────────── -->
-      <section class="home-cta-band" id="contact">
-        <div class="container home-cta-inner">
-          <h2>Let's make something happen.</h2>
-          <p>Bookings · commissions · workshops · collaborations.</p>
+      <!-- ── Contact ──────────────────────────────────────────────── -->
+      <section class="band talk" id="contact">
+        <div>
+          <h2 class="type-text" data-type="[[[&quot;L&quot;, 0, 1], [&quot;e&quot;, 0, 1], [&quot;t&quot;, 0, 1], [&quot;’&quot;, 0, 1], [&quot;s&quot;, 0, 1]], [[&quot;m&quot;, 3, 1], [&quot;a&quot;, 3, 1], [&quot;k&quot;, 3, 1], [&quot;e&quot;, 3, 1]], [[&quot;s&quot;, 1, 1], [&quot;o&quot;, 1, 1], [&quot;m&quot;, 1, 1], [&quot;e&quot;, 1, 1], [&quot;t&quot;, 1, 1], [&quot;h&quot;, 1, 1], [&quot;i&quot;, 1, 1], [&quot;n&quot;, 1, 1], [&quot;g&quot;, 1, 1]], [[&quot;h&quot;, 2, 1], [&quot;a&quot;, 2, 1], [&quot;p&quot;, 2, 1], [&quot;p&quot;, 2, 1], [&quot;e&quot;, 2, 1], [&quot;n&quot;, 2, 1]]]" data-type-class="type-talk">Let's make something happen.</h2>
+          <p class="band-lead">Bookings, commissions, workshops, collaborations.</p>
+        </div>
+        <div>
           <form class="contact-form" id="contact-form" onsubmit="return sendContactMail(event)">
             <div class="contact-row">
               <label class="contact-field">
@@ -294,23 +261,12 @@
 
     <script src="./assets/js/site-data.js?v=69"></script>
     <script src="./assets/js/main.js?v=69"></script>
-    <script async src="https://www.tiktok.com/embed.js"></script>
-    <script>
-      (function() {
-        var panel = document.getElementById('djpatchy-home-panel');
-        if (!panel) return;
-        function play() {
-          if (panel.classList.contains('playing')) return;
-          panel.classList.add('playing');
-          document.getElementById('djpatchy-home-iframe').src =
-            'https://www.youtube.com/embed/8Qjd0Ogv3xQ?autoplay=1&rel=0';
-        }
-        panel.addEventListener('click', play);
-        panel.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
-        });
-      })();
-    </script>
+    <script src="./assets/js/stretch.js?v=6"></script>
+    <script src="./assets/js/band.js?v=7"></script>
+    <script src="./assets/js/home.js?v=15"></script>
+    <script src="./assets/js/face.js?v=9"></script>
+    <script src="./assets/js/work.js?v=10"></script>
+    <script src="./assets/js/home-stats.js?v=1"></script>
       <script>
       (function() {
         var btn = document.getElementById('nav-toggle');

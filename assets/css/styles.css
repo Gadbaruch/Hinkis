@@ -40,8 +40,8 @@
   --border-thin:  1px solid rgba(0,0,0,0.12);
 
   /* Neo-brutalist shadows */
-  --shadow-punch:    3px 3px 0 #0D0D0D;
-  --shadow-punch-lg: 5px 5px 0 #0D0D0D;
+  --shadow-punch:    none;
+  --shadow-punch-lg: none;
   --shadow:          0 2px 12px rgba(0,0,0,0.08);
   --shadow-lg:       0 8px 32px rgba(0,0,0,0.12);
 
@@ -159,7 +159,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
     align-items: stretch;
     background: var(--bg);
     border-bottom: var(--border);
-    box-shadow: 0 6px 0 var(--ink);
+    box-shadow: none;
     transform: translateY(-12px);
     opacity: 0;
     pointer-events: none;
@@ -206,7 +206,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   gap: 0.05em;
   text-decoration: none;
 }
-.brand-gbh:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+.brand-gbh:hover { transform: scale(1.015); box-shadow: none; }
 .brand-gbh span { background: transparent; padding: 0; }
 .brand-gbh .brand-g {
   font-family: var(--font-display);
@@ -250,6 +250,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   border-left: 1px solid rgba(0,0,0,0.1);
   transition: color .15s, background .15s;
 }
+@media (min-width: 821px) and (max-width: 940px) { .nav-link { padding: 0 .95rem; } }
 .nav-link:hover { color: var(--ink); background: var(--bg-raised); }
 .nav-link.active {
   color: var(--ink);
@@ -724,7 +725,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .ecosystem-card.active {
   transform: scale(1); opacity: 1;
   border-color: var(--aqua);
-  box-shadow: 3px 3px 0 var(--aqua);
+  box-shadow: none;
   z-index: 2;
 }
 .ecosystem-card.neighbor { transform: scale(.94); opacity: .72; }
@@ -739,7 +740,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   flex-grow: 1.18;
   transform: translateY(-4px);
   border-color: var(--aqua);
-  box-shadow: 3px 3px 0 var(--aqua);
+  box-shadow: none;
 }
 .ecosystem-card-static .ecosystem-image { min-height: 260px; }
 .ecosystem-card-static .cta-row { margin-top: auto; }
@@ -1006,8 +1007,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
   transition: transform .15s, box-shadow .15s, background .15s;
   cursor: pointer;
 }
-.btn:hover { transform: translate(-1px,-1px); box-shadow: var(--shadow-punch); }
-.btn:active { transform: translate(1px,1px); box-shadow: none; }
+.btn:hover { transform: scale(1.04); }
+.btn:active { transform: scale(.98); }
 
 .btn-primary  { background: var(--yellow); color: var(--ink); }
 .btn-primary:hover { background: #f5da00; }
@@ -1038,7 +1039,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 .product-card:hover {
   border-color: var(--aqua);
-  box-shadow: 3px 3px 0 var(--aqua);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 .product-card-inner {
@@ -1297,7 +1298,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .music-overview-card:hover {
   transform: translateY(-4px);
   border-color: var(--aqua);
-  box-shadow: 3px 3px 0 var(--aqua);
+  box-shadow: none;
 }
 .music-overview-art {
   min-height: 320px; padding: 1.25rem;
@@ -1319,7 +1320,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .home-overview-card:hover {
   transform: translateY(-4px);
   border-color: var(--aqua);
-  box-shadow: 3px 3px 0 var(--aqua);
+  box-shadow: none;
 }
 .home-overview-card .music-overview-art { height: 320px; min-height: 320px; transition: height .24s, min-height .24s; }
 .home-overview-card:hover .music-overview-art { height: 384px; min-height: 384px; }
@@ -1854,14 +1855,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
   background: #111;
   aspect-ratio: 4/3;
   overflow: hidden;
-  box-shadow: 10px 10px 0 var(--ink);
+  box-shadow: none;
   transition: transform .25s, box-shadow .25s;
   position: relative;
   width: 100%;
 }
 .home-feature-media:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 14px 14px 0 var(--ink);
+  transform: scale(1.015);
+  box-shadow: none;
 }
 .home-feature-media img {
   width: 100%; height: 100%;
@@ -1887,7 +1888,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   gap: 0;
   border: 3px solid var(--ink);
   background: rgba(0,0,0,0.08);
-  box-shadow: 10px 10px 0 var(--ink);
+  box-shadow: none;
   max-width: 760px;
 }
 .home-fumu-chip {
@@ -1969,7 +1970,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: none;
   transition: transform .2s;
 }
 .home-video-panel:hover .home-video-play { transform: scale(1.08); }
@@ -2091,10 +2092,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 .contact-field input:focus,
 .contact-field textarea:focus {
-  outline: none;
+  outline: 3px solid var(--aqua);
   background: var(--bg-raised);
-  box-shadow: 4px 4px 0 var(--ink);
-  transform: translate(-2px, -2px);
+  box-shadow: none;
 }
 .contact-actions {
   display: flex;
@@ -2166,7 +2166,7 @@ iframe[src*="gumroad.com"][src*="overlay"],
   position: relative;
   background: var(--bg);
   border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: none;
   padding: 2rem 1.8rem 1.8rem;
   display: flex;
   flex-direction: column;
@@ -2174,8 +2174,8 @@ iframe[src*="gumroad.com"][src*="overlay"],
   transition: transform .18s, box-shadow .18s;
 }
 .workshop-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0 var(--ink);
+  transform: scale(1.015);
+  box-shadow: none;
 }
 .workshop-num {
   position: absolute;
@@ -2243,7 +2243,7 @@ iframe[src*="gumroad.com"][src*="overlay"],
   min-height: 600px;
   padding: 1rem;
   border: 3px solid var(--ink);
-  box-shadow: 10px 10px 0 var(--ink);
+  box-shadow: none;
   background: var(--bg);
   overflow: hidden;
 }
@@ -2638,7 +2638,7 @@ iframe[src*="gumroad.com"][src*="overlay"],
 }
 .music-video-card {
   border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: none;
   background: #000;
   position: relative;
   aspect-ratio: 16/9;
@@ -2647,8 +2647,8 @@ iframe[src*="gumroad.com"][src*="overlay"],
   transition: transform .2s, box-shadow .2s;
 }
 .music-video-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0 var(--ink);
+  transform: scale(1.015);
+  box-shadow: none;
 }
 .music-video-card iframe {
   position: absolute; inset: 0;
@@ -2678,7 +2678,7 @@ iframe[src*="gumroad.com"][src*="overlay"],
   letter-spacing: .02em;
   text-transform: uppercase;
   line-height: 1;
-  text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
+  text-shadow: none;
   max-width: 80%;
 }
 .mv-sub {
@@ -2698,11 +2698,11 @@ iframe[src*="gumroad.com"][src*="overlay"],
   border-radius: 50%;
   background: var(--yellow);
   border: 3px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: none;
   z-index: 2;
   transition: box-shadow .2s;
 }
-.music-video-card:hover .mv-play { box-shadow: 8px 8px 0 var(--ink); }
+.music-video-card:hover .mv-play { box-shadow: none; }
 .mv-play::before {
   content: '';
   position: absolute;
@@ -2758,12 +2758,12 @@ iframe[src*="gumroad.com"][src*="overlay"],
 .fumu-row-art {
   aspect-ratio: 1 / 1;
   border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--ink);
+  box-shadow: none;
   background: #f5f0e8;
   overflow: hidden;
   transition: transform .2s, box-shadow .2s;
 }
-.fumu-row-art:hover { transform: translate(-2px,-2px); box-shadow: 12px 12px 0 var(--ink); }
+.fumu-row-art:hover { transform: scale(1.015); box-shadow: none; }
 .fumu-row-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .fumu-row-meta {

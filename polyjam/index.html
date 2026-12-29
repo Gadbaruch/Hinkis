@@ -44,7 +44,7 @@
         line-height: 0.92;
         letter-spacing: 0.02em;
         margin: 0 0 1rem;
-        text-shadow: 4px 4px 0 var(--ink);
+        text-shadow: none;
       }
       .polyjam-hero-overlay p {
         color: #eee;
@@ -93,13 +93,13 @@
         border-radius: 50%;
         background: var(--yellow);
         border: 3px solid var(--ink);
-        box-shadow: 6px 6px 0 var(--ink);
+        box-shadow: none;
         display: flex; align-items: center; justify-content: center;
         z-index: 2;
         transition: transform .2s, box-shadow .2s;
       }
       .polyjam-feature-video:hover .polyjam-play {
-        box-shadow: 10px 10px 0 var(--ink);
+        box-shadow: none;
       }
       .polyjam-play::before {
         content: '';
@@ -220,7 +220,7 @@
     <!-- PostHog analytics -->
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ai Ri init Vi Yi Rr zi Gi Zi capture calculateEventProperties en register register_once register_for_session unregister unregister_for_session sn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync an identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rn Ki createPersonProfile setInternalOrTestUser nn $i hn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Xi debug Mr tn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-        posthog.init('phc_xnKMLWMtY8jqdWP3FC6jYufoTHCnXN7nycNx5HZGT7gj', {
+        posthog.init('phc_xnKMLWMtY8jqdWP3FC6jYufoTHCnXN7nycNx5HZGT7gj', { before_send: e => /(^|\.)gadbaruch\.com$/.test(location.hostname) ? e : null,
             api_host: 'https://eu.i.posthog.com',
             defaults: '2026-01-30',
             person_profiles: 'identified_only',
@@ -239,6 +239,7 @@
           <a class="nav-link" href="../products/">Products</a>
           <a class="nav-link active" href="../live/">Live</a>
           <a class="nav-link" href="../music/">Music</a>
+          <a class="nav-link" href="../games/">Games</a>
           <a class="nav-link" href="../ideas/">Ideas</a>
           <a class="nav-link" href="../about/">About</a>
         </nav>
@@ -297,7 +298,7 @@
       <section>
         <div class="polyjam-feature">
           <div class="polyjam-feature-video" id="polyjam-video">
-            <div class="polyjam-poster" style="background-image: url('./assets/images/polyjam-hero.jpg');"></div>
+            <div class="polyjam-poster" style="background-image: url('../assets/images/polyjam-hero.jpg');"></div>
             <button class="polyjam-play" aria-label="Play video" type="button"></button>
             <iframe
               id="polyjam-iframe"
@@ -367,6 +368,22 @@
               <a href="mailto:gbhinkis@gmail.com">Get in touch →</a>
             </article>
 
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Live XR show ──────────────────────────────────────────── -->
+      <section id="live-xr" style="border-top: var(--border);">
+        <div class="polyjam-feature">
+          <a class="polyjam-feature-video" href="https://www.youtube.com/watch?v=8Qjd0Ogv3xQ" target="_blank" rel="noopener noreferrer" aria-label="Watch the live XR music show on YouTube">
+            <div class="polyjam-poster" style="background-image: url('../assets/images/live-xr-show.jpg');"></div>
+            <span class="polyjam-play"></span>
+          </a>
+          <div class="polyjam-feature-copy">
+            <p class="section-label" style="margin: 0;">Also by Gad</p>
+            <h2>Live XR music show</h2>
+            <p style="color: var(--muted); line-height: 1.65;">A mixed reality concert, played on virtual instruments in front of a real crowd.</p>
+            <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=8Qjd0Ogv3xQ" target="_blank" rel="noopener noreferrer" style="margin-top: .8rem;">Watch the show</a>
           </div>
         </div>
       </section>
