@@ -26,6 +26,10 @@ h1 span:hover { color: #fff; }
 .floor-kids { background: var(--sun); color: var(--deep); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(48px, 5.4vw, 72px); }
 .floor-name { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; font-size: clamp(36px, 4.4vw, 54px); }
 .floor-name small { font: 17px/1.5 Andika, Verdana, sans-serif; }
+/* Only one kids' game out: its name stands beside it. Drop floor-one when there are more. */
+.floor-one { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.floor-one .floor-name { grid-column: auto; flex-direction: column; }
+.floor-one .window { aspect-ratio: 16 / 10; }
 
 /* A game: its window, then its name painted on the wall */
 .game { display: block; text-decoration: none; }
@@ -70,7 +74,7 @@ h1 span:hover { color: #fff; }
   .top p { order: -1; padding: 0 0 18px; max-width: 26rem; }
   h1 { font-size: 20.4vw; }
   .roof { height: 34px; }
-  .floor, .floor-kids { grid-template-columns: minmax(0, 1fr); gap: 46px; padding: 40px 36px 42px; }
+  .floor, .floor-kids, .floor-one { grid-template-columns: minmax(0, 1fr); gap: 46px; padding: 40px 36px 42px; }
   .floor-kids .window { aspect-ratio: 16 / 10; }
   .game h2, .game h3, .floor-kids h3 { font-size: 40px; }
   .street { padding-inline: 36px; }
