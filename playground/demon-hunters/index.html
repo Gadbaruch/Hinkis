@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Crystal Demon Hunters — pixel brawler</title>
+<meta name="description" content="A pixel-art side-scrolling brawler. Pick Rumi, Mira or Zoe, take your blade through the neon city, and crack the crystal cores out of patterned demons.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #07040f;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none; -webkit-user-select: none;
+  }
+  #wrap {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(1100px 620px at 50% 10%, #2a1150 0%, #150a2c 50%, #07040f 100%);
+  }
+  canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    box-shadow: 0 0 0 2px #2b1a4d, 0 0 60px rgba(190, 70, 220, .35), 0 0 160px rgba(60, 200, 230, .16);
+  }
+
+  /* ---- touch controls ---- */
+  #pad { position: fixed; inset: auto 0 0 0; display: none;
+         padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+         justify-content: space-between; align-items: flex-end; pointer-events: none; }
+  #pad.on { display: flex; }
+  #pad .cluster { display: grid; gap: 6px; pointer-events: auto; }
+  #pad .dpad { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); }
+  #pad .dpad .sp { visibility: hidden; }
+  #pad .acts { grid-template-columns: repeat(2, 70px); grid-template-rows: repeat(2, 70px); }
+  #pad button {
+    pointer-events: auto;
+    border-radius: 12px;
+    border: 2px solid rgba(220, 180, 255, .55);
+    background: rgba(90, 50, 150, .34);
+    color: #f2e4ff; font-size: 15px; font-weight: 700; letter-spacing: .04em;
+    font-family: inherit;
+    backdrop-filter: blur(3px);
+  }
+  #pad .acts button { border-radius: 50%; font-size: 13px; }
+  #pad #btnA { background: rgba(230, 70, 150, .42); border-color: rgba(255, 190, 230, .8); }
+  #pad #btnB { background: rgba(255, 150, 40, .38); border-color: rgba(255, 220, 160, .8); }
+  #pad #btnS { background: rgba(70, 210, 230, .36); border-color: rgba(190, 250, 255, .8); }
+  #pad #btnJ { background: rgba(140, 110, 255, .38); border-color: rgba(205, 195, 255, .8); }
+  #pad button:active { filter: brightness(1.7); transform: scale(.94); }
+
+  /* style switch */
+  #topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 12;
+    display: flex; justify-content: flex-end; gap: 8px;
+    padding: 10px 14px; pointer-events: none;
+  }
+  #styleBtn {
+    pointer-events: auto;
+    font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    color: #f0e2ff; background: rgba(28, 12, 48, .72);
+    border: 1px solid rgba(190, 120, 255, .5); border-radius: 999px;
+    padding: 6px 14px 6px 10px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    backdrop-filter: blur(6px);
+    transition: background .15s, border-color .15s;
+  }
+  #styleBtn::before {
+    content: ''; width: 10px; height: 10px; border-radius: 2px;
+    background: linear-gradient(135deg, #ff3fa4 0 50%, #3fe8ff 50% 100%);
+    box-shadow: 0 0 8px rgba(255, 63, 164, .6);
+  }
+  #styleBtn:hover { background: rgba(58, 22, 96, .9); border-color: rgba(230, 170, 255, .9); }
+  #styleBtn:active { transform: scale(.96); }
+  /* fades back once you have seen it, so it never fights the HUD */
+  #styleBtn { animation: dhDim .9s 4s forwards; }
+  @keyframes dhDim { to { opacity: .22; } }
+  #topbar:hover #styleBtn, #styleBtn:focus-visible { opacity: 1 !important; }
+  @media (hover: none) { #styleBtn { animation-delay: 6s; } #styleBtn:active { opacity: 1 !important; } }
+  @media (pointer: coarse) { #styleBtn { font-size: 10px; padding: 5px 11px 5px 8px; } }
+
+  #rotate {
+    position: fixed; inset: 0; display: none; place-items: center; text-align: center;
+    background: #07040f; color: #e8d8ff; padding: 2rem; font-size: 15px; line-height: 1.6; z-index: 20;
+  }
+  @media (max-aspect-ratio: 3/4) and (pointer: coarse) {
+    /* style switch */
+  #topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 12;
+    display: flex; justify-content: flex-end; gap: 8px;
+    padding: 10px 14px; pointer-events: none;
+  }
+  #styleBtn {
+    pointer-events: auto;
+    font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    color: #f0e2ff; background: rgba(28, 12, 48, .72);
+    border: 1px solid rgba(190, 120, 255, .5); border-radius: 999px;
+    padding: 6px 14px 6px 10px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    backdrop-filter: blur(6px);
+    transition: background .15s, border-color .15s;
+  }
+  #styleBtn::before {
+    content: ''; width: 10px; height: 10px; border-radius: 2px;
+    background: linear-gradient(135deg, #ff3fa4 0 50%, #3fe8ff 50% 100%);
+    box-shadow: 0 0 8px rgba(255, 63, 164, .6);
+  }
+  #styleBtn:hover { background: rgba(58, 22, 96, .9); border-color: rgba(230, 170, 255, .9); }
+  #styleBtn:active { transform: scale(.96); }
+  @media (pointer: coarse) { #styleBtn { font-size: 10px; padding: 5px 11px 5px 8px; } }
+
+  #rotate { display: grid; }
+  }
+</style>
+</head>
+<body>
+  <div id="wrap"><canvas id="game"></canvas></div>
+
+  <div id="topbar">
+    <button id="styleBtn" type="button" title="Switch art style (G)">PIXEL</button>
+  </div>
+
+  <div id="pad">
+    <div class="cluster dpad">
+      <button class="sp"></button><button id="btnU" aria-label="up">▲</button><button class="sp"></button>
+      <button id="btnL" aria-label="left">◀</button><button class="sp"></button><button id="btnR" aria-label="right">▶</button>
+      <button class="sp"></button><button id="btnD" aria-label="down">▼</button><button class="sp"></button>
+    </div>
+    <div class="cluster acts">
+      <button id="btnJ" aria-label="jump">JUMP</button>
+      <button id="btnS" aria-label="special">SPEC</button>
+      <button id="btnB" aria-label="heavy">HEAVY</button>
+      <button id="btnA" aria-label="slash">SLASH</button>
+    </div>
+  </div>
+
+  <div id="rotate">Turn your phone sideways<br>to hunt demons.</div>
+
+  <script src="game.js"></script>
+</body>
+</html>

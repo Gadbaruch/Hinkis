@@ -2,41 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f4d47' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffd23f' d='M7 6h18v20H7z'/%3E%3Cpath stroke='%231f4d47' stroke-width='3' d='M16 6v20M7 14h18'/%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Games | Gad Baruch Hinkis</title>
-    <meta name="description" content="Free browser games by Gad Baruch Hinkis: a daily picture puzzle, a platformer carved into an Egyptian wall, a point-and-click mystery, a music game and a dress studio for small children." />
+    <title>Gad’s Games</title>
+    <meta name="description" content="Seven free browser games by Gad Baruch Hinkis: a daily picture puzzle, a platformer carved into an Egyptian wall, a point-and-click mystery, a music game, and three for kids." />
     <link rel="canonical" href="https://gadbaruch.com/games/" />
-    <link rel="stylesheet" href="../assets/css/styles.css?v=69" />
-    <style>
-      .gm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
-      .gm-card { display: flex; flex-direction: column; background: var(--bg); color: var(--ink);
-        border: var(--border); box-shadow: var(--shadow-punch-lg); transition: transform .18s ease, box-shadow .18s ease; }
-      .gm-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
-      .gm-card:focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px; }
-      .gm-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: var(--border); }
-      .gm-body { flex: 1; display: flex; flex-direction: column; gap: .9rem; padding: 1.5rem 1.5rem 1.75rem; }
-      .gm-body h3 { margin: 0; font: 800 clamp(1.4rem, 2.2vw, 1.9rem)/1.1 var(--font-title); }
-      .gm-body p { margin: 0; color: var(--ink-2); line-height: 1.6; max-width: 52ch; }
-      .gm-tags { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: .9rem; font-weight: 600; }
-      .gm-play { margin-top: auto; align-self: flex-start; padding: .4rem 1.4rem; border: var(--border-med); box-shadow: var(--shadow-punch);
-        background: var(--yellow); font: 400 1.35rem/1.4 var(--font-display); letter-spacing: .06em; }
-      .gm-card:hover .gm-play { background: var(--magenta); color: #fff; }
-      .gm-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
-      .gm-wide img { height: 100%; border-bottom: 0; border-right: var(--border); }
-      .gm-wide .gm-body { justify-content: center; }
-      .gm-wide .gm-play { margin-top: .4rem; }
-      .gm-odd { background: #efe9db; }
-      .gm-kids { padding-top: 0; }
-      .page-hero .page-hero-sub { color: var(--ink-2); }
-      @media (max-width: 800px) {
-        .gm-grid { grid-template-columns: minmax(0, 1fr); }
-        .gm-wide { display: flex; }
-        .gm-wide img { height: auto; border-right: 0; border-bottom: var(--border); }
-        .page-hero { padding: 3rem 0 2.5rem; }
-      }
-      @media (prefers-reduced-motion: reduce) { .gm-card, .gm-card:hover { transition: none; transform: none; } }
-    </style>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Londrina+Solid&display=swap" />
+    <link rel="stylesheet" href="../assets/css/games.css?v=5" />
     <!-- PostHog analytics -->
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ai Ri init Vi Yi Rr zi Gi Zi capture calculateEventProperties en register register_once register_for_session unregister unregister_for_session sn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync an identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rn Ki createPersonProfile setInternalOrTestUser nn $i hn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Xi debug Mr tn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -48,109 +21,99 @@
     </script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="container nav">
-        <a class="brand" href="../"><span>GAD</span> BARUCH HINKIS</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
-        <nav class="nav-links" id="nav-links" aria-label="Primary">
-          <a class="nav-link" href="../products/">Products</a>
-          <a class="nav-link" href="../live/">Live</a>
-          <a class="nav-link" href="../music/">Music</a>
-          <a class="nav-link active" href="./" aria-current="page">Games</a>
-          <a class="nav-link" href="../ideas/">Ideas</a>
-          <a class="nav-link" href="../about/">About</a>
-        </nav>
+    <header class="sky">
+      <a class="home-link" href="../">gadbaruch.com</a>
+      <div class="top">
+        <h1 aria-label="Gad’s Games"><span>G</span><span>A</span><span>D</span><span>’</span><span>S</span><span class="gap"></span><span>G</span><span>A</span><span>M</span><span>E</span><span>S</span></h1>
+        <p>Small games I make. They’re free and run in your browser, with nothing to install.</p>
       </div>
     </header>
-
-    <main>
-      <section class="page-hero">
-        <div class="container">
-          <h1 class="page-hero-title">Games</h1>
-          <p class="page-hero-sub">Small games I make. They&rsquo;re free and run in your browser, with nothing to install.</p>
-        </div>
+    <main class="house">
+      <div class="roof"></div>
+      <section class="floor" aria-label="Games">
+        <a class="game" href="../odd-day/" data-game="Odd Day">
+          <span class="window">
+            <span class="room"><img src="../odd-day/preview.jpg" alt="" loading="lazy"><video src="../assets/images/games/odd-day.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pane l"></span><span class="pane r"></span>
+          </span>
+          <h2>Odd Day</h2>
+          <span class="kind">Daily puzzle</span>
+          <span class="say">Sixteen badly drawn things, four hidden groups. Find the four that go together. There’s a new one every day.</span>
+          <span class="go">Play</span>
+        </a>
+        <a class="game" href="../hero-glyph/" data-game="Hero Glyph">
+          <span class="window">
+            <span class="room"><img src="../hero-glyph/preview.jpg" alt="" loading="lazy"><video src="../assets/images/games/hero-glyph.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pane l"></span><span class="pane r"></span>
+          </span>
+          <h2>Hero Glyph</h2>
+          <span class="kind">Puzzle platformer</span>
+          <span class="say">You’re carved into an Egyptian wall. Climb from prisoner to god, and past the gods. No words, only signs.</span>
+          <span class="go">Play</span>
+        </a>
+        <a class="game round" href="https://gadbaruch.github.io/adam-stone/" data-game="Adam Stone and the Clay Name">
+          <span class="window">
+            <span class="room"><img src="../assets/images/games/adam-stone.jpg" alt="" loading="lazy"><video src="../assets/images/games/adam-stone.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pane l"></span><span class="pane r"></span>
+          </span>
+          <h2>Adam Stone and the Clay Name</h2>
+          <span class="kind">Point-and-click adventure, beta</span>
+          <span class="say">London and Prague, November 1989. A quiet restorer, a dead father, and a door that isn’t there.</span>
+          <span class="go">Play</span>
+        </a>
+        <a class="game round" href="./cyber-ball/" data-game="Cyber Ball" data-needs="keyboard">
+          <span class="window">
+            <span class="room"><img src="../assets/images/games/cyber-ball.jpg" alt="" loading="lazy"><video src="../assets/images/games/cyber-ball.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pane l"></span><span class="pane r"></span>
+          </span>
+          <h2>Cyber Ball</h2>
+          <span class="kind">Music game, needs a keyboard</span>
+          <span class="say">Jam on your keyboard, roll the ball, smash the head. Everything you hear is what you play.</span>
+          <span class="go">Play</span>
+        </a>
       </section>
-
-      <section class="section">
-        <div class="container gm-grid">
-          <a class="gm-card gm-wide gm-odd" href="../odd-day/">
-            <img src="../odd-day/preview.jpg" alt="Hand-drawn Odd Day title above ten doodles with faces, including a toaster, a cactus and a snail" width="1200" height="630" />
-            <div class="gm-body">
-              <h3>Odd Day</h3>
-              <ul class="gm-tags"><li>Daily puzzle</li></ul>
-              <p>Sixteen badly drawn things, four hidden groups. Find the four that go together. There&rsquo;s a new one every day.</p>
-              <span class="gm-play">Play</span>
-            </div>
-          </a>
-
-          <a class="gm-card " href="../hero-glyph/">
-            <img src="../hero-glyph/preview.jpg" alt="Rows of figures, cattle and boats carved into a sandstone wall" width="1200" height="630" />
-            <div class="gm-body">
-              <h3>Hero Glyph</h3>
-              <ul class="gm-tags"><li>Puzzle platformer</li></ul>
-              <p>You&rsquo;re carved into an Egyptian wall. Climb from prisoner to god, and past the gods. No words, only signs.</p>
-              <span class="gm-play">Play</span>
-            </div>
-          </a>
-
-          <a class="gm-card " href="https://gadbaruch.github.io/adam-stone/">
-            <img src="../assets/images/games/adam-stone.jpg" alt="Pixel-art title screen: a huge clay figure in front of the moon over Prague in the rain" width="1200" height="630" />
-            <div class="gm-body">
-              <h3>Adam Stone and the Clay Name</h3>
-              <ul class="gm-tags"><li>Point-and-click adventure</li><li>Beta</li></ul>
-              <p>London and Prague, November 1989. A quiet restorer, a dead father, and a door that isn&rsquo;t there.</p>
-              <span class="gm-play">Play</span>
-            </div>
-          </a>
-
-          <a class="gm-card gm-wide" href="./cyber-ball/">
-            <img src="../assets/images/games/cyber-ball.jpg" alt="A chrome ball rolling down a road over a checkerboard towards a giant head with mismatched eyes" width="1200" height="630" />
-            <div class="gm-body">
-              <h3>Cyber Ball</h3>
-              <ul class="gm-tags"><li>Music game</li><li>Needs a keyboard</li></ul>
-              <p>Jam on your keyboard, roll the ball, smash the head. Everything you hear is what you play.</p>
-              <span class="gm-play">Play</span>
-            </div>
-          </a>
-        </div>
+      <section class="floor floor-kids" aria-labelledby="kids">
+        <div class="floor-name"><h2 id="kids" style="font-size:inherit">The kids’ floor</h2><small>Games my kids ask for, some of them designed by my daughter.</small></div>
+        <a class="game" href="https://gadbaruch.github.io/princess-dress-studio/" data-game="Princess dress studio">
+          <span class="window">
+            <span class="room"><img src="../assets/images/games/princess-dress-studio.jpg" alt="" loading="lazy"><video src="../assets/images/games/princess-dress-studio.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pane l"></span><span class="pane r"></span>
+          </span>
+          <h3>Princess dress studio</h3>
+          <span class="kind">Dress-up, no reading needed</span>
+          <span class="say">Pick one of twelve cloth-doll princesses, design her gown and room, then take her photograph.</span>
+          <span class="go">Play</span>
+        </a>
+        <a class="game" href="../playground/sparkle-trolls/" data-game="Sparkle Trolls">
+          <span class="window">
+            <span class="room"><img src="../assets/images/games/sparkle-trolls.jpg" alt="" loading="lazy"><video src="../assets/images/games/sparkle-trolls.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pane l"></span><span class="pane r"></span>
+          </span>
+          <h3>Sparkle Trolls</h3>
+          <span class="kind">Platform game, ages 4 and up</span>
+          <span class="say">Designed by my daughter. Rescue 18 trolls in a sky full of jewels. Nobody can lose.</span>
+          <span class="go">Play</span>
+        </a>
+        <a class="game" href="../playground/demon-hunters/" data-game="Crystal Demon Hunters">
+          <span class="window">
+            <span class="room"><img src="../assets/images/games/demon-hunters.jpg" alt="" loading="lazy"><video src="../assets/images/games/demon-hunters.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="pane l"></span><span class="pane r"></span>
+          </span>
+          <h3>Crystal Demon Hunters</h3>
+          <span class="kind">Arcade brawler, ages 7 and up</span>
+          <span class="say">Three hunters, a neon city, and cartoon demons that shatter into crystals. No blood.</span>
+          <span class="go">Play</span>
+        </a>
       </section>
-
-      <section class="section gm-kids">
-        <div class="container">
-          <h2>For small children</h2>
-          <div class="gm-grid" style="margin-top: 1.5rem;">
-          <a class="gm-card gm-wide" href="https://gadbaruch.github.io/princess-dress-studio/">
-            <img src="../assets/images/games/princess-dress-studio.jpg" alt="Cloth-doll princess portraits in gold oval frames on burgundy velvet" width="1200" height="630" />
-            <div class="gm-body">
-              <h3>Princess dress studio</h3>
-              <ul class="gm-tags"><li>Dress-up and design</li><li>No reading needed</li></ul>
-              <p>Pick one of twelve cloth-doll princesses, design her gown, wardrobe and room, then take her photograph.</p>
-              <span class="gm-play">Play</span>
-            </div>
-          </a>
-          </div>
+      <section class="street" aria-labelledby="door">
+        <button class="door" type="button" data-door aria-label="Open a surprise game"><span class="leaf"></span></button>
+        <div>
+          <h2 id="door">Can’t choose?</h2>
+          <p><button type="button" data-door>Take the front door</button> and end up in any one of them.</p>
         </div>
       </section>
     </main>
-
-    <footer class="site-footer site-footer-min">
-      <div class="container footer-inner">
-        <span class="brand-name">Gad Baruch Hinkis</span>
-        <div class="footer-copy">&copy; 2026</div>
-      </div>
-    </footer>
-
-    <script>
-      (function () {
-        var btn = document.getElementById('nav-toggle'), nav = document.getElementById('nav-links');
-        function set(open) {
-          nav.classList.toggle('open', open);
-          btn.setAttribute('aria-expanded', open);
-          btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        }
-        btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
-        document.addEventListener('click', function (e) { if (!nav.contains(e.target) && !btn.contains(e.target)) set(false); });
-      })();
-    </script>
+    <footer class="pavement"><p>Made by <a href="../">Gad Baruch Hinkis</a></p></footer>
+    <script src="../assets/js/games.js?v=2"></script>
   </body>
 </html>
