@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>גד ברוך חינקיס, מפיק מוזיקלי</title>
-<meta name="claude:search" content="Draft homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has a black and white portrait of him in headphones, looking down at eight record covers laid out like the pads of a beat machine in front of giant letters drawn by the sound, a player with clips from records he produced, and recommendations. Below: bio, services, history, discography and contact.">
+<meta name="claude:search" content="Draft homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has a black and white portrait of him in headphones, looking down at twelve record covers laid out like the pads of a beat machine in front of giant letters drawn by the sound, a player with clips from records he produced, and recommendations. Below: bio, services, history, discography and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="הפקה מוזיקלית, ביטים, כתיבת שירים וליווי ראפרים באולפן ועל הבמה. מהרעיון ועד המיקס הסופי.">
@@ -32,7 +32,7 @@ header a,header button{min-height:44px;display:inline-flex;align-items:center;te
 header a:hover,footer a:hover{text-decoration:underline}
 #lang{margin-inline-start:auto}
 .stage{grid-column:2;grid-row:1/-1;position:relative;overflow:clip;container-type:size}
-.stage>*{--p:min(50cqw,46cqh);--f:calc(100cqh - var(--p))}
+.stage>*{--p:min(33.4cqw,46cqh);--f:calc(100cqh - var(--p))}
 canvas{position:absolute;left:0;top:0;width:100%;height:var(--f)}
 .me{position:absolute;left:-13cqw;bottom:calc(var(--p) - var(--f)*.17);height:calc(var(--f)*1.02);aspect-ratio:1678/1516}
 .me *{position:absolute;inset:0;width:100%;height:100%}
@@ -43,11 +43,11 @@ h1{font-size:clamp(38px,4.5vw,76px);line-height:.95;letter-spacing:-.04em}
 .who p{font-size:clamp(17px,1.45vw,22px);line-height:1.3;margin-top:10px;max-width:30em}
 .box{padding:clamp(12px,2.2vh,26px) 0 16px;padding-inline-start:var(--x);display:flex;flex-direction:column;gap:clamp(10px,2vh,22px);min-height:0}
 
-#picks{position:absolute;left:0;bottom:0;height:var(--p);aspect-ratio:2/1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px;background:var(--ink)}
+#picks{position:absolute;left:0;bottom:0;height:var(--p);aspect-ratio:3/1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px;background:var(--ink)}
 #picks button{position:relative;transition:transform .08s}
 #picks button:active{transform:scale(.95)}
 #picks img{width:100%;height:100%;object-fit:cover}
-#picks [aria-current=true]::after{content:"";position:absolute;inset:0;border:6px solid var(--hot);pointer-events:none}
+#picks [aria-current=true]::after{content:"";position:absolute;inset:0;border:5px solid var(--hot);pointer-events:none}
 .now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;}
 .now b{display:block;font-size:20px;line-height:1.2}
 #play{width:56px;height:56px;border-radius:50%;background:var(--hot);display:grid;place-items:center}
@@ -78,7 +78,6 @@ figure.q{flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;a
 
 
 #disc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
-#disc>:first-child{grid-column:span 2;grid-row:span 2}
 .more bdi{display:inline-block}
 #disc img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}
 #disc b{display:block;font-size:21px;line-height:1.15}
@@ -93,9 +92,9 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
 
 @media(max-width:760px){
 .top{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
-header{padding-inline-end:var(--x);order:0}html[lang=en] :is(header,.who,.box){padding-left:var(--x)}.stage{order:1;height:52svh;min-height:380px}.me{left:-3cqw}
+header{padding-inline-end:var(--x);order:0}html[lang=en] :is(header,.who,.box){padding-left:var(--x)}.stage{order:1;height:47svh;min-height:340px}.me{left:-3cqw}
 .who{order:2;padding:12px var(--x) 0}.who p{margin-top:6px}.box{order:3;padding:12px var(--x) 0}
-#picks{gap:5px;padding:5px}#picks [aria-current=true]::after{border-width:4px}
+#picks{gap:4px;padding:4px}#picks [aria-current=true]::after{border-width:4px}
 #quotes{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;border-bottom:1px solid}
 figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height:none}
 .do,.past{grid-template-columns:minmax(0,1fr)}.slot{aspect-ratio:4/3}
@@ -145,7 +144,7 @@ figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height
 </section>
 
 <section id="work"><h2><span class="he">דיסקוגרפיה</span><span class="en">Discography</span></h2><div id="disc"></div>
-<p class="more"><span class="he">ועוד: </span><span class="en">Also: </span><bdi>Vndrshmukin, Experience (2004)</bdi>; <bdi>SFTC, Shmen for the Children (2007)</bdi>; <bdi>Endof, The Lowest Fi (2008)</bdi>; <bdi>Dirty Honkers, Just a Taste (2012), Blue (2015), Green (2016)</bdi></p></section>
+<p class="more"><span class="he">ועוד: </span><span class="en">Also: </span><bdi>Endof, The Lowest Fi (2008)</bdi>; <bdi>Dirty Honkers, Just a Taste (2012), Blue (2015), Green (2016)</bdi></p></section>
 
 <section id="send" class="send">
   <a class="big" href="mailto:gbhinkis@gmail.com?subject=%D7%A1%D7%A7%D7%99%D7%A6%D7%94"><span class="he">שלחו סקיצה</span><span class="en">Send a sketch</span></a>
@@ -153,6 +152,7 @@ figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height
 </section>
 </main>
 <footer>
+  <a href="../">gadbaruch.com</a>
   <a href="../live/"><span class="he">הופעות</span><span class="en">Live</span></a>
   <a href="../products/"><span class="he">כלים שבניתי</span><span class="en">Tools I built</span></a>
   <a href="https://www.instagram.com/abagada_mcdaddy_g/">Instagram</a>
@@ -181,7 +181,10 @@ const WORK = [
   {key:'ginger', who:['Dirty Honkers','Dirty Honkers'], song:'Gingerbread Man', album:'Death by Swing', year:2010, role:['הפקה, שירה','Production, vocals'], url:'album/19fiOjcO32dXRPYFCbWjOc'},
   {key:'superskrunk', who:['Dirty Honkers','Dirty Honkers'], song:'Static', album:'Superskrunk', year:2013, role:['הפקה, שירה','Production, vocals'], url:'album/2b8a6zEcsoBeFN6OTOi8iO'},
   {key:'lamp', who:['Dirty Honkers','Dirty Honkers'], song:'Street Lamp Swing', album:'Self Portrait in 3 Colors', year:2016, role:['הפקה, שירה','Production, vocals'], url:'album/09g7W6QRRXWNGDvfDtBtJe'},
-  {key:'hoodska', who:['The Hoodska Explosive','The Hoodska Explosive'], album:'The Misleading', year:2008, role:['הקלטה, הפקה, מיקס','Recording, production, mix'], url:'album/27kkRb3aZGCC9U73WywP5r'},
+  {key:'lukach', who:['לוקץ׳','Lukach'], song:'דובים', album:'לא דובים ולא יער', year:2007, role:['הפקה','Production'], url:'album/1OrBpiBf0oHH8Jd4Hcgp3Q'},
+  {key:'hoodska', who:['The Hoodska Explosive','The Hoodska Explosive'], song:'The Avraham Family', album:'The Misleading', year:2008, role:['הקלטה, הפקה, מיקס','Recording, production, mix'], url:'album/27kkRb3aZGCC9U73WywP5r'},
+  {key:'sftc', who:['SxFxTxC','SxFxTxC'], song:'Shmen for the Children', album:'God Bless SxFxTxC', year:2007, role:['חבר הלהקה','Band member'], url:'https://archive.org/details/birdsong020'},
+  {key:'vndr', who:['Vndrshmukin','Vndrshmukin'], song:'Who Is Da Killa', album:'The Vndrshmüken Expiriense', year:2004, role:['הפקה, מאסטר: אודי קומרן','Production, mastered by Udi Koomran'], url:'album/0LTH3MhHKoGGlQam6k7GSo'},
 ];
 const YEARS = [
   ['2000',['פרברים רפיוג׳יז','Parvarim Refugeez'],['היפ הופ בלהקה חיה, ממכבים־רעות','Hip-hop with a live band, from Maccabim-Re’ut']],
@@ -215,7 +218,7 @@ function render(){
   $('#years').replaceChildren(...YEARS.flatMap(([y,a,b])=>[el('dt',{textContent:y}),el('dd',{},el('b',{textContent:a[en]}),b[en])]));
   $('#disc').replaceChildren(...[...WORK].sort((a,b)=>b.year-a.year).map(w=>el('div',{},
     el('img',{src:`media/${w.key}.jpg`,alt:w.album,loading:'lazy'}), el('b',{},el('bdi',{textContent:w.who[en]})), el('bdi',{textContent:w.album}), `, ${w.year}`, el('div',{textContent:w.role[en]}),
-    el('a',{href:'https://open.spotify.com/'+w.url,target:'_blank',rel:'noopener',textContent:en?'Listen on Spotify':'להאזנה בספוטיפיי'}))));
+    el('a',{href:w.url.startsWith('http')?w.url:'https://open.spotify.com/'+w.url,target:'_blank',rel:'noopener',textContent:w.url.startsWith('http')?(en?'Listen on Archive.org':'להאזנה ב־Archive.org'):(en?'Listen on Spotify':'להאזנה בספוטיפיי')}))));
   title();
 }
 function title(note){
