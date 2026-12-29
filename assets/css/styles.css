@@ -250,6 +250,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   border-left: 1px solid rgba(0,0,0,0.1);
   transition: color .15s, background .15s;
 }
+@media (min-width: 821px) and (max-width: 940px) { .nav-link { padding: 0 .95rem; } }
 .nav-link:hover { color: var(--ink); background: var(--bg-raised); }
 .nav-link.active {
   color: var(--ink);
