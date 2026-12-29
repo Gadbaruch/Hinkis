@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>גד ברוך חינקיס, מפיק מוזיקלי</title>
-<meta name="claude:search" content="Draft homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has a black and white photo of him in headphones and sunglasses in front of giant letters drawn by the sound, a player with clips from records he produced, and recommendations. Below: bio, services, history, discography and contact.">
+<meta name="claude:search" content="Draft homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has a black and white portrait of him in front of giant letters drawn by the sound, a player with clips from records he produced, and recommendations. Below: bio, services, history, discography and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="הפקה מוזיקלית, ביטים, כתיבת שירים וליווי ראפרים באולפן ועל הבמה. מהרעיון ועד המיקס הסופי.">
@@ -13,7 +13,7 @@
 @font-face{font-family:ML;src:url(fonts/miriam-libre-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2013-2026;font-display:swap}
 @font-face{font-family:ML;font-weight:700;src:url(fonts/miriam-libre-hebrew-700-normal.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA;font-display:swap}
 @font-face{font-family:ML;font-weight:700;src:url(fonts/miriam-libre-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2013-2026;font-display:swap}
-:root{color-scheme:light;--ink:#0b0b0b;--g:#ff4a1c;--x:clamp(16px,3.2vw,48px)}
+:root{color-scheme:light;--ink:#0b0b0b;--g:#fff;--hot:#ff4a1c;--x:clamp(16px,3.2vw,48px)}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--g);color:var(--ink);font:17px/1.5 ML,Arial,sans-serif;overflow-x:clip}
@@ -33,9 +33,10 @@ header a:hover,footer a:hover{text-decoration:underline}
 #lang{margin-inline-start:auto}
 .stage{grid-column:2;grid-row:1/-1;position:relative;overflow:clip}
 canvas{position:absolute;inset:0;width:100%;height:100%}
-.me{position:absolute;left:0;bottom:0;height:71%;aspect-ratio:1662/1516}
+.me{position:absolute;left:2%;bottom:0;height:87%;aspect-ratio:1140/1566}
+.stage small{position:absolute;right:0;bottom:0;background:var(--g);padding:3px 10px}
 .me *{position:absolute;inset:0;width:100%;height:100%}
-.me i{background:var(--g);-webkit-mask:url(media/gad-shape.webp) 0 0/100% 100%;mask:url(media/gad-shape.webp) 0 0/100% 100%}
+.me i{background:var(--g);-webkit-mask:url(media/chin-shape.webp) 0 0/100% 100%;mask:url(media/chin-shape.webp) 0 0/100% 100%}
 html[lang=en] .top{direction:rtl}html[lang=en] .top>*{direction:ltr}html[lang=en] :is(header,.who,.box){padding-left:0;padding-right:var(--x)}
 .who{padding-inline-start:var(--x)}
 h1{font-size:clamp(38px,4.5vw,76px);line-height:.95;letter-spacing:-.04em}
@@ -45,11 +46,11 @@ h1{font-size:clamp(38px,4.5vw,76px);line-height:.95;letter-spacing:-.04em}
 #picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 #picks button{aspect-ratio:1;position:relative}
 #picks img{width:100%;height:100%;object-fit:cover}
-#picks [aria-current=true]::after{content:"";position:absolute;inset:-4px;border:4px solid var(--ink);pointer-events:none}
+#picks [aria-current=true]::after{content:"";position:absolute;inset:-4px;border:4px solid var(--hot);pointer-events:none}
 .now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}
 .now b{display:block;font-size:20px;line-height:1.2}
-#play{width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
-#play svg{width:19px;fill:#fff}
+#play{width:56px;height:56px;border-radius:50%;background:var(--hot);display:grid;place-items:center}
+#play svg{width:19px;fill:var(--ink)}
 #play .stop,#play[aria-pressed=true] .go{display:none}#play[aria-pressed=true] .stop{display:block}
 #play[aria-busy=true]{animation:b .7s infinite alternate}@keyframes b{to{opacity:.35}}
 #quotes{flex:1;min-height:0;display:flex;flex-direction:column;border-top:2px solid}
@@ -68,13 +69,14 @@ figure.q{flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;a
 .do li{list-style:none;font-size:clamp(32px,5.6vw,88px);line-height:1.02;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
 .do ul{padding:0 0 clamp(16px,4vw,60px)}
 .do li small{display:block;font-weight:400;letter-spacing:0;font-size:clamp(17px,1.4vw,21px);line-height:1.4;margin:.4em 0 1.1em;max-width:32em}
-.do figure{justify-self:end}.do figure img{max-height:760px}.do figcaption{font-size:14px;padding-bottom:6px;text-align:end}
+html[lang=en] .do{direction:rtl}html[lang=en] .do>*{direction:ltr}
+.do figure{justify-self:end;margin-left:calc(var(--x)*-1)}.do figure img{max-height:760px;filter:grayscale(1) contrast(1.2)}.do figcaption{font-size:14px;padding-bottom:6px;text-align:end}
 .do+section{border-top:2px solid;padding-top:clamp(48px,6vw,90px)}
 
 .past{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:var(--x);align-items:start}
 .past dl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 16px}
 .past dt,.past dd{border-top:1px solid;padding:11px 0;font-size:clamp(17px,1.35vw,20px);line-height:1.4}.past dt{font-weight:700}.past dd b{display:block}
-.past .pic img{mix-blend-mode:multiply}
+
 
 #disc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
 #disc>:first-child{grid-column:span 2;grid-row:span 2}
@@ -92,7 +94,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
 
 @media(max-width:760px){
 .top{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
-header{padding-inline-end:var(--x);order:0}html[lang=en] :is(header,.who,.box){padding-left:var(--x)}.stage{order:1;height:36svh;min-height:250px}.me{height:84%}
+header{padding-inline-end:var(--x);order:0}html[lang=en] :is(header,.who,.box){padding-left:var(--x)}.stage{order:1;height:36svh;min-height:250px}.me{height:96%;left:4%}
 .who{order:2;padding:12px var(--x) 0}.who p{margin-top:6px}.box{order:3;padding:12px var(--x) 0}
 #picks{gap:4px}#picks [aria-current=true]::after{inset:-2px;border-width:3px}
 .now{margin-top:8px}
@@ -112,7 +114,7 @@ figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height
     <a href="#send"><span class="he">קשר</span><span class="en">Contact</span></a>
     <button id="lang" type="button"><span class="he" lang="en">EN</span><span class="en" lang="he">עב</span></button>
   </header>
-  <div class="stage"><canvas id="mark" role="img" aria-label="גד"></canvas><div class="me"><i></i><img src="media/gad.webp" alt="Gad Baruch Hinkis"></div></div>
+  <div class="stage"><canvas id="mark" role="img" aria-label="גד"></canvas><div class="me"><i></i><img src="media/chin.webp" alt="Gad Baruch Hinkis"></div><small dir="ltr">Photo: Arielle Bier</small></div>
   <div class="who">
     <h1><span class="he">גד ברוך חינקיס</span><span class="en">Gad Baruch Hinkis</span></h1>
     <p><span class="he">מפיק מוזיקלי. ביטים, כתיבה וליווי ראפרים, מהרעיון ועד המיקס הסופי.</span><span class="en">Music producer. Beats, songwriting and coaching for rappers, from the idea to the final mix.</span></p>
@@ -143,7 +145,7 @@ figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height
 
 <section class="past">
   <div><h2><span class="he">היסטוריה</span><span class="en">History</span></h2><dl id="years"></dl></div>
-  <div class="pic"><img src="media/bw.jpg" alt="Dirty Honkers" loading="lazy"><small dir="ltr">Dirty Honkers. Photo: Arielle Bier</small></div>
+  <div class="pic"><img src="media/corridor.jpg" alt="Dirty Honkers" loading="lazy"><small dir="ltr">Dirty Honkers. Photo: Tsofit Barbi</small></div>
 </section>
 
 <section id="work"><h2><span class="he">דיסקוגרפיה</span><span class="en">Discography</span></h2><div id="disc"></div>
