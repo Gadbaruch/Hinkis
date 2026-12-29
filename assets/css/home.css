@@ -33,7 +33,7 @@
 /* ── Stretching type (stretch.js) ────────────────────────── */
 .type-text { margin: 0; font: 400 clamp(3rem, 9vw, 9rem)/.9 var(--font-display); }
 .home .type-source { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.type, .panels { overflow-anchor: none; }
+.type { overflow-anchor: none; }
 .type { display: grid; min-width: 0; }
 .type-row { display: grid; min-width: 0; min-height: 0; }
 .type-cell { display: block; min-width: 0; min-height: 0; overflow: hidden; padding: clamp(2px, .35vw, 6px); }
@@ -43,9 +43,6 @@
 .c-m { background: var(--magenta); color: var(--ink); } .c-a { background: var(--aqua); color: var(--ink); }
 .c-p { background: var(--purple); color: #fff; } .c-w { background: #fff; color: var(--ink); }
 .c-yl { color: var(--yellow); }
-.type-fumu { height: clamp(150px, 26vw, 420px); }
-.type-vog { height: clamp(300px, 38vw, 620px); margin-bottom: 2rem; }
-.type-patchy { height: clamp(120px, 17vw, 280px); }
 .type-talk { height: clamp(330px, 42vw, 640px); }
 
 /* ── Playable name ───────────────────────────────────────── */
@@ -100,78 +97,82 @@
 
 /* ── Intro ───────────────────────────────────────────────── */
 .intro { background: #fff; }
-.intro-pitch { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 4rem; padding: clamp(2rem, 3.2vw, 3.2rem) var(--pad); }
-.intro h2 { margin: 0; max-width: 25ch; font: 400 clamp(2.4rem, 4.2vw, 4.2rem)/1 var(--font-display); text-wrap: balance; }
-/* Five kinds of work; each panel widens, and its names swell (stretch.js) */
-.work { height: clamp(380px, 58vh, 540px); }
-.work > section { display: flex; flex-direction: column; overflow: hidden; padding: 1rem 1.1rem 1.1rem; }
-.work h3 { margin: 0 0 .8rem; font: 700 1.2rem/1.2 var(--font-body); white-space: nowrap; }
-.work h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.work-names { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 10px; --stacked: 0; }
-.work-names a { display: block; min-height: 0; overflow: hidden; }
-.work-names .fit { height: 100%; }
-.work-make { background: var(--ink); color: var(--yellow); }
-.work-build { background: var(--magenta); color: var(--ink); }
-.work-live { background: var(--yellow); color: var(--ink); }
-.work-place { background: var(--purple); color: #fff; }
-.work-fun { background: var(--aqua); color: var(--ink); }
-.work-names a:hover, .work-names a:focus-visible { color: #fff; }
-.work-live .work-names a:hover, .work-live .work-names a:focus-visible { color: var(--purple); }
-.work-place .work-names a:hover, .work-place .work-names a:focus-visible { color: var(--yellow); }
+.intro-pitch { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 1.5rem clamp(2.5rem, 6vw, 6rem); padding: clamp(2.2rem, 3.6vw, 3.6rem) var(--pad); }
+.intro h2 { margin: 0; max-width: 21ch; font: 400 clamp(2.6rem, 4.8vw, 5rem)/1 var(--font-display); text-wrap: balance; }
+.intro-pitch p { margin: 0 0 1.4rem; max-width: 46ch; font-size: 1.2rem; line-height: 1.5; }
+
+/* What I do: five rows, one open (work.js) */
+.work { --ease: cubic-bezier(.3, 1.35, .5, 1); --title: clamp(44px, 6.2vh, 58px); --big: 96px; --left: 34%; --right: calc(var(--pad) + var(--left) + 3.5rem); display: flex; flex-direction: column; height: clamp(780px, 100vh, 1040px); overflow-anchor: none; }
+.job { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; transition: flex-grow .5s var(--ease); }
+.job.is-open { flex-grow: 8; }
+.job h3 { margin: 0; position: absolute; left: var(--pad); top: 0; bottom: 0; width: var(--left); }
+.job-title { appearance: none; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.job.is-open .job-title { height: calc(var(--big) + 30px); }
+.job:not(.is-open) .job-title::before { content: ''; position: absolute; inset: 0 -100vw 0 calc(var(--pad) * -1); }
+.job-title:focus-visible { outline: none; }
+.job:has(.job-title:focus-visible) { outline: 4px solid currentColor; outline-offset: -8px; }
+.job-title .fit { position: absolute; left: 0; width: 100%; top: 10px; height: var(--title); transition: height .5s var(--ease), top .5s; pointer-events: none; }
+.job.is-open .job-title .fit { height: var(--big); top: 20px; }
+/* The sentence never moves; open, more of it appears underneath */
+.job-what { position: absolute; margin: 0; left: var(--right); right: var(--pad); top: 10px; height: var(--title); display: flex; align-items: center; font-weight: 700; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.3; pointer-events: none; }
+.job-more { position: absolute; inset: 0; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.job.is-open .job-more { opacity: 1; transition: opacity .3s .15s; }
+.job-help { position: absolute; margin: 0; left: var(--right); right: var(--pad); top: calc(var(--title) + 18px); max-width: 74ch; font-size: 1.05rem; line-height: 1.4; }
+
+.slide-copy { flex: none; height: 8.6rem; padding-top: .55rem; }
+/* The highlights, all in view, then one big way in to everything else.
+   The one under the pointer widens and the others make room. */
+.slides { --n: 4; --all: 200px; --w: calc((100vw - 2 * var(--pad) - var(--all) - 14px * var(--n)) / var(--n)); list-style: none; margin: 0; padding: 0 var(--pad) 16px; position: absolute; inset: calc(var(--big) + 40px) 0 0; display: flex; gap: 14px; pointer-events: auto; }
+.slide { flex: 0 1 var(--w); min-width: 0; display: flex; flex-direction: column; transition: flex-basis .45s var(--ease); }
+.slide-all { flex: 1 1 var(--all); min-width: 0; }
+.slide-all a { display: flex; flex-direction: column; height: 100%; color: inherit; }
+.see { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 18px; overflow: hidden; background: var(--ink); color: #fff; }
+.see span { min-height: 0; min-width: 0; }
+.see .fit { height: 100%; }
+.job-music .see { background: var(--yellow); color: var(--ink); }
+.slide-all a:hover .see, .slide-all a:focus-visible .see { background: #fff; color: var(--ink); }
+.slide-all a:focus-visible { outline: 4px solid currentColor; outline-offset: 3px; }
+.see-label { flex: none; height: 8.6rem; padding-top: .55rem; font: 700 1.1rem/1.25 var(--font-body); }
+.slides:has(.slide:nth-child(3) + .slide-all) { --n: 3; }
+.slides:has(.slide:nth-child(2) + .slide-all) { --n: 2; }
+@media (min-width: 901px) and (max-width: 1250px) {
+  .work { height: clamp(820px, 100vh, 1040px); }
+  .slides { --all: 130px; }
+  .slide-copy, .see-label { height: 11rem; }
+  .see-label { font-size: 1rem; }
+}
+@media (hover: hover) and (min-width: 901px) { .slide:hover { flex-basis: calc(var(--w) * 1.5); } }
+.slide-media { display: block; position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--ink); color: inherit; }
+.slide-media img, .slide-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The games happen in the lower half of the picture */
+.job-fun .slide-media video { object-position: 50% 82%; }
+/* Record covers stay whole */
+.job-music .slide-media img { object-fit: contain; object-position: left; }
+.slide-media video { opacity: 0; }
+.slide.is-live video { opacity: 1; }
+.slide-type { position: absolute; inset: 0; padding: 9% 7%; background: #fff; color: var(--ink); }
+.slide-type .fit { height: 100%; }
+.slide-copy h4 { margin: 0; font: 700 1.1rem/1.25 var(--font-body); }
+.slide-copy p { margin: .1rem 0 0; font-size: .97rem; line-height: 1.35; }
+.slide-copy .slide-sub { font-size: .9rem; }
+.slide-links { display: flex; gap: 1.1rem; }
+.slide-copy a { font: 700 .97rem/1.4 var(--font-body); color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.slide-copy a:hover { text-decoration-thickness: 5px; }
+.job-music { background: var(--ink); color: var(--yellow); }
+.job-products { background: var(--magenta); color: var(--ink); }
+.job-live { background: var(--yellow); color: var(--ink); }
+.job-art { background: var(--purple); color: #fff; }
+.job-fun { background: var(--aqua); color: var(--ink); }
 .row-actions { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; }
 .intro .btn:hover { background: var(--magenta); color: var(--ink); }
 .intro-social { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem;  }
 .intro-social a:not(.btn) { padding: .4rem 0; font-weight: 700; text-decoration: underline; text-decoration-color: var(--aqua); text-decoration-thickness: 4px; text-underline-offset: 5px; }
 .intro-social a:hover { text-decoration-color: var(--magenta); }
 
-/* ── Panels that swell toward the pointer (stretch.js) ───── */
-.panels { display: flex; --stacked: 0; }
-.panels > * { flex: 1 1 0; min-width: 0; }
-
-.app { display: flex; flex-direction: column; color: var(--ink); }
-.app-art { height: clamp(300px, 58vh, 620px); overflow: hidden; }
-.app-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.app-copy { flex: 1; padding: clamp(1.8rem, 3.5vw, 3.5rem) var(--pad); }
-.app-copy h2 { margin: 0; font: 400 clamp(3rem, 7vw, 7rem)/.9 var(--font-display); }
-.app-copy .fit { height: clamp(90px, 11vw, 190px); }
-.app-copy p { margin: 1rem 0 0; max-width: 42ch; font-size: 1.1rem; line-height: 1.5; }
-/* Room for the narrowest wrap, so stretching never changes the page height */
-@media (min-width: 901px) { .app-copy .fit + p { min-height: 6em; } }
-@media (min-width: 901px) and (max-width: 1250px) { .app-copy .fit + p { min-height: 10.5em; } }
-.app-copy .where { white-space: nowrap; font-weight: 700; }
-.app-patchworld { background: var(--purple); color: #fff; }
-.app-jambl { background: var(--yellow); }
-
 .band { padding: clamp(4rem, 8vw, 8rem) var(--pad); }
 .band-lead { margin: 1.6rem 0 0; font-weight: 700; font-size: clamp(1.2rem, 1.9vw, 1.7rem); line-height: 1.3; max-width: 30ch; text-wrap: balance; }
 .band-desc { margin: 1rem 0 0; max-width: 52ch; font-size: 1.1rem; line-height: 1.6; }
 .band .row-actions { margin-top: 2rem; }
-
-.fumu { background: var(--aqua); padding-inline: 0; padding-bottom: 0; }
-.fumu-top { padding: 0 var(--pad); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem 5rem; align-items: end; }
-.fumu-top .band-lead { margin-top: 0; }
-.fumu-strip { margin-top: clamp(2.5rem, 5vw, 5rem); }
-.plug { position: relative; height: clamp(300px, 34vw, 520px); background: var(--ink); color: #fff; overflow: hidden; display: flex; flex-direction: column; }
-.plug img { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; }
-.plug-name { padding: .9rem 1rem; display: block; white-space: nowrap; }
-.plug-name .fit { height: clamp(44px, 4.6vw, 74px); margin-bottom: .5rem; }
-.plug:hover .plug-name, .plug:focus-visible .plug-name { background: var(--yellow); color: var(--ink); }
-
-.vog { background: var(--magenta); display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 3rem 5rem; align-items: center; }
-.vog .tiktok-embed { margin: 0 !important; min-width: 280px !important; max-width: 360px !important; }
-
-.patchy { background: var(--purple); color: #fff; padding: 0; }
-.patchy-copy { padding: clamp(3rem, 6vw, 6rem) var(--pad); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem 5rem; align-items: end; }
-.patchy .band-lead { margin-top: 0; }
-.home .patchy .btn { background: var(--yellow); color: var(--ink); }
-.home .patchy .btn:hover { background: #fff; }
-.home .patchy .btn-quiet, .home .patchy .btn-quiet:hover { background: transparent; color: #fff; }
-.home .patchy :focus-visible { outline-color: #fff; }
-.home .patchy-video { position: relative; aspect-ratio: 16/9; max-height: 92svh; width: 100%; background: #111; cursor: pointer; }
-.home .patchy-video:focus-visible { outline-offset: -8px; }
-.patchy-video .home-video-thumb { position: absolute; inset: 0; }
-.home .home-video-play { border: 0; box-shadow: none; width: 104px; height: 104px; }
-.home .home-video-play svg { width: 44px; height: 44px; }
 
 /* ── Contact ─────────────────────────────────────────────── */
 .talk { background: var(--yellow); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem 5rem; }
@@ -192,17 +193,26 @@
 .talk .contact-status { background: #fff; border: 0; font-family: var(--font-body); font-size: 1rem; }
 
 @media (max-width: 900px) {
-  .fumu-top, .vog, .patchy-copy, .talk { grid-template-columns: minmax(0, 1fr); }
-  .apps { flex-direction: column; --stacked: 1; }
-  .apps > * { flex: none; }
-  .app-art { height: auto; aspect-ratio: 16/9; }
-  .work { height: auto; flex-direction: column; --stacked: 1; }
-  .work > section { flex: none; padding: 1.2rem var(--pad) 1.4rem; }
-  .work-names { --stacked: 1; grid-template-columns: 1fr 1fr; grid-auto-rows: 52px; gap: 14px 18px; }
-  .fumu-strip { flex-wrap: wrap; --stacked: 1; }
-  .fumu-strip > * { flex: 1 1 50%; }
-  .plug { height: 62vw; }
-  .app-copy .fit { height: 24vw; } .plug-name .fit { height: 12vw; }
+  .intro-pitch, .talk { grid-template-columns: minmax(0, 1fr); }
+  .work { height: auto; }
+  .job, .job.is-open { flex: none; padding: 1.1rem 0 1.2rem; }
+  .job h3, .job-what, .job-help { position: relative; left: 0; right: 0; top: 0; bottom: 0; width: auto; height: auto; margin: 0 var(--pad); }
+  .job-title, .job.is-open .job-title { position: relative; display: block; height: 15vw; max-height: 90px; }
+  .job-title .fit, .job.is-open .job-title .fit { top: 0; height: 100%; }
+  .job-what { margin-top: .7rem; }
+  .job-more { display: none; position: static; }
+  .job.is-open .job-more { display: block; }
+  .job-help { margin-top: .5rem; }
+  .slides { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 14px; padding: 1.1rem var(--pad) 0; }
+  .slide-media { flex: none; height: min(42vw, 330px); }
+  .slide-copy { height: auto; }
+  .slide-copy p { font-size: .92rem; }
+  .slide-links { flex-wrap: wrap; gap: .2rem 1rem; }
+  /* The way in takes the free cell, or a whole line when there is none */
+  .slide-all { grid-column: 1 / -1; }
+  .slide:nth-child(odd) + .slide-all { grid-column: auto; }
+  .see { flex: none; height: min(42vw, 330px); padding: 12px; gap: 10px; }
+  .see-label { height: auto; }
   .play { height: auto; max-height: none; min-height: 0; }
   .play-main { display: contents; }
   .play.is-live .play-stage { flex: none; height: calc(100svh - var(--nav-h) - 150px); min-height: 360px; }
@@ -213,8 +223,7 @@
   .play-bar { flex-direction: column; align-items: stretch; gap: .7rem; padding-block: .8rem 1rem; }
   .play-controls { margin-left: 0; }
   .play-controls .btn:first-child { flex: 1; }
-  .vog .tiktok-embed { max-width: 100% !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home .btn, .talk .contact-row > *, .talk textarea { transition: none; }
+  .home .btn, .talk .contact-row > *, .talk textarea, .job, .job .fit, .job-what, .job-more, .slide { transition: none !important; animation: none !important; }
 }

@@ -1,4 +1,4 @@
-// Stretch: type and panels that give way under the pointer.
+// Stretch: type that gives way under the pointer.
 // Used by every section of the home page. home.js borrows the glyph fitting.
 (function () {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -119,36 +119,6 @@
         if (!moving) return;
         paint();
       });
-    });
-  });
-
-  // [data-panels] : children share the width and swell near the pointer.
-  document.querySelectorAll('[data-panels]').forEach(el => {
-    const kids = [...el.children];
-    const cols = track(kids.map(() => 1), +el.dataset.panels || 1.4, 0.75);
-    if (calm) return;
-    whileSeen(el, () => {
-      if (getComputedStyle(el).getPropertyValue('--stacked').trim() === '1') {
-        kids.forEach(k => { k.style.flexGrow = ''; });
-        return;
-      }
-      const b = el.getBoundingClientRect();
-      const f = kids.findIndex(k => k.matches(':focus-visible, :has(:focus-visible)'));
-      const at = f >= 0 ? (f + 0.5) / kids.length : over(b) ? (mouse.x - b.left) / b.width : null;
-      if (!cols.step(at, 1)) return;
-      kids.forEach((k, i) => { k.style.flexGrow = cols.w[i].toFixed(4); });
-    });
-  });
-
-  // [data-stack] : children share the height and swell near the pointer.
-  document.querySelectorAll('[data-stack]').forEach(el => {
-    const kids = [...el.children], rows = track(kids.map(() => 1), +el.dataset.stack || 1.4, 0.7);
-    if (calm) return;
-    whileSeen(el, () => {
-      if (getComputedStyle(el).getPropertyValue('--stacked').trim() === '1') { el.style.gridTemplateRows = ''; return; }
-      const b = el.getBoundingClientRect(), f = kids.findIndex(k => k.matches(':focus-visible'));
-      const at = f >= 0 ? (f + 0.5) / kids.length : over(b) ? (mouse.y - b.top) / b.height : null;
-      if (rows.step(at, 1)) el.style.gridTemplateRows = rows.css();
     });
   });
 

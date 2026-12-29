@@ -2,8 +2,9 @@
 // different shows, videos and tours, lined up on the same eyes and mouth, so
 // any mix still makes one face. Around it: scenes from the projects.
 //
-// Nothing moves or scales. Hover a section and it cuts quickly between
-// versions; leave and it stays on the last one. Click and everything changes.
+// Hover a section and it cuts quickly between versions; leave and it stays on
+// the last one. Click and everything changes. Each new piece lands with a tiny
+// pop, over in a tenth of a second; apart from that nothing moves or scales.
 //
 // ?face=slices shows the other edit: three full-width slices, in line with
 // the three rows of the name.
@@ -134,6 +135,14 @@
     return images.get(f);
   }
 
+  // The pop: barely bigger and barely tilted, then straight back in line.
+  const POP = { ms: 100, scale: 1.03, tilt: 1.2 };
+  function pop(el) {
+    if (calm || !box.classList.contains('is-live')) return;
+    const tilt = (Math.random() < .5 ? -1 : 1) * POP.tilt;
+    el.animate([{ transform: `scale(${POP.scale}) rotate(${tilt}deg)` }, { transform: 'none' }], { duration: POP.ms, easing: 'ease-out' });
+  }
+
   // A section holds one picture at a time out of its pool.
   function section(pool, holder, dress) {
     const s = { pool, holder, n: -1, at: 0 };
@@ -179,6 +188,7 @@
       face[n] = section(SHEET.cuts[n], holder('cut'), (el, d) => {
         el.style.cssText = `left:${ox + d.x * k}px;top:${oy + d.y * k}px;width:${d.w * k}px;height:${d.h * k}px`;
         el.sheet = d;
+        pop(el);
       });
     });
   }
@@ -211,14 +221,22 @@
     return x < 500 ? face.eyel : face.eyer;
   }
 
+  // Each part has its own note: A minor, with one sour B flat.
+  const NOTE = new Map([[face.body, 293.66], [face.jaw || face.mouth, 329.63], [face.nose, 392], [face.eyel || face.eyes, 440],
+    [face.eyer, 523.25], [face.hair, 659.25], ...scenes.map((s, i) => [s, [466.16, 349.23, 587.33, 493.88][i]])]);
+
   // ── Hover: hard cuts ───────────────────────────────────────
-  let mouse = null, raf = 0, last = null;
+  let mouse = null, raf = 0, last = null, notes = 0;
   function flick(ms) {
     raf = 0;
     if (!mouse) { last = null; return; }
     const s = under(mouse), wait = scenes.includes(s) ? SCENE_MS : CUT_MS;
     // With reduced motion a section changes once as you enter it, no flicker.
-    if (calm ? s !== last : ms - s.at >= wait) { s.at = ms; s.next(); }
+    // With the loop on, the cut lands on the note (home.js); scenes take every second one.
+    const heard = calm || !window.GadFaceSynth ? null : window.GadFaceSynth.run(NOTE.get(s));
+    let cut = calm ? s !== last : ms - s.at >= wait;
+    if (heard !== null) { notes += heard; cut = heard > 0 && (!scenes.includes(s) || notes % 2 === 0); }
+    if (cut) { s.at = ms; s.next(); }
     last = s;
     raf = requestAnimationFrame(flick);
   }

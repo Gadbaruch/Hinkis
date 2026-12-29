@@ -113,6 +113,49 @@
     return ctx;
   }
 
+  // ── The face's own instrument ──────────────────────────────
+  // While the beat is on: one tiny pluck in sixteenths as long as the pointer is
+  // on the face, a different note for each part of it. The pictures flip on
+  // these notes (face.js). Without it the face flips in silence.
+  const arp = { hz: 0, seen: 0, next: 0, due: [], timer: 0 };
+  function pluck(t, hz, level) {
+    const g = ctx.createGain(), f = ctx.createBiquadFilter(), a = ctx.createOscillator(), b = ctx.createOscillator(), bg = ctx.createGain();
+    a.type = 'square'; a.frequency.value = hz;
+    b.type = 'triangle'; b.frequency.value = hz * 2.005; bg.gain.value = 0.5;
+    f.type = 'lowpass'; f.Q.value = 5;
+    f.frequency.setValueAtTime(Math.min(9000, hz * 7), t);
+    f.frequency.exponentialRampToValueAtTime(hz * 1.2, t + 0.05);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.05 * level, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0002, t + 0.085);
+    a.connect(f); b.connect(bg).connect(f); f.connect(g).connect(ctx.destination);
+    a.start(t); b.start(t); a.stop(t + 0.09); b.stop(t + 0.09);
+  }
+  const wrap = n => ((n % STEPS) + STEPS) % STEPS;
+  function arpTick() {
+    if (!timer || !beatOn || performance.now() - arp.seen > 80) { clearInterval(arp.timer); arp.timer = 0; arp.due = []; return; }
+    const now = ctx.currentTime;
+    while (true) {
+      let k = Math.floor((Math.max(now, arp.next - STEP * 0.5) - nextTime) / STEP) - 1, s, t;
+      do { k++; s = wrap(step + k); t = nextTime + k * STEP + at(s); } while (t < now + 0.004 || t < arp.next - STEP * 0.3);
+      if (t > now + 0.06) return;
+      pluck(t, arp.hz * (s % 8 === 6 ? 2 : 1), s % 4 === 0 ? 1 : s % 2 ? 0.55 : 0.75);
+      arp.due.push(t); arp.next = t + STEP;
+    }
+  }
+  window.GadFaceSynth = {
+    // Called every frame with the note under the pointer. Returns how many notes
+    // have sounded since the last call, or null while there is no beat.
+    run(hz) {
+      if (!timer || !beatOn || ctx.state !== 'running') return null;
+      arp.hz = hz; arp.seen = performance.now();
+      if (!arp.timer) { arp.next = ctx.currentTime; arp.due = []; arp.timer = setInterval(arpTick, 20); arpTick(); }
+      let n = 0;
+      while (arp.due.length && arp.due[0] <= ctx.currentTime) { arp.due.shift(); n++; }
+      return n;
+    },
+  };
+
   // ── Loop ───────────────────────────────────────────────────
   // Two layers: a fixed beat, and what the visitor played. Their layer keeps
   // the last 28 hits, so old ideas make room for new ones.
@@ -163,7 +206,6 @@
     audio();
     const now = ctx.currentTime;
     if (!timer) { hit(i, now + 0.005); react(keys[i], 1.5); return; }
-    const wrap = n => ((n % STEPS) + STEPS) % STEPS;
     let n = Math.floor((now - LATE_OK - nextTime) / STEP) - 1, grid;
     do { n++; grid = nextTime + n * STEP + at(wrap(step + n)); } while (grid < now - LATE_OK);
     const s = wrap(step + n), t = Math.max(grid, now + 0.005);
