@@ -144,8 +144,9 @@
 @media (hover: hover) and (min-width: 901px) { .slide:hover { flex-basis: calc(var(--w) * 1.5); } }
 .slide-media { display: block; position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--ink); color: inherit; }
 .slide-media img, .slide-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* The games happen in the lower half of the picture */
-.job-fun .slide-media video { object-position: 50% 82%; }
+
+/* Keeps the game's title in the picture */
+.slide-media video[src*="adamstone"] { object-position: 50% 0; }
 /* Record covers stay whole */
 .job-music .slide-media img { object-fit: contain; object-position: left; }
 .slide-media video { opacity: 0; }

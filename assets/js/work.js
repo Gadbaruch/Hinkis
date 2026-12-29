@@ -32,7 +32,8 @@
     p.b.setAttribute('aria-expanded', on);
     p.more.inert = !on;
   }
-  const open = p => { if (!p.r.classList.contains('is-open')) parts.forEach(q => set(q, q === p)); };
+  const told = p => document.dispatchEvent(new CustomEvent('gad:row', { detail: p.r }));   // home-stats.js counts it
+  const open = p => { if (!p.r.classList.contains('is-open')) { parts.forEach(q => set(q, q === p)); told(p); } };
   let wait = 0;
   parts.forEach(p => {
     p.r.addEventListener('pointerenter', e => {
@@ -44,7 +45,10 @@
     p.b.addEventListener('click', () => {
       // Stacked on a phone, rows open and close on their own: closing one above
       // would pull the page from under the finger.
-      if (wide.matches) open(p); else set(p, !p.r.classList.contains('is-open'));
+      if (wide.matches) return open(p);
+      const on = !p.r.classList.contains('is-open');
+      set(p, on);
+      if (on) told(p);
     });
 
     // ── The highlights ────────────────────────────────────────────

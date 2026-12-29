@@ -202,8 +202,9 @@
   // sixteenth (about a tenth of a second at most). One up to 15 ms behind the grid sounds at
   // once and still counts as on it. What you hear is exactly what repeats.
   const LATE_OK = 0.015;
-  function play(i) {
+  function play(i, how = 'mouse or touch') {
     audio();
+    document.dispatchEvent(new CustomEvent('gad:play', { detail: how }));   // home-stats.js counts it
     const now = ctx.currentTime;
     if (!timer) { hit(i, now + 0.005); react(keys[i], 1.5); return; }
     let n = Math.floor((now - LATE_OK - nextTime) / STEP) - 1, grid;
@@ -251,7 +252,7 @@
   // Enter / Space on a focused letter arrives as a click with no pointer.
   stage.addEventListener('click', e => {
     const k = e.target.closest('.key');
-    if (k && e.detail === 0) play(+k.dataset.i);
+    if (k && e.detail === 0) play(+k.dataset.i, 'keyboard');
   });
   const turn = {};
   window.addEventListener('keydown', e => {
@@ -262,7 +263,7 @@
     if (!hits.length) return;
     // Letters that appear twice take turns.
     turn[c] = ((turn[c] ?? -1) + 1) % hits.length;
-    play(hits[turn[c]].i);
+    play(hits[turn[c]].i, 'keyboard');
   });
 
   // ── Go ─────────────────────────────────────────────────────
