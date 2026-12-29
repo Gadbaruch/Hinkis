@@ -1,3 +1,19 @@
+// ── Phone menu on script-drawn pages (other pages have their own) ─
+(function initNavToggle() {
+  const btn = document.querySelector('[data-nav-toggle]');
+  const nav = document.getElementById('nav-links');
+  if (!btn || !nav) return;
+  const set = (open) => {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !btn.contains(e.target)) set(false);
+  });
+}());
+
 // ── Custom cursor ────────────────────────────────────────────────
 (function initCursor() {
   if (window.matchMedia('(pointer: coarse)').matches) return;
