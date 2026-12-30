@@ -143,7 +143,7 @@ J.go = to => {
   else { window.STUDIO.away = false; STUDIO.moved && STUDIO.moved(); aim(); studioMoves(true); }
   J.on = to; root.classList.add('bye'); root.style.pointerEvents = to ? '' : 'none';
   document.documentElement.classList.remove('jr-boot');
-  const u = new URLSearchParams(location.search); to ? u.set('ui', 'junior') : u.delete('ui'); const q = u.toString();
+  const u = new URLSearchParams(location.search); to ? u.set('ui', 'junior') : J.touch ? u.set('ui', 'full') : u.delete('ui'); const q = u.toString();
   try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (_) {}
   if (!running) { running = true; frame.t = 0; requestAnimationFrame(frame); }
 };
@@ -274,9 +274,9 @@ function words(now) {
 }
 
 /* ---- THE PICTURE ---- */
-let W = 0, H = 0, R1 = 0, r0 = 0, dpr = 1;
+let W = 0, H = 0, X = 0, Y = 0, R1 = 0, r0 = 0, dpr = 1;
 function fit() { const l = orb.querySelector('b'); orb.style.width = orb.style.height = r0 * 1.7 + 'px'; if (l) l.style.fontSize = (l.className ? r0 * 1.05 : r0 * 0.36) + 'px'; }
-function size() { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; R1 = Math.min(H * 0.43, W * 0.285); r0 = R1 * 0.3; root.style.setProperty('--w', Math.round(clampv(W / 2 - R1 * 1.03 - clampv(W * 0.026, 20, 44) - 10, 186, 262)) + 'px'); fit(); }
+function size() { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; X = W / 2; Y = H / 2; R1 = Math.min(H * 0.43, W * 0.285); if (J.place) { const p = J.place(W, H); X = p.x; Y = p.y; R1 = p.r; orb.style.left = X + 'px'; orb.style.top = Y + 'px'; } r0 = R1 * 0.3; root.style.setProperty('--w', Math.round(clampv(W / 2 - R1 * 1.03 - clampv(W * 0.026, 20, 44) - 10, 186, 262)) + 'px'); fit(); }
 addEventListener('resize', () => { size(); if (at > 0 && running) aim(); }); size();
 const flood = { c: HUE[S.curPreset], old: HUE[S.curPreset], at: -1e9 }, wt = Object.fromEntries(ALL.map(i => [i, 1])), lv = {}, waves = [], shake = {};
 function boom(i, p) { waves.push({ i, p, at: performance.now() }); if (waves.length > 14) waves.shift(); if (p > 0.5) shake[i] = performance.now(); }
@@ -307,17 +307,17 @@ function frame(t) {
 
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   /* on the way across, all of this is somewhere between the middle and the Loop ring */
-  const k = at < 0.5 ? 4 * at * at * at : 1 - Math.pow(-2 * at + 2, 3) / 2, R = mix(R1, ring ? ring.r : R1, k), r0 = R * 0.3, cx = mix(W / 2, ring ? ring.x : 0, k), cy = mix(H / 2, ring ? ring.y : 0, k), bye = J.on && at === 0 ? 0 : 1;
+  const k = at < 0.5 ? 4 * at * at * at : 1 - Math.pow(-2 * at + 2, 3) / 2, R = mix(R1, ring ? ring.r : R1, k), r0 = R * 0.3, cx = mix(X, ring ? ring.x : 0, k), cy = mix(Y, ring ? ring.y : 0, k), far = Math.hypot(Math.max(X, W - X), Math.max(Y, H - Y)), bye = J.on && at === 0 ? 0 : 1;
   if (at > 0) {
     root.style.opacity = at > 0.86 ? (1 - at) / 0.14 : 1; g.clearRect(0, 0, W, H); flood.c = HUE[cur];
-    g.fillStyle = HUE[cur]; g.beginPath(); g.arc(cx, cy, mix(Math.hypot(W, H) / 2 + 4, R, k), 0, TAU); g.fill();
+    g.fillStyle = HUE[cur]; g.beginPath(); g.arc(cx, cy, mix(far + 4, R, k), 0, TAU); g.fill();
     for (const b of box) if (b.fly) { b.s.style.transform = `translate(${b.fly.dx * k}px,${b.fly.dy * k}px) scale(${mix(1, b.fly.k, k)})`; b.s.style.color = at > 0.12 ? (window.STUDIO && STUDIO.HUE || HUE)[b.i] : ''; }
   } else {
     /* the colour floods out from under the disc */
     if (flood.c !== HUE[cur]) { flood.old = flood.c; flood.c = HUE[cur]; flood.at = t; }
     const f = calm.matches ? 1 : Math.min(1, (t - flood.at) / 520), fe = 1 - Math.pow(1 - f, 3);
     g.fillStyle = f < 1 ? flood.old : flood.c; g.fillRect(0, 0, W, H);
-    if (f < 1) { g.fillStyle = flood.c; g.beginPath(); g.arc(cx, cy, R * 0.9 + (Math.hypot(W, H) / 2 - R * 0.9) * fe, 0, TAU); g.fill(); }
+    if (f < 1) { g.fillStyle = flood.c; g.beginPath(); g.arc(cx, cy, R * 0.9 + (far - R * 0.9) * fe, 0, TAU); g.fill(); }
   }
   /* what was just hit goes out as a ring of ink */
   for (const w of waves) { const a = (t - w.at) / 750; if (a >= 1 || a < 0) continue; g.strokeStyle = INK; g.globalAlpha = (1 - a) * (0.25 + w.p * 0.6); g.lineWidth = (1 - a) * (3 + w.p * 26); g.beginPath(); g.arc(cx, cy, R * (1 + a * (0.12 + w.p * 0.5)), 0, TAU); g.stroke(); }
@@ -368,5 +368,7 @@ if (J.on) { words(performance.now()); running = true; requestAnimationFrame(fram
      that must not be in the middle of a song */
   const born = performance.now();       // the engine drops its library cache 2.5 s in: be past that
   (function away() { if (document.getElementById('sv-loop-b') && STUDIO.frames > 90 && performance.now() - born > 4000) { if (J.on && at === 0) STUDIO.away = true; } else setTimeout(away, 100); })(); }
+/* for ui/touch.js, which lays this view out for fingers and plays it through the same road */
+J.kit = { send, tap, go, newSound, newNotes, empty, turnTone, tone, role, HUE, has, struck, vol, tempo, toKey, toScale, MODES, ROOT, size, lv, major };
 J.state = () => ({ uk: UK ? UK.n : 0, tone: tone(S.curPreset), orb: orb.innerText.replace(/\s+/g, ' '), bg: flood.c });
 })();

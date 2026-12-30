@@ -8,6 +8,15 @@
 /* THE MINIMAL VIEW (?ui=junior, ui/junior.js) is a second face on this same page and set. Opened
    straight into it: whether anybody has played here is asked now, before the first autosave */
 window.JUNIOR={on:/[?&]ui=junior\b/.test(location.search)};
+/* A SCREEN YOU TOUCH (ui/touch.js): iPhone and iPad get the minimal view laid out for fingers, with
+   pads to play on. ?touch=1 and ?touch=0 say so by hand; ?ui=full is the full view on an iPad.
+   With a mouse nothing here is true and nothing below is loaded. */
+{const q=/[?&]touch=([01])/.exec(location.search), old=/[?&]ui=old\b/.test(location.search);
+ JUNIOR.touch=!old&&(q?q[1]==='1':navigator.maxTouchPoints>0&&matchMedia('(pointer: coarse)').matches);
+ if(JUNIOR.touch){if(!/[?&]ui=full\b/.test(location.search))JUNIOR.on=true;
+  document.documentElement.className+=' touch';
+  document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
+  document.head.insertAdjacentHTML('beforeend','<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TEN"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="ui/touch-icon.png"><link rel="stylesheet" href="ui/touch.css">');}}
 if(JUNIOR.on){document.documentElement.className+=' jr-boot'; try{JUNIOR.first=!localStorage['ten-v1'];}catch(_){}}
 /* the old face (?ui=old) must never paint under the new one, not even for the frame before
    ui/studio.js arrives — the class goes on before the body exists */
@@ -1599,7 +1608,7 @@ const recPlayed=(pi,tBeat,midi,vel,durBeats)=>recPlayNote(pi,tBeat,sndOut(pi,mid
    shown on the `build` row, and that row also ASKS the server: it fetches the
    page with no-store, compares this string, and reloads past the cache if the
    answer is newer. */
-const BUILD='2026-12-29.1439';
+const BUILD='2026-12-30.1218';
 function checkUpdate(){
   const bare=location.href.split('?')[0].split('#')[0];
   flash('checking the server…');
@@ -32492,7 +32501,7 @@ setInterval(()=>{
 if(new URLSearchParams(location.search).get('ui')!=='old'){
   const add=(f,then)=>{const s=document.createElement('script'); s.src=f; if(then)s.onload=s.onerror=then; document.body.appendChild(s);};
   /* the minimal view first: while it is on, its key listener has to be the first on the page */
-  const faces=()=>add('ui/junior.js',()=>add('ui/studio.js'));
+  const faces=()=>add('ui/junior.js',()=>{if(JUNIOR.touch)add('ui/touch.js',()=>add('ui/studio.js')); else add('ui/studio.js');});
   if(JUNIOR.first)add('sets/junior.js',faces); else faces();
 }
 /* THE NEW FINISH, ON TRIAL (Gad, 2026-12-28): ?finish=1, or ?finish=more, puts lab/finish.js at the very

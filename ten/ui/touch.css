@@ -1,0 +1,96 @@
+/* TEN on a screen you touch (ui/touch.js). The minimal view's flat colour, black shapes and big
+   type; every target is 44 px or more. Four layouts: ph, phl (a phone up and on its side), pad, padl. */
+html.touch,html.touch body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html.touch *{-webkit-touch-callout:none}
+#jr.t{touch-action:none}
+#jr.t>.jr-s,#jr.t>.jr-g,#jr.t>#jr-f,#jr.t>#jr-u{display:none}
+#jr.t #jr-o span,#jr.t #jr-o .jr-k{display:none}#jr.t #jr-o{touch-action:manipulation;z-index:1}
+#jr.t #jr-say{z-index:4;bottom:auto;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+#jt{position:absolute;inset:0;display:grid;gap:8px;pointer-events:none;transition:opacity .25s;
+  padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px)}
+#jr.bye #jt{opacity:0}
+#jt>*{pointer-events:auto;min-width:0;min-height:0}#jt>.t-disc{pointer-events:none;grid-area:disc}
+#jr.t button{touch-action:manipulation}
+#jt .no{opacity:.25;pointer-events:none}
+.t-top{grid-area:top;display:flex;align-items:center;gap:8px}
+#jt .t-top button{height:48px;display:flex;flex-direction:column;justify-content:center;font-size:12px;font-weight:700;white-space:nowrap}
+#jt .t-top b{font-size:28px;line-height:.9;font-weight:900;letter-spacing:-.03em}
+#jt #t-bpm{padding-right:16px;touch-action:none}#jt #t-key{flex:1;overflow:hidden}#jt #t-key span{overflow:hidden;text-overflow:ellipsis}
+#jt #t-un,#jt #t-more{width:48px;align-items:center;border-radius:50%;background:rgb(11 11 12/.12)}
+.t-names{grid-area:names;display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;align-items:center;margin:0 -12px;padding:0 12px}
+.t-names::-webkit-scrollbar{display:none}#jt .t-names button{position:relative}.t-names sup{position:absolute;right:-11px;top:3px;font-size:11px;font-weight:800;line-height:1}
+#jt .t-names button{flex:none;min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:rgb(11 11 12/.42);touch-action:pan-x}
+#jt .t-names b{font-size:32px;line-height:.9;font-weight:900;letter-spacing:-.035em}#jt .t-names .on{color:var(--ink)}#jt .t-names .mu b{text-decoration:line-through;text-decoration-thickness:4px}
+.t-names i{display:block;height:5px;border-radius:3px;background:rgb(11 11 12/.16);overflow:hidden}.t-names u{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.t-p{grid-area:panel;display:none}
+#jt[data-tab=play] .t-play,#jt[data-tab=sound] .t-sound{display:flex;flex-direction:column;gap:8px}#jt[data-tab=mix] .t-mix{display:flex}#jt[data-tab=fx] .t-fx{display:grid}
+.t-tabs{grid-area:tabs;display:flex;gap:4px;padding:4px;border-radius:16px;background:rgb(11 11 12/.12)}
+#jt .t-tabs button{flex:1;height:40px;border-radius:12px;text-align:center;font-size:14px;font-weight:800}#jt .t-tabs .on{background:var(--ink);color:var(--c)}
+/* the pads */
+.t-pads{flex:1;display:grid;gap:7px;min-height:0;touch-action:none}
+.t-pad,.t-f{border-radius:14px;background:var(--ink);color:var(--c);display:flex;align-items:flex-end;padding:8px 10px;font-size:15px;font-weight:800;min-width:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.t-pad b,.t-f b{font-weight:inherit;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-pad{position:relative}.t-pad.root::after{content:'';position:absolute;right:10px;top:10px;width:9px;height:9px;border-radius:50%;background:currentColor}
+.t-pad.go{background:color-mix(in srgb,var(--c) 55%,var(--ink));color:var(--ink)}.t-pad.dn,.t-f.on{background:#fff;color:var(--ink)}.t-pad.dn{transform:scale(.96)}
+.t-oct{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;flex:none}
+#jt .t-oct button{width:64px;height:36px;border-radius:12px;background:rgb(11 11 12/.12);text-align:center;font-size:20px;font-weight:800}
+#jt.nooct .t-oct{display:none}
+/* the sound */
+.t-sound{justify-content:space-between}
+.t-pre{display:flex;align-items:center;gap:8px}.t-pre b{flex:1;text-align:center;font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jt .t-oct button,#jt .t-pre button,#jt .t-big button,#jt .t-line button{font-family:system-ui,-apple-system,sans-serif}
+#jt .t-pre button{width:56px;height:44px;border-radius:12px;background:rgb(11 11 12/.12);text-align:center;font-size:24px;font-weight:800}
+.t-dice,.t-row{display:flex;gap:8px}
+#jt .t-dice button{flex:1;height:58px;border-radius:16px;background:var(--ink);color:var(--c);display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:800}.t-dice svg{width:26px;height:26px}
+#jt .t-dice button:active,#jt .t-row button:active{transform:scale(.96)}
+#jt .t-row button{flex:1;height:44px;border-radius:12px;background:rgb(11 11 12/.12);text-align:center;font-size:14px;font-weight:800}#jt .t-row .on{background:var(--ink);color:var(--c)}
+.t-sl{display:flex;align-items:center;gap:12px;height:44px;font-size:13px;font-weight:700;touch-action:none}.t-sl span{width:46px;pointer-events:none}.t-sl span:last-child{text-align:right}
+.t-sl i{flex:1;height:30px;border-radius:10px;background:rgb(11 11 12/.16);overflow:hidden}.t-sl u{display:block;height:100%;background:var(--ink);transform-origin:0 50%}
+/* the mix */
+.t-mix{gap:6px}.t-ch{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.t-fd{position:relative;flex:1;min-height:0;border-radius:11px;background:rgb(11 11 12/.16);overflow:hidden;touch-action:none}
+.t-fd u,.t-fd s{position:absolute;transform-origin:50% 100%;pointer-events:none}.t-fd u{inset:0;background:var(--ink)}.t-fd s{left:38%;right:38%;bottom:6px;top:6px;border-radius:3px;background:var(--h);transform:scaleY(0)}
+#jt .t-ch button{height:44px;border-radius:11px;text-align:center;font-size:15px;font-weight:800;background:rgb(11 11 12/.12)}#jt .t-ch.on button{background:var(--ink);color:var(--c)}.t-ch.mu .t-fd{opacity:.35}
+/* effects */
+.t-fx{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:7px}.t-f{font-size:12.5px;letter-spacing:-.01em;padding:8px 7px}#jt.ph .t-f{font-size:11.5px;letter-spacing:-.03em;padding:8px 5px 8px 7px}#jt.ph .t-hold{grid-column:span 3}.t-f b{white-space:normal;line-height:1.05}
+.t-f.nt{background:color-mix(in srgb,var(--ink) 72%,var(--c))}#jt .t-hold{border-radius:14px;text-align:center;font-size:14px;font-weight:800;box-shadow:inset 0 0 0 3px var(--ink)}#jt .t-hold.on{background:var(--ink);color:var(--c)}
+/* the card */
+.t-sheet{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 8px);background:rgb(11 11 12/.35)}.t-sheet[hidden]{display:none}
+.t-card{box-sizing:border-box;width:min(100%,420px);max-height:100%;overflow:auto;touch-action:pan-y;border-radius:26px;background:var(--ink);color:var(--c);padding:20px;display:flex;flex-direction:column;gap:14px}
+.t-card h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.03em}.t-card p{margin:0;font-size:13px;font-weight:600;line-height:1.35}
+#jt .t-card button{min-height:46px;box-sizing:border-box;padding:0 10px;border-radius:12px;background:color-mix(in srgb,var(--c) 20%,var(--ink));color:var(--c);text-align:center;font-size:15px;font-weight:750;flex:none}
+#jt .t-card button:active{transform:scale(.96)}#jt .t-card .on{background:var(--c);color:var(--ink)}
+#jt .t-card .mt{background:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 30%,var(--ink))}
+.t-big,.t-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.t-big b{font-size:64px;line-height:1;font-weight:900;letter-spacing:-.04em}#jt .t-big button{width:68px;height:68px;font-size:30px}
+.t-line span{flex:1;font-weight:700}.t-line b{min-width:3.2em;text-align:center;font-weight:800}#jt .t-line button{width:52px}
+#jt .t-card .wide{width:100%}#jt .t-card [data-s=tap]{height:84px}
+.t-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.t-keys{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.t-sets{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+#jt .t-sets button{height:60px;font-size:20px;font-weight:900;line-height:1.05}.t-sets small{display:block;font-size:11px;font-weight:700}
+
+/* A PHONE, UP */
+#jt.ph{grid-template:"top" 48px "disc" minmax(0,1fr) "names" 54px "panel" clamp(236px,41%,350px) "tabs" 48px / minmax(0,1fr)}
+@media (max-height:640px){#jt.ph .t-sound{gap:4px}#jt.ph .t-dice button{height:50px}#jt.ph .t-sl{height:36px}#jt.ph{gap:6px}}
+/* A PHONE ON ITS SIDE: the disc on the left, the hands on the right */
+#jt.phl{grid-template:"top names" 48px "disc panel" minmax(0,1fr) "disc tabs" 44px / minmax(0,34%) minmax(0,1fr);gap:6px 14px}
+#jt.phl .t-names button{min-height:46px;gap:4px}#jt.phl .t-names b{font-size:26px}#jt.phl .t-names{margin:0;padding:0}#jt.phl .t-tabs button{height:36px}#jt.phl #t-key span{max-width:90px}
+#jt.phl .t-play{flex-direction:row}#jt.phl .t-oct{flex-direction:column-reverse;justify-content:center;gap:6px}#jt.phl .t-oct span{display:none}#jt.phl .t-oct button{width:48px;flex:1}
+#jt.phl .t-sound{display:none;gap:5px}#jt.phl[data-tab=sound] .t-sound{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;align-content:space-evenly}#jt.phl .t-dice button{height:44px;font-size:14px}#jt.phl .t-row{grid-column:1/-1}
+#jt.phl .t-fx{grid-template-columns:repeat(6,minmax(0,1fr))}
+#jt.phl .t-card{width:min(100%,640px);padding:14px 18px;gap:9px}#jt.phl .t-keys{grid-template-columns:repeat(12,1fr)}#jt.phl .t-sets{grid-template-columns:repeat(10,1fr)}#jt.phl .t-two{grid-template-columns:repeat(4,1fr)}#jt.phl .t-two button{font-size:12.5px;padding:0 4px}
+/* AN iPAD: sound and mix are always there, the pads and the effects share the bottom */
+#jt.pad .t-sound,#jt.padl .t-sound{display:flex;flex-direction:column;gap:8px;grid-area:sound}#jt.pad .t-mix,#jt.padl .t-mix{display:flex;grid-area:mix}
+#jt.pad .t-play,#jt.padl .t-play{display:flex;flex-direction:row;gap:10px}#jt[data-tab=fx].pad .t-play,#jt[data-tab=fx].padl .t-play{display:none}
+#jt.pad .t-oct,#jt.padl .t-oct{flex-direction:column-reverse;gap:8px}#jt.pad .t-oct span,#jt.padl .t-oct span{display:none}#jt.pad .t-oct button,#jt.padl .t-oct button{flex:1;width:60px}
+#jt.pad [data-tab=sound],#jt.pad [data-tab=mix],#jt.padl [data-tab=sound],#jt.padl [data-tab=mix]{display:none}
+#jt.pad,#jt.padl{gap:14px 22px;padding:calc(env(safe-area-inset-top) + 14px) 22px calc(env(safe-area-inset-bottom) + 18px)}
+#jt.pad .t-names b,#jt.padl .t-names b{font-size:40px}#jt.pad .t-names,#jt.padl .t-names{gap:28px;margin:0 -22px;padding:0 22px}
+#jt.pad .t-top b,#jt.padl .t-top b{font-size:36px}#jt.pad .t-top button,#jt.padl .t-top button{font-size:13px;height:54px}#jt.pad .t-top #t-un,#jt.padl .t-top #t-un,#jt.pad .t-top #t-more,#jt.padl .t-top #t-more{width:54px}
+#jt.pad .t-pad,#jt.padl .t-pad{font-size:18px;border-radius:18px;padding:12px 14px}#jt.pad .t-pads,#jt.padl .t-pads,#jt.pad .t-fx,#jt.padl .t-fx{gap:10px}#jt.pad .t-f,#jt.padl .t-f{font-size:15px;border-radius:18px;padding:12px}
+#jt.pad{grid-template:"top top" 54px "disc disc" minmax(0,1fr) "names names" 64px "sound mix" 268px "tabs tabs" 48px "panel panel" minmax(240px,27%) / minmax(0,1fr) minmax(0,1fr)}
+#jt.padl .t-fx,#jt.pad .t-fx{grid-template-columns:repeat(6,minmax(0,1fr))}
+#jt.padl{grid-template:"top top top" 54px "disc sound mix" minmax(0,1fr) "names names tabs" 60px "panel panel panel" 36% / minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
+#jt.padl .t-tabs{align-self:center}#jt.padl .t-names{margin-right:0;padding-right:0}
+/* the full view on an iPad: a finger holds keys down, and the page does not slide away under it */
+html.touch #st-top{overflow-x:auto;scrollbar-width:none;gap:14px;padding:0 18px}html.touch #st button{touch-action:manipulation}html.touch .sk{touch-action:none}
+html.touch:not(.jr-boot) #st{padding-top:env(safe-area-inset-top);box-sizing:border-box}
+html.t-over #st,html.t-over #st-fx{visibility:hidden}

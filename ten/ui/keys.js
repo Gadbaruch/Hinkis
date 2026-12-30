@@ -88,29 +88,34 @@ const unstick = () => { if (!stuck) return; const c = stuck; stuck = null; ST.ke
 const stick = c => { const was = stuck; unstick(); if (was === c) return; stuck = c; ST.keyDown(c, { key: STICK[c][0], [STICK[c][1]]: true }); };
 addEventListener('keydown', e => { if (stuck && e.isTrusted) { if (e.code === 'Escape') ST.spendEsc(); unstick(); } }, true);
 addEventListener('blur', unstick);
-let mouseKey = null;
+/* one key for each pointer: the mouse is one, and on a screen you touch every finger is */
+const holds = new Map(), sticky = new Map();
 const codeAt = (node, e) => {
   const c = node.dataset.code;
   if (c !== 'ArrowUD') return c;
   const b = node.getBoundingClientRect(); return e.clientY < b.top + b.height / 2 ? 'ArrowUp' : 'ArrowDown';
 };
 const keyName = c => c === 'Space' ? ' ' : /^(Arrow|Tab|Enter|Backspace)/.test(c) ? c : printed(c) || c;
-const mDown = c => { mouseKey = c; ST.keyDown(c, { key: keyName(c), ...mods() }); };
-const mUp = () => { if (mouseKey) { const c = mouseKey; mouseKey = null; ST.keyUp(c, { key: keyName(c), ...mods() }); if (stuck === 'MetaLeft' && /^Key/.test(c)) unstick(); } };
+const mDown = (c, id) => { if ([...holds.values()].includes(c)) { holds.set(id, ''); return; } holds.set(id, c); ST.keyDown(c, { key: keyName(c), ...mods() }); };
+const mUp = id => { const c = holds.get(id); holds.delete(id); if (c) { ST.keyUp(c, { key: keyName(c), ...mods() }); if (stuck === 'MetaLeft' && /^Key/.test(c)) unstick(); } };
 host.addEventListener('pointerdown', e => {
   const n = e.target.closest('.sk'); if (!n || e.button !== 0) return;
+  /* a finger stays on the key it landed on unless it is let go of; sliding is sliding */
+  if (e.pointerType === 'touch') { try { e.target.releasePointerCapture(e.pointerId); } catch (_) {} if (STICK[n.dataset.code]) sticky.set(e.pointerId, performance.now()); }
   if (STICK[n.dataset.code]) { e.preventDefault(); stick(n.dataset.code); return; }
   if (NOCLICK.test(n.dataset.code)) return;
   if (stuck && n.dataset.code === 'Escape') { e.preventDefault(); unstick(); return; }
-  e.preventDefault(); mDown(codeAt(n, e));
+  e.preventDefault(); mDown(codeAt(n, e), e.pointerId);
 });
 host.addEventListener('pointerover', e => {
-  if (!mouseKey || !(e.buttons & 1)) return;
+  if (!holds.has(e.pointerId) || !(e.buttons & 1)) return;
   const n = e.target.closest('.sk'); if (!n || NOCLICK.test(n.dataset.code)) return;
-  const c = codeAt(n, e); if (c === mouseKey) return;
-  mUp(); mDown(c);
+  const c = codeAt(n, e); if (c === holds.get(e.pointerId)) return;
+  mUp(e.pointerId); mDown(c, e.pointerId);
 });
-addEventListener('pointerup', mUp); addEventListener('pointercancel', mUp); addEventListener('blur', mUp);
+/* a modifier tapped stays down; held by a finger while another plays, it is let go with the finger */
+const lift = e => { const t = sticky.get(e.pointerId); if (t !== undefined) { sticky.delete(e.pointerId); if (performance.now() - t > 350) unstick(); } mUp(e.pointerId); };
+addEventListener('pointerup', lift); addEventListener('pointercancel', lift); addEventListener('blur', () => { for (const id of [...holds.keys()]) mUp(id); });
 
 const isNote = code => kbFull() ? KBSEQ.includes(code) : (code in NOTEKEYS_PIANO);
 /* the engine's own answer for the channel under your hands: a kit is read note by
