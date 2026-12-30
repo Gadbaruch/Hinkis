@@ -104,7 +104,7 @@ export function levels() {
 }
 const bufOf = c => c._buf ||= { ...vocalBuffer(S.ctx, c.arr, S.len) };
 export const pk = o => o._pk ||= peaks(o.data);
-function startAt(buf, at, from, f0, dest) { const s = S.ctx.createBufferSource(), d = from - at; const e = S.ctx.createGain(); s.buffer = buf; s.fade = e.gain; s.connect(e).connect(dest); if (d < 0) s.start((f0 - d) / SR); else if (d < buf.length) s.start(f0 / SR, d / SR); return s; }
+function startAt(buf, at, from, f0, dest) { const s = S.ctx.createBufferSource(), d = from - at; const e = S.ctx.createGain(); s.buffer = buf; s.fade = e.gain; s.connect(e).connect(dest); s.on = d < buf.length; if (d < 0) s.start((f0 - d) / SR); else if (d < buf.length) s.start(f0 / SR, d / SR); return s; }
 // Four clicks right before recording starts, on the beat.
 function countIn(p) {
   const bt = beatN(), at = Math.round(p - 4 * bt), b = S.ctx.createBuffer(1, Math.ceil(4 * bt), SR), d = b.getChannelData(0);
@@ -118,20 +118,21 @@ function clicks(from, all) {
 }
 function play(from, rec, aud, until) {
   halt(); from = Math.round(from); const c = S.ctx, f0 = Math.ceil((c.currentTime * SR + PRE) / 128) * 128, q = S.loop && !aud && until == null && rec?.out == null ? partAt(rec ? rec.in : from) : null;
-  const t = S.t = { from, f0, gates: new Map(), audition: aud?.t, until, loop: q && q.b > from && q.b - q.a > SR * .9 ? [q.a, q.b] : null };
-  if (aud) { const b = c.createBuffer(1, aud.t.data.length, SR); b.copyToChannel(aud.t.data, 0); t.nodes = [startAt(S.beat, 0, from, f0, beatG), startAt(b, aud.t.start, from, f0, rack.vox)]; } else t.nodes = pass(t, from, f0);
+  const t = S.t = { from, f0, gates: new Map(), nodes: [], audition: aud?.t, until, loop: q && q.b > from && q.b - q.a > SR * .9 ? [q.a, q.b] : null };
+  if (aud) { const b = c.createBuffer(1, aud.t.data.length, SR); b.copyToChannel(aud.t.data, 0); t.nodes = [startAt(S.beat, 0, from, f0, beatG), startAt(b, aud.t.start, from, f0, rack.vox)]; } else pass(t, from, f0, t.nodes);
   if (rec && from < rec.in && !$('click').checked) { const k = countIn(rec.in); if (k) t.nodes.push(startAt(k.b, k.at, from, f0, master)); }
   if (from > 0) for (const n of t.nodes) { n.fade.setValueAtTime(0, f0 / SR); n.fade.linearRampToValueAtTime(1, f0 / SR + .002); }
   levels(); S.cap = { t, chunks: [], rec: rec || null }; caps.add(S.cap); if (rec) gate(rec); ui(); if (aud) heads();
 }
+// Fills N as it goes, so Stop can always reach what already sounds. A recording that ends before this spot never starts, so it has nothing to stop.
 // Starts everything at once from one spot. In a loop each round is cut to the sample and handed over without a gap.
-function pass(t, from, f0) {
-  const c = S.ctx, N = [startAt(S.beat, 0, from, f0, beatG)], busy = recording() ? S.cap.rec.ch : null;
+function pass(t, from, f0, N) {
+  const c = S.ctx, busy = recording() ? S.cap.rec.ch : null; N.push(startAt(S.beat, 0, from, f0, beatG));
   for (const x of S.chs) { if (!x.arr.length) continue; x._s ||= strip(c, rack.vox); let g = t.gates.get(x.id); if (!g) { g = c.createGain(); g.gain.value = x.id === busy ? 0 : 1; g.connect(x._s.in); t.gates.set(x.id, g); } const b = bufOf(x); N.push(startAt(b.buf, b.at, from, f0, g)); }
-  const k = clicks(from, $('click').checked); if (k) N.push(startAt(k, from, from, f0, master)); if (t.loop) for (const n of N) n.stop((f0 + t.loop[1] - from) / SR); return N;
+  const k = clicks(from, $('click').checked); if (k) N.push(startAt(k, from, from, f0, master)); if (t.loop) for (const n of N) if (n.on) n.stop((f0 + t.loop[1] - from) / SR);
 }
 function turn() {
-  const t = S.t, [a, b] = t.loop; if (!t.next && S.ctx.currentTime * SR - t.f0 + t.from > b - SR / 2) { const f0 = t.f0 + b - t.from; t.next = { f0, nodes: pass(t, a, f0) }; levels(); }
+  const t = S.t, [a, b] = t.loop; if (!t.next && S.ctx.currentTime * SR - t.f0 + t.from > b - SR / 2) { const f0 = t.f0 + b - t.from; t.next = { f0, nodes: [] }; pass(t, a, f0, t.next.nodes); levels(); }
   if (!t.next || pos() < b) return; const cap = S.cap, r = cap.rec; if (r?.out != null) return stop();
   // Recording in a loop: every round is its own take.
   if (r) { cap.t = { from: t.from, f0: t.f0 }; Object.assign(r, { stop: b, closed: true, round: true, p0: S.punch, need: b + TAIL }); }
