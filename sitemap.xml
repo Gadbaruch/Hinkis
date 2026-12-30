@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TEN only for now. The rest of the site joins when it is rebuilt. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gadbaruch.com/ten/</loc></url>
+  <url><loc>https://gadbaruch.com/ten/about/</loc></url>
+</urlset>

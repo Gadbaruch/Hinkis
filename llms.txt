@@ -1,0 +1,14 @@
+# gadbaruch.com
+
+> The website of Gad Baruch Hinkis. This file covers TEN only for now. The rest of the site is being rebuilt and is not described here yet.
+
+## TEN
+
+TEN is a free music studio you play on your computer keyboard, in the browser: nine channels, a looper that keeps what you just played, and a full synthesizer on every channel. No account and nothing to install. It runs at https://gadbaruch.com/ten/.
+
+An AI agent can make music for a person in TEN without a browser: a whole set, notes and sounds, fits in a link. Read "TEN for agents" first.
+
+- [TEN, index for AI](https://gadbaruch.com/ten/llms.txt): everything there is to read about TEN
+- [TEN for agents](https://gadbaruch.com/ten/about/agents.md): how to write a set and hand it over as a link
+- [The manual](https://gadbaruch.com/ten/about/manual.md): what TEN is, why it exists, how to play it, every feature with its keys
+- [The about page](https://gadbaruch.com/ten/about/): the manual as a web page
