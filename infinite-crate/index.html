@@ -196,6 +196,8 @@ code.inline{display:inline;border:0;padding:0;background:none;color:var(--teal)}
    and it all folds to one column on a phone. */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);
   gap:48px;align-items:center;margin:0 0 72px}
+.home{display:inline-flex;align-items:center;gap:14px;min-height:48px;margin:0 0 28px;color:var(--paper)}
+.home img{width:48px;height:48px;image-rendering:auto;border:0}
 .hero h1{font-size:36px;line-height:1.15;margin:0 0 18px}
 .hero .beta{margin-left:6px}
 .hero .tag{font-size:17px;line-height:1.6;color:var(--paper);margin:0 0 24px}
@@ -257,6 +259,8 @@ footer{color:var(--soft);font-size:13px;margin-top:48px}
 <body>
 
 <div class="wrap">
+
+  <a class="home" href="../fumu/#infinite-crate"><img src="../fumu/logo.svg" alt="" width="48" height="48">Back to FUMU</a>
 
   <header class="hero">
     <div>
