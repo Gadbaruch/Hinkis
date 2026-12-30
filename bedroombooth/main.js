@@ -282,7 +282,7 @@ async function exportZip() { stop(); $('export').disabled = true; say('Preparing
 // ---- when the computer cannot keep up ----
 let beatAt = null; setInterval(() => {
   const c = S.ctx, now = S.t && c?.state === 'running' ? { t: S.t, w: performance.now() / 1000, c: c.currentTime, u: c.playbackStats?.underrunDuration || 0 } : null, was = beatAt; beatAt = now;
-  if (SIM !== null || !now || was?.t !== now.t || !starved(was, now)) return; for (const k of caps) if (k.rec) k.rec.slow = true; if (!recording()) say('This computer is too busy, so the sound is breaking up. Close other apps, then play again.', true);
+  if (SIM !== null || !now || was?.t !== now.t || !starved(was, now)) return; if (now.c === was.c) { stop(); return say('The sound on this computer stopped. Reload the page to get it back.', true); } for (const k of caps) if (k.rec) k.rec.slow = true; if (!recording()) say('This computer is too busy, so the sound is breaking up. Close other apps, then play again.', true);
 }, 1500);
 
 // ---- interface ----

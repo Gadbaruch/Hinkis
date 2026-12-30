@@ -118,3 +118,5 @@ input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:colo
 :root{--mixb:74%}@media(prefers-color-scheme:dark){:root{--mixb:100%}}
 .ruler input[type=range]{--k:color-mix(in srgb,var(--part,var(--dim)) var(--mixb),var(--fg))}
 .take .head b,.used .head b{color:var(--c)}
+.vn:read-only{cursor:default}.vn:not(:read-only){background:color-mix(in srgb,var(--fg) 10%,transparent)!important;cursor:text}button.vn{cursor:pointer}
+@media(max-width:1200px){.m{justify-self:center}}@media(max-width:600px){textarea.lyr,.lyr.none textarea{font-size:16px;padding:9px 10px}}
