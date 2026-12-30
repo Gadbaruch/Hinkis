@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinite Crate (beta)</title>
+<meta name="description" content="Public beta. Type what you want to hear and get an original sample back about ten seconds later. Runs on your own Mac — no subscription, no credits, no sign-up.">
+<!-- Digby's own head, off the app icon. The 32 and 64 are nearest-neighbour
+     cuts of the 512, which lands on whole pixels because the icon is drawn on
+     a 32-pixel grid: anything else turns him to porridge in a tab. -->
+<link rel="icon" type="image/png" sizes="32x32" href="media/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="media/icon-64.png">
+<link rel="icon" type="image/png" sizes="512x512" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<style>
+  /* Colours lifted from the shop itself so the page and the app match.
+     No fonts and no scripts to fetch: the only things beside this file are
+     two screenshots and fifteen MP3s, all in media/. No audio is fetched
+     until you press play -- the waveforms are drawn from peak data embedded
+     below, so the page weighs the same whether you listen or not. The install
+     drawings are inline SVG. */
+  :root{
+    --wall:#33232c; --wall2:#4a3340;
+    --wood:#8a5a34; --wood2:#6e4526; --wood3:#4e2f19; --wood4:#35200f;
+    --paper:#e8e0cc; --ink:#241a22;
+    --gold:#f0c04a; --teal:#5ec8c0; --dim:#9c8468;
+    --lit:#ffc93c; --dull:#7a5a3a; --quiet:#3a2a1c;
+    --soft:#c4b196;   /* secondary text: --dim is too faint to read on the wall */
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:40px 20px 80px;
+    background:var(--wall); color:var(--paper);
+    font:16px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+
+  h1{
+    font-size:30px; letter-spacing:.18em; text-transform:uppercase;
+    margin:0 0 6px; font-weight:400; color:var(--paper);
+  }
+  .tag{color:var(--teal); margin:0 0 28px; font-size:14px}
+  .card.wood{
+    background:repeating-linear-gradient(90deg,
+      var(--wood2) 0 36px, var(--wood3) 36px 39px);
+  }
+
+  h2{
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--dim); margin:0 0 14px; font-weight:400;
+  }
+
+  a.get{
+    display:block; text-align:center; text-decoration:none;
+    background:var(--gold); color:var(--ink);
+    border:3px solid #000; box-shadow:6px 6px 0 #00000088;
+    padding:20px; font-size:22px; letter-spacing:.2em; text-transform:uppercase;
+  }
+  a.get:hover{transform:translate(2px,2px); box-shadow:4px 4px 0 #00000088}
+  a.get small{display:block; font-size:11px; letter-spacing:.12em; opacity:.7; margin-top:6px}
+
+  ul{margin:0; padding-left:20px}
+  li{margin:0 0 7px}
+  li b{color:var(--gold); font-weight:400}
+
+  code{
+    display:block; background:#1b1218; color:var(--teal);
+    border:2px solid #000; padding:12px 14px; margin:12px 0;
+    font-size:13px; overflow-x:auto; white-space:pre;
+  }
+  .note{color:var(--dim); font-size:13px; margin:10px 0 0}
+  .warn{color:var(--gold)}
+  footer{color:var(--dim); font-size:12px; text-align:center; margin-top:40px}
+
+  /* ── The screenshots ──────────────────────────────────────────────────────
+     Captured at 2x off the real app, so the browser is always downscaling. */
+  figure.shot{margin:0}
+  figure.shot img{
+    display:block; width:100%; height:auto;
+    border:3px solid #000; box-shadow:8px 8px 0 #00000088;
+  }
+  figure.shot figcaption{color:var(--soft); font-size:13px; margin-top:16px}
+
+  /* ── The examples ─────────────────────────────────────────────────────── */
+  .rec{
+    background:#2a1b12; border:3px solid #000; box-shadow:6px 6px 0 #00000088;
+    padding:14px 16px 16px; margin:0 0 14px;
+  }
+  .rec .top{display:flex; align-items:center; gap:12px}
+  .rec button.play{
+    flex:0 0 auto; width:46px; height:46px; cursor:pointer;
+    background:var(--wood3); color:var(--gold);
+    border:2px solid #000; font:inherit; font-size:17px; line-height:1;
+    padding:0;
+  }
+  .rec button.play:hover{background:var(--wood2)}
+  .rec button.play.on{background:var(--gold); color:var(--ink)}
+  .rec .wavebox{flex:1 1 auto; min-width:0; height:46px; background:var(--quiet);
+    border:2px solid #000; position:relative; cursor:pointer}
+  .rec canvas{display:block; width:100%; height:100%}
+  .rec .wname{
+    position:absolute; left:6px; top:4px; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--paper); opacity:.85;
+    text-shadow:1px 1px 0 #000; pointer-events:none;
+  }
+  .rec .chips{margin:12px 0 0; display:flex; flex-wrap:wrap; gap:6px}
+  .rec .chip{
+    font-size:11px; letter-spacing:.08em; padding:3px 8px;
+    background:var(--wood4); border:2px solid #000; color:var(--paper);
+  }
+  .rec .chip.num{color:var(--teal)}
+  .rec .said{
+    margin:12px 0 0; font-size:12px; line-height:1.55; color:var(--dim);
+    background:#1b1218; border:2px solid #000; padding:9px 11px;
+  }
+  .rec .said b{color:var(--dim); font-weight:400; letter-spacing:.14em;
+    text-transform:uppercase; font-size:10px; display:block; margin-bottom:4px}
+  .rec .said span{color:#c9b795}
+  /* Install steps. The unsigned-build hurdle is the single most likely place
+   someone gives up, so it gets numbers and size instead of a footnote. */
+.steps{counter-reset:step;list-style:none;margin:0;padding:0}
+.steps>li{counter-increment:step;position:relative;padding:0 0 0 48px;margin:0 0 20px}
+.steps>li:last-child{margin-bottom:0}
+.steps>li::before{content:counter(step);position:absolute;left:0;top:-3px;
+  width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;
+  background:var(--gold);color:#241a16;font-weight:700;font-size:18px}
+.steps>li b.h{display:block;font-size:17px;color:#fff;margin:0 0 5px}
+.free p.sub{margin:0 0 14px;color:var(--teal);font-size:14px}
+/* One line, large, because it is the whole pitch. */
+/* Said plainly rather than hidden in the small print: the build is unsigned
+   and unfinished, and someone should know that before the download. */
+.beta{display:inline-block;vertical-align:middle;background:var(--teal);
+  color:#17282a;font-size:12px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;padding:4px 9px;margin-left:10px;
+  position:relative;top:-4px}
+.pitch{font-size:24px;font-weight:700;color:var(--gold);margin:30px 0 12px;
+  letter-spacing:-.01em;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 26px;padding:0}
+.facts li{border:1px solid #6b5436;background:#2a2016;color:#d9c9a8;
+  font-size:12px;letter-spacing:.04em;padding:5px 11px;border-radius:2px}
+
+/* Collapsed by default, so the page is scannable and the detail is still
+   one click away rather than cut. */
+.panel{border:2px solid #000;background:var(--wall2);margin:0 0 14px;
+  box-shadow:6px 6px 0 #00000066}
+.panel>summary{cursor:pointer;list-style:none;padding:15px 18px 15px 40px;
+  position:relative;font-size:15px;color:#e9ddc6;line-height:1.5}
+.panel>summary::-webkit-details-marker{display:none}
+.panel>summary::before{content:"\25B8";position:absolute;left:19px;top:16px;
+  color:var(--gold);font-size:12px;transition:transform .12s}
+.panel[open]>summary::before{transform:rotate(90deg)}
+.panel.key>summary{font-size:16px}
+.panel>summary:hover{background:#54394780}
+.panel .inner{padding:2px 18px 20px}
+.panel.key{border-color:var(--gold)}
+.panel.key>summary b{color:var(--gold)}
+.panel .lede{margin-top:0}
+.inner-shot{margin:18px 0 0}
+
+h2.sec{font-size:19px;margin:34px 0 4px}
+h2.sec.install-h{margin:30px 0 10px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 14px}
+.pitch-sub{margin:-6px 0 16px}
+.plain{margin:0;padding:0;list-style:none}
+.plain li{margin:0 0 10px;border:0;padding:0}
+.plain li:last-child{margin:0}
+.gold{color:var(--gold)}
+code.inline{display:inline;border:0;padding:0;background:none;color:var(--teal)}
+
+/* The per-record toggle: small and dim, so fifteen of them read as texture. */
+.more{margin:7px 0 0}
+.more>summary{cursor:pointer;list-style:none;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:#7d6a52;padding:2px 0;width:max-content}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" \25BE"}
+.more[open]>summary::after{content:" \25B4"}
+.more>summary:hover{color:var(--gold)}
+.more .chips{margin-top:8px}
+.stepart{display:block;width:100%;max-width:330px;margin:14px 0 2px;
+  border:2px solid #000;background:#241a22;shape-rendering:crispEdges}
+.steps .or{margin:14px 0 5px;color:var(--gold);font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+/* Before/after: two ordinary record rows, labelled and tied together. */
+.pair{border-left:3px solid var(--gold);padding-left:15px;margin:0 0 28px}
+.pair:last-child{margin-bottom:0}
+.pair .ba{font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 7px}
+.pair .ba.aft{margin-top:16px}
+.pair .asked{margin:12px 0 0;font-style:italic;opacity:.85}
+.nojs{color:var(--gold); font-size:13px}
+
+/* ── Layout ─────────────────────────────────────────────────────────────────
+   Words and the button on the left, the shop on the right, so the download is
+   on the first screen. Below that every group of records sits two abreast,
+   and it all folds to one column on a phone. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);
+  gap:48px;align-items:center;margin:0 0 72px}
+.home{display:inline-flex;align-items:center;gap:14px;min-height:48px;margin:0 0 28px;color:var(--paper)}
+.home img{width:48px;height:48px;image-rendering:auto;border:0}
+.hero h1{font-size:36px;line-height:1.15;margin:0 0 18px}
+.hero .beta{margin-left:6px}
+.hero .tag{font-size:17px;line-height:1.6;color:var(--paper);margin:0 0 24px}
+.hero .facts{margin:0 0 26px}
+.hero a.get{padding:17px 20px}
+.hero .first{font-size:13px;color:var(--soft);margin:20px 0 0}
+.hero .first a{color:var(--gold)}
+a.get:focus-visible,button:focus-visible,summary:focus-visible,.first a:focus-visible{
+  outline:3px solid var(--teal);outline-offset:3px}
+section{margin:0 0 72px}
+h2.sec{font-size:22px;line-height:1.3;letter-spacing:.06em;color:var(--gold);margin:0 0 8px}
+.hint{color:var(--soft);font-size:15px;max-width:68ch;margin:0 0 22px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:start}
+.two .rec{margin:0}
+#examples{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pairs{gap:20px 40px}
+#pairs .pair{margin:0}
+.pair .asked{color:var(--soft);opacity:1;font-size:14px}
+.more>summary{font-size:12px;color:var(--soft);padding:4px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.steps>li{margin:0;padding:46px 0 0;display:flex;flex-direction:column}
+.steps .stepart{margin:auto 0 0}
+.steps .txt{margin:0 0 14px}
+.steps>li::before{top:0;border-radius:0;border:2px solid #000;line-height:30px}
+.stepart{max-width:none}
+.oneline{margin:26px 0 0}
+.oneline .or{color:var(--gold);font-size:14px;margin:0 0 6px}
+.oneline code{margin:0}
+.note{color:var(--soft)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:center}
+.ask p{margin:0 0 16px}
+
+/* The full list. A shelf of plain lists, not fifteen little boxes. */
+.features{background:var(--wood4);border-top:12px solid var(--wood)!important;
+  border:3px solid #000;box-shadow:8px 8px 0 #00000088;padding:30px 32px 34px}
+.features .grid{columns:3;column-gap:36px}
+.features .grp{break-inside:avoid;margin:0 0 28px}
+.features h3{font-size:16px;font-weight:700;color:var(--lit);margin:0 0 8px}
+.features ul{list-style:none;padding:0}
+.features li{font-size:14px;line-height:1.5;margin:0 0 7px;padding-left:16px;position:relative}
+.features li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--teal)}
+footer{color:var(--soft);font-size:13px;margin-top:48px}
+
+@media(max-width:900px){
+  .hero,.ask{grid-template-columns:minmax(0,1fr);gap:32px}
+  .hero figure,.ask figure{max-width:540px}
+  .features .grid{columns:2}
+}
+@media(max-width:680px){
+  body{padding:28px 16px 56px}
+  .hero h1{font-size:28px}
+  .hero,section{margin-bottom:52px}
+  .two,#examples,.steps{grid-template-columns:minmax(0,1fr)}
+  .features{padding:24px 20px 10px}
+  .features .grid{columns:1}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <a class="home" href="../#infinite-crate"><img src="../logo.svg" alt="" width="48" height="48">Back to FUMU</a>
+
+  <header class="hero">
+    <div>
+      <h1>Infinite Crate <span class="beta">Beta</span></h1>
+      <p class="tag">Type what you want to hear &mdash; a funk drum break, an
+        upright bass line, some unidentifiable alien noise &mdash; and get an
+        original sample back about ten seconds later. It runs on your own Mac.</p>
+      <ul class="facts">
+        <li>No subscription</li><li>No sign-up</li>
+        <li>No credits</li><li>Works offline</li>
+      </ul>
+    <!-- GitHub refuses files over 100 MB in a repository, so the app ships as a
+       release asset on the website repo. Keep the filename: the asset is
+       replaced in place with --clobber, and this link is what breaks. -->
+      <a class="get" href="https://github.com/Gadbaruch/Hinkis/releases/download/infinite-crate-v0.1/InfiniteCrate.zip">
+    Download
+    <small>macOS &middot; Apple Silicon &middot; 123 MB</small>
+  </a>
+      <p class="first">It won't open the first time. <a href="#install">Here's the fix</a>.</p>
+    </div>
+    <figure class="shot">
+      <img src="media/shop.png" width="2176" height="1950"
+         alt="The Infinite Crate window: a pixel-art record shop with a robot
+              shopkeeper behind the counter. Underneath, a row of chips reading
+              INST Drums, GENRE Soul, DECADE '70s, KEY Any, 120, LENGTH 4 bars,
+              a panel headed Sounds like for dropping a record in, the sentence
+              being sent to him, and a big DIG button.">
+      <figcaption>Pick from the shelves or describe it in your own words, then
+        hit DIG. The robot is Digby; he does the digging.</figcaption>
+    </figure>
+  </header>
+
+  <section>
+    <h2 class="sec">Listen</h2>
+    <p class="hint">Each of these was made on a laptop in under ten seconds, and
+      nothing was cleaned up afterwards. Open the details under any one to see
+      exactly what was typed to get it.</p>
+    <div class="two" id="examples"></div>
+    <p class="nojs" id="nojs">Turn JavaScript on to play these, or open
+    <code class="inline">media/audio/</code> and press play on any file.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">Or give it something to copy</h2>
+    <p class="hint">Drop in a sample you already have and it works from the audio
+      instead of your description &mdash; keeping the groove exactly as it is
+      while changing every instrument playing it.</p>
+    <div class="two" id="pairs"></div>
+  </section>
+
+  <section>
+    <h2 class="sec">One instrument at a time</h2>
+    <p class="hint">Ask for a shaker and you get a shaker &mdash; not a full mix
+      with everything else turned down.</p>
+    <div class="two" id="iso"></div>
+  </section>
+
+  <section>
+    <h2 class="sec">And it isn't only for music</h2>
+    <p class="hint">Drones, noise, and things that don't sound like they came
+      from anywhere.</p>
+    <div class="two" id="odd"></div>
+  </section>
+
+  <section class="ask">
+    <div>
+      <h2 class="sec">How you ask for a sound</h2>
+      <p>Everything in the shop is a control. The divider card picks a genre, the
+        calendar a decade, the photograph an instrument, the cat how hard it is
+        played. Point at anything and Digby tells you what it does.</p>
+      <p>The strip underneath shows the same choices written out as a sentence,
+        which you can also just type over.</p>
+    </div>
+    <figure class="shot">
+      <img src="media/shop-sound.png" width="2176" height="1950" loading="lazy"
+             alt="The same window with the sound picker open over the lower half
+                  of the room, offering Dusty, Crackle, Tape, Cassette, Warm,
+                  Driven, Dark, Bright, Dry, Roomy, Wide, Lo-fi, Radio and Warped.">
+      <figcaption>Wear is asked for, not added afterwards: &ldquo;dusty&rdquo; is
+        a word in the sentence, so he plays you a dusty record instead of
+        throwing dust at a clean one.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Open, because someone who hits the refusal without having read this
+       concludes the app is broken and never comes back. -->
+  <section id="install">
+    <h2 class="sec">How to install</h2>
+    <p class="hint">Unsigned test build, so macOS refuses it the first time and
+      says it cannot be checked for malicious software. That is expected, and you
+      only do this once.</p>
+      <ol class="steps">
+        <li><div class="txt"><b class="h">Drag it into Applications</b>
+          Unzip, then drag <b>Infinite&nbsp;Crate</b> in.</div>
+          <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a1t">
+  <title id="a1t">The app icon being dragged into the Applications folder</title>
+  <rect width="320" height="150" fill="#241a22"/>
+  <!-- the app icon: Digby's head, same as the one on the tab -->
+  <rect x="26" y="34" width="72" height="72" fill="#2b2027"/>
+  <rect x="58" y="40" width="8" height="8" fill="#f2577d"/>
+  <rect x="60" y="46" width="4" height="6" fill="#8e97a3"/>
+  <rect x="38" y="52" width="48" height="34" fill="#c3ccd6"/>
+  <rect x="34" y="58" width="6" height="18" fill="#f2577d"/>
+  <rect x="84" y="58" width="6" height="18" fill="#f2577d"/>
+  <rect x="44" y="58" width="36" height="16" fill="#1b2730"/>
+  <rect x="50" y="62" width="8" height="8" fill="#5ec8c0"/>
+  <rect x="66" y="62" width="8" height="8" fill="#5ec8c0"/>
+  <rect x="46" y="78" width="32" height="4" fill="#8e97a3"/>
+  <rect x="38" y="86" width="48" height="20" fill="#e8e0cc"/>
+  <text x="62" y="128" fill="#9c8468" font-size="11" text-anchor="middle">Infinite Crate</text>
+  <!-- the drag -->
+  <rect x="112" y="68" width="44" height="6" fill="#f0c04a"/>
+  <path d="M156 62 L174 71 L156 80 Z" fill="#f0c04a"/>
+  <!-- Applications -->
+  <rect x="192" y="40" width="40" height="8" fill="#8a5a34"/>
+  <rect x="192" y="46" width="104" height="60" fill="#8a5a34"/>
+  <rect x="200" y="54" width="88" height="44" fill="#6e4526"/>
+  <text x="244" y="88" fill="#f0c04a" font-size="30" text-anchor="middle">A</text>
+  <text x="244" y="128" fill="#9c8468" font-size="11" text-anchor="middle">Applications</text>
+</svg>
+        <li><div class="txt"><b class="h">Open it and let it be refused</b>
+          Click <b>Done</b>. <span class="warn">Not Move&nbsp;to&nbsp;Trash</span>
+          &mdash; that deletes it.</div>
+          <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a2t">
+  <title id="a2t">The macOS panel refusing to open the app, with Done to the right of Move to Trash</title>
+  <rect width="320" height="150" fill="#241a22"/>
+  <rect x="54" y="14" width="212" height="122" fill="#e8e0cc"/>
+  <rect x="54" y="14" width="212" height="4" fill="#bdb49c"/>
+  <!-- the stop glyph -->
+  <rect x="148" y="28" width="24" height="24" fill="#d2443f"/>
+  <rect x="158" y="33" width="4" height="11" fill="#e8e0cc"/>
+  <rect x="158" y="46" width="4" height="4" fill="#e8e0cc"/>
+  <!-- the words it says, as bars -->
+  <rect x="76" y="64" width="168" height="6" fill="#9c8468"/>
+  <rect x="76" y="76" width="134" height="6" fill="#bdb49c"/>
+  <rect x="76" y="86" width="150" height="6" fill="#bdb49c"/>
+  <!-- the two buttons -->
+  <rect x="70" y="104" width="94" height="22" fill="#cdc3ad"/>
+  <text x="117" y="119" fill="#7d7466" font-size="10" text-anchor="middle">Move to Trash</text>
+  <!-- struck through, not decorated: a bare marker beside it reads as a plus -->
+  <path d="M74 106 L160 124 M160 106 L74 124" stroke="#d2443f" stroke-width="3"
+        fill="none" opacity=".95"/>
+  <rect x="186" y="100" width="68" height="30" fill="#f0c04a"/>
+  <rect x="190" y="104" width="60" height="22" fill="#ffc93c"/>
+  <text x="220" y="120" fill="#241a22" font-size="12" text-anchor="middle">Done</text>
+</svg>
+        <li><div class="txt"><b class="h">Let it through</b>
+          <b>System Settings &rarr; Privacy &amp; Security</b>, scroll to
+          <b>Security</b>, click <b>Open&nbsp;Anyway</b>, confirm once more.</div>
+          <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a3t">
+  <title id="a3t">System Settings, Privacy and Security, showing the Open Anyway button</title>
+  <rect width="320" height="150" fill="#241a22"/>
+  <rect x="16" y="12" width="288" height="126" fill="#3a2c33"/>
+  <rect x="16" y="12" width="288" height="14" fill="#4a3340"/>
+  <!-- sidebar -->
+  <rect x="16" y="26" width="80" height="112" fill="#2b2027"/>
+  <rect x="26" y="38" width="48" height="5" fill="#6b5a62"/>
+  <rect x="26" y="50" width="56" height="5" fill="#6b5a62"/>
+  <rect x="22" y="60" width="68" height="14" fill="#4a3340"/>
+  <rect x="26" y="64" width="60" height="5" fill="#f0c04a"/>
+  <rect x="26" y="82" width="44" height="5" fill="#6b5a62"/>
+  <!-- the Security block -->
+  <text x="108" y="44" fill="#9c8468" font-size="11">Security</text>
+  <rect x="108" y="54" width="182" height="60" fill="#4a3340"/>
+  <rect x="118" y="64" width="112" height="5" fill="#cfc4ab"/>
+  <rect x="118" y="74" width="84" height="5" fill="#8c7b84"/>
+  <!-- the button sits in the row, where macOS puts it; the arrow stops short
+       of it so it cannot sit on top of the first letter -->
+  <path d="M120 86 L136 94 L120 102 Z" fill="#f0c04a"/>
+  <rect x="144" y="84" width="134" height="22" fill="#f0c04a"/>
+  <text x="211" y="99" fill="#241a22" font-size="12" text-anchor="middle">Open Anyway</text>
+</svg>
+
+        </li>
+      </ol>
+    <div class="oneline">
+      <p class="or">Or skip steps 2 and 3 with one line in Terminal</p>
+      <code>xattr -dr com.apple.quarantine "/Applications/Infinite Crate.app"</code>
+      <p class="note">Those are drawings of the panels, not screenshots. Right-click
+        &rarr; Open stopped working in macOS&nbsp;15.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">What you need</h2>
+    <ul class="plain">
+      <li><b>An Apple Silicon Mac.</b> M1 or newer, macOS 13 or later.</li>
+      <li><b>About 8 GB free.</b> It fetches 6.9&nbsp;GB of models the first time
+        you open it. That happens once; after that it works offline.</li>
+    </ul>
+  </section>
+
+  <section class="features" id="features">
+    <h2 class="sec">Everything it does</h2>
+    <p class="hint">The whole list, as of this build.</p>
+    <div class="grid">
+      <div class="grp"><h3>Choosing a sound</h3><ul>
+        <li>34 instruments, from drums, Rhodes and sitar to contact mics and shortwave</li>
+        <li>Combine several instruments in one sample</li>
+        <li>25 genres, from boom bap to bossa</li>
+        <li>Every decade from the 1920s to now, plus the future</li>
+        <li>14 sound tags: dusty, tape, warm, lo-fi, warped and more</li>
+        <li>Five levels of how hard it's played</li>
+        <li>Add your own words, or rewrite the whole prompt</li>
+        <li>A &ldquo;keep out&rdquo; box for what you don't want</li>
+        <li>Surprise me, which picks the lot</li>
+      </ul></div>
+      <div class="grp"><h3>Fitting your track</h3><ul>
+        <li>Any tempo from 40 to 220 BPM, or let it choose</li>
+        <li>Ask for a key, in minor, major or Dorian</li>
+        <li>Loops of 1, 2, 4, 8 or 16 bars, cut to your tempo</li>
+        <li>Textures from 5 to 45 seconds</li>
+        <li>Loop ends crossfaded so they wrap cleanly</li>
+        <li>Levels set so the file never clips</li>
+      </ul></div>
+      <div class="grp"><h3>Working from a sample</h3><ul>
+        <li>Drop an audio file anywhere on the window</li>
+        <li>Or hum it to Digby, straight into your Mac's microphone</li>
+        <li>Or use something you already made</li>
+        <li>Four settings for how closely it follows</li>
+        <li>Choose what to keep: melody, groove, sound, energy</li>
+        <li>It picks up the tone of what you give it</li>
+      </ul></div>
+      <div class="grp"><h3>Getting it out</h3><ul>
+        <li>Drag it straight into your DAW</li>
+        <li>Send to Ableton puts it on a new track, after a one-time setup Digby walks you through</li>
+        <li>Download as WAV</li>
+        <li>Everything is also saved to <code class="inline">~/Music/Infinite Crate</code>, with a note of what you asked for</li>
+      </ul></div>
+      <div class="grp"><h3>The crate</h3><ul>
+        <li>Keeps everything you've made, sorted by day</li>
+        <li>Play any of it back without leaving the shop</li>
+        <li>Take several at once as a zip</li>
+        <li>Reuse the same order, for the same take or a new one</li>
+        <li>Every record gets its own pixel-art sleeve</li>
+      </ul></div>
+      <div class="grp"><h3>Finishing and fine control</h3><ul>
+        <li>Seven pressings, from straight off the press to played to death</li>
+        <li>Queue up several digs while one is running</li>
+        <li>Three settings for how literally it takes you</li>
+        <li>Model, steps, CFG, sigma and seed, if you want them</li>
+      </ul></div>
+      <div class="grp"><h3>The shop</h3><ul>
+        <li>Digby shows you round the first time you open it</li>
+        <li>Point at anything for a tip</li>
+        <li>Shop sounds, with one switch to mute them</li>
+        <li>A cat called Sleeve, and six hats</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer>Something broken or strange? Tell me what you did and what you saw.</footer>
+
+</div>
+
+<script id="examples-data" type="application/json">{"examples": [{"file": "funk-drums-72.mp3", "title": "Kit Kit Edit", "label": "NIGHT SHIFT", "cat": "MP-157", "kind": "Loop", "chips": ["Drums", "Funk", "'70s", "Hard hitting", "Wide"], "want": "drum kit, drum kit only, drum kit and nothing else playing, hard hitting, right on the beat, funk, recorded in 1972, analogue tape, warm, wide stereo", "bpm": 100, "dur": 9.6, "key": "", "secs": 8.5, "peaks": [0.851, 0.539, 0.53, 0.384, 0.611, 0.499, 0.44, 0.274, 0.234, 0.213, 0.41, 0.479, 0.705, 0.495, 0.439, 0.402, 0.873, 0.574, 0.552, 0.398, 0.26, 0.242, 0.183, 0.537, 0.682, 0.529, 0.417, 0.421, 0.707, 0.551, 0.392, 0.297, 0.652, 0.342, 0.284, 0.261, 0.338, 0.13, 0.088, 0.491, 0.432, 0.372, 0.251, 0.103, 0.545, 0.407, 0.316, 0.32, 0.893, 0.415, 0.293, 0.572, 0.814, 0.515, 0.376, 0.383, 0.553, 0.365, 0.311, 0.271, 0.27, 0.321, 0.226, 0.252, 0.777, 0.452, 0.388, 0.447, 0.241, 0.129, 0.102, 0.128, 0.166, 0.11, 0.157, 0.355, 0.633, 0.508, 0.429, 0.312, 0.868, 0.421, 0.313, 0.212, 0.19, 0.131, 0.092, 0.596, 0.676, 0.501, 0.346, 0.451, 0.797, 0.568, 0.348, 0.721, 0.478, 0.298, 0.254, 0.334, 0.897, 0.369, 0.225, 0.541, 0.777, 0.296, 0.202, 0.102, 0.095, 0.063, 0.03, 0.535, 0.889, 0.594, 0.243, 0.187, 0.772, 0.462, 0.519, 0.309, 0.333, 0.222, 0.18, 0.152, 0.143, 0.117, 0.145, 0.581, 0.772, 0.668, 0.495, 0.26, 0.356, 0.17, 0.227, 0.274, 0.61, 0.34, 0.26, 0.275, 0.762, 0.547, 0.493, 0.4, 1.0, 0.45, 0.322, 0.248, 0.214, 0.204, 0.143, 0.198, 0.655, 0.548, 0.526, 0.292, 0.655, 0.436, 0.401, 0.421, 0.769, 0.479, 0.336, 0.362, 0.698, 0.615, 0.354, 0.349, 0.469, 0.468, 0.195, 0.227, 0.426, 0.111, 0.097, 0.18, 0.715, 0.397, 0.244, 0.338, 0.662, 0.453, 0.528, 0.506, 0.736, 0.291, 0.308, 0.257, 0.409, 0.264, 0.197, 0.191, 0.756, 0.521, 0.334, 0.254, 0.55, 0.246, 0.171, 0.184, 0.702, 0.44, 0.334, 0.577, 0.841, 0.699, 0.603, 0.34, 0.681, 0.407, 0.274, 0.174, 0.139, 0.134, 0.111, 0.328, 0.803, 0.369, 0.381, 0.337, 0.986, 0.528, 0.706, 0.486, 0.645, 0.306, 0.2, 0.364, 0.67, 0.244, 0.162, 0.134, 0.71, 0.383, 0.302, 0.194, 0.267, 0.166, 0.361, 0.419, 0.739, 0.472, 0.295, 0.176, 0.669, 0.526, 0.325, 0.288, 0.813, 0.707, 0.437, 0.42, 0.619, 0.489, 0.41, 0.603]}, {"file": "funk-bass-72.mp3", "title": "Bass Tape Cut", "label": "LOST PRESS", "cat": "NB-831", "kind": "Instrument", "chips": ["Bass", "Funk", "'70s", "Hard hitting"], "want": "bass guitar, bass guitar only, bass guitar and nothing else playing, hard hitting, right on the beat, funk, recorded in 1972, analogue tape, warm", "bpm": 100, "dur": 9.6, "key": "", "secs": 9.0, "peaks": [0.677, 0.592, 0.529, 0.558, 0.537, 0.52, 0.518, 0.515, 0.483, 0.474, 0.453, 0.442, 0.451, 0.45, 0.449, 0.445, 0.69, 0.948, 0.178, 0.076, 0.059, 0.063, 0.064, 0.058, 0.567, 0.419, 0.411, 0.403, 0.367, 0.146, 0.105, 0.097, 0.425, 0.377, 0.35, 0.32, 0.303, 0.113, 0.064, 0.084, 0.095, 0.085, 0.087, 0.084, 0.56, 0.461, 0.435, 0.363, 0.21, 0.157, 0.072, 0.066, 0.526, 0.418, 0.4, 0.384, 0.316, 0.216, 0.124, 0.09, 0.086, 0.11, 0.095, 0.649, 0.598, 0.519, 0.495, 0.494, 0.52, 0.559, 0.558, 0.575, 0.552, 0.559, 0.538, 0.539, 0.552, 0.567, 0.57, 0.543, 0.822, 0.805, 0.134, 0.086, 0.068, 0.07, 0.067, 0.475, 0.44, 0.438, 0.424, 0.332, 0.156, 0.091, 0.069, 0.528, 0.443, 0.397, 0.388, 0.305, 0.115, 0.053, 0.037, 0.306, 0.286, 0.266, 0.184, 0.543, 0.402, 0.425, 0.406, 0.34, 0.122, 0.07, 0.113, 0.469, 0.596, 0.519, 0.51, 0.512, 0.52, 0.509, 0.42, 0.338, 0.279, 0.188, 0.154, 0.277, 0.768, 0.673, 0.666, 0.664, 0.62, 0.629, 0.62, 0.628, 0.644, 0.626, 0.634, 0.618, 0.61, 0.598, 0.593, 0.544, 1.0, 0.628, 0.141, 0.11, 0.06, 0.042, 0.059, 0.044, 0.545, 0.481, 0.479, 0.575, 0.191, 0.077, 0.047, 0.505, 0.461, 0.345, 0.341, 0.37, 0.195, 0.08, 0.077, 0.301, 0.278, 0.279, 0.24, 0.074, 0.523, 0.393, 0.389, 0.386, 0.169, 0.095, 0.087, 0.031, 0.451, 0.421, 0.421, 0.431, 0.378, 0.358, 0.264, 0.223, 0.205, 0.134, 0.121, 0.151, 0.706, 0.614, 0.693, 0.68, 0.682, 0.676, 0.684, 0.65, 0.648, 0.638, 0.637, 0.633, 0.573, 0.568, 0.55, 0.55, 0.477, 0.532, 0.369, 0.171, 0.107, 0.106, 0.07, 0.135, 0.294, 0.346, 0.321, 0.288, 0.168, 0.191, 0.119, 0.124, 0.562, 0.577, 0.474, 0.459, 0.179, 0.113, 0.078, 0.494, 0.466, 0.435, 0.451, 0.36, 0.429, 0.334, 0.348, 0.38, 0.272, 0.066, 0.043, 0.042, 0.438, 0.377, 0.375, 0.379, 0.294, 0.256, 0.225, 0.189, 0.155, 0.124, 0.154, 0.31]}, {"file": "funk-band-72.mp3", "title": "Bass Electric Cut", "label": "DEEP BIN", "cat": "LH-257", "kind": "Loop", "chips": ["Full band", "Funk", "'70s", "Hard hitting", "Wide"], "want": "a full funk band playing together, drums, bass, electric guitar, horns and organ, hard hitting, right on the beat, funk, recorded in 1972, analogue tape, warm, wide stereo", "bpm": 100, "dur": 9.6, "key": "", "secs": 8.4, "peaks": [0.742, 0.855, 0.887, 0.83, 0.91, 0.811, 0.827, 0.816, 0.736, 0.713, 0.713, 0.591, 0.473, 0.378, 0.46, 0.616, 0.81, 0.63, 0.56, 0.371, 0.445, 0.717, 0.378, 0.201, 0.632, 1.0, 0.905, 0.944, 0.94, 0.55, 0.621, 0.464, 0.441, 0.422, 0.245, 0.143, 0.274, 0.83, 0.736, 0.721, 0.519, 0.635, 0.72, 0.694, 0.601, 0.804, 0.852, 0.748, 0.546, 0.649, 0.838, 0.778, 0.724, 0.643, 0.308, 0.739, 0.643, 0.626, 0.229, 0.252, 0.402, 0.249, 0.206, 0.723, 0.882, 0.846, 0.832, 0.7, 0.627, 0.683, 0.696, 0.578, 0.588, 0.639, 0.612, 0.617, 0.913, 0.838, 0.814, 0.507, 0.715, 0.442, 0.281, 0.214, 0.56, 0.436, 0.297, 0.84, 0.741, 0.735, 0.844, 0.812, 0.659, 0.416, 0.355, 0.211, 0.406, 0.52, 0.206, 0.197, 0.579, 0.392, 0.299, 0.467, 0.726, 0.504, 0.424, 0.195, 0.474, 0.592, 0.465, 0.185, 0.644, 0.672, 0.543, 0.522, 0.769, 0.765, 0.761, 0.451, 0.559, 0.622, 0.514, 0.426, 0.404, 0.279, 0.268, 0.569, 0.969, 0.979, 0.748, 0.539, 0.701, 0.627, 0.7, 0.505, 0.73, 0.777, 0.655, 0.583, 0.62, 0.853, 0.879, 0.448, 0.615, 0.57, 0.462, 0.176, 0.412, 0.514, 0.335, 0.516, 0.549, 0.925, 0.878, 0.76, 0.814, 0.588, 0.519, 0.326, 0.388, 0.308, 0.17, 0.127, 0.714, 0.782, 0.686, 0.648, 0.728, 0.578, 0.486, 0.334, 0.554, 0.647, 0.608, 0.633, 0.546, 0.87, 0.805, 0.792, 0.764, 0.813, 0.451, 0.288, 0.875, 0.804, 0.626, 0.639, 0.64, 0.283, 0.138, 0.071, 0.65, 0.826, 0.863, 0.701, 0.753, 0.757, 0.677, 0.725, 0.783, 0.731, 0.726, 0.678, 0.575, 0.748, 0.902, 0.709, 0.645, 0.581, 0.339, 0.166, 0.536, 0.618, 0.431, 0.373, 0.726, 0.99, 0.917, 0.729, 0.651, 0.491, 0.367, 0.23, 0.356, 0.246, 0.216, 0.182, 0.633, 0.606, 0.382, 0.538, 0.831, 0.762, 0.799, 0.561, 0.631, 0.881, 0.74, 0.801, 0.718, 0.779, 0.706, 0.605, 0.797, 0.644, 0.782, 0.511, 0.412, 0.432, 0.419, 0.344, 0.777, 0.488, 0.625, 0.651]}], "pairs": [{"before": {"file": "funk-drums-source.mp3", "title": "Funk Drum Test Press", "label": "DUSTY GROOVE", "cat": "BA-463", "kind": "Loop", "chips": ["Drums", "Funk", "'70s", "Hard hitting", "Wide"], "want": "drum kit, drum kit only, drum kit and nothing else playing, hard hitting, right on the beat, funk, recorded in 1972, analogue tape, warm, wide stereo", "bpm": 100, "dur": 9.6, "key": "", "secs": 8.1, "peaks": [0.694, 0.487, 0.508, 0.461, 0.337, 0.284, 0.302, 0.301, 0.245, 0.277, 0.229, 0.282, 0.195, 0.133, 0.12, 0.138, 0.906, 0.378, 0.342, 0.283, 0.273, 0.248, 0.16, 0.157, 0.716, 0.584, 0.407, 0.364, 0.284, 0.244, 0.206, 0.206, 0.792, 0.592, 0.405, 0.257, 0.168, 0.149, 0.159, 0.139, 0.639, 0.495, 0.378, 0.241, 0.21, 0.185, 0.199, 0.119, 0.849, 0.394, 0.355, 0.285, 0.304, 0.187, 0.184, 0.175, 0.228, 0.151, 0.099, 0.068, 0.189, 0.057, 0.037, 0.098, 0.702, 0.484, 0.395, 0.262, 0.177, 0.14, 0.136, 0.122, 0.215, 0.16, 0.108, 0.082, 0.068, 0.056, 0.043, 0.104, 0.915, 0.413, 0.336, 0.262, 0.284, 0.178, 0.169, 0.19, 0.64, 0.545, 0.391, 0.277, 0.22, 0.176, 0.158, 0.146, 0.74, 0.591, 0.368, 0.297, 0.224, 0.187, 0.191, 0.155, 0.743, 0.558, 0.358, 0.269, 0.2, 0.203, 0.215, 0.156, 0.839, 0.412, 0.339, 0.329, 0.445, 0.358, 0.256, 0.182, 0.403, 0.209, 0.133, 0.093, 0.237, 0.102, 0.058, 0.152, 0.838, 0.524, 0.429, 0.28, 0.154, 0.136, 0.105, 0.119, 0.21, 0.159, 0.108, 0.081, 0.071, 0.059, 0.043, 0.127, 0.866, 0.416, 0.349, 0.334, 0.384, 0.216, 0.248, 0.142, 0.66, 0.565, 0.404, 0.294, 0.313, 0.242, 0.207, 0.158, 0.785, 0.399, 0.39, 0.202, 0.162, 0.147, 0.116, 0.125, 0.28, 0.198, 0.132, 0.088, 0.074, 0.06, 0.042, 0.217, 1.0, 0.337, 0.439, 0.259, 0.301, 0.206, 0.167, 0.159, 0.221, 0.155, 0.089, 0.057, 0.166, 0.068, 0.043, 0.147, 0.681, 0.478, 0.391, 0.308, 0.227, 0.19, 0.193, 0.153, 0.776, 0.604, 0.404, 0.305, 0.228, 0.242, 0.239, 0.229, 0.764, 0.396, 0.367, 0.246, 0.297, 0.184, 0.186, 0.14, 0.813, 0.547, 0.43, 0.268, 0.778, 0.629, 0.422, 0.437, 0.349, 0.371, 0.333, 0.241, 0.736, 0.603, 0.385, 0.293, 0.658, 0.606, 0.407, 0.287, 0.199, 0.188, 0.208, 0.163, 0.805, 0.472, 0.455, 0.306, 0.735, 0.678, 0.507, 0.413, 0.671, 0.583, 0.54, 0.483, 0.472, 0.421, 0.42, 0.389]}, "after": {"file": "latin-from-funk-drums.mp3", "title": "Warm Tape Master", "label": "BLUE CRATE", "cat": "TD-269", "kind": "Loop", "chips": ["Congas", "Timbales", "Latin", "'70s", "Wide"], "want": "congas, bongos and timbales, latin percussion only, no drum kit, hard hitting, right on the beat, recorded in 1972, analogue tape, warm, wide stereo", "bpm": 100, "dur": 9.6, "key": "", "secs": 8.4, "peaks": [0.652, 0.576, 0.471, 0.573, 0.582, 0.626, 0.456, 0.719, 0.806, 0.477, 0.461, 0.447, 0.59, 0.484, 0.463, 0.457, 0.772, 0.434, 0.324, 0.381, 0.493, 0.406, 0.553, 0.448, 0.633, 0.438, 0.354, 0.3, 0.686, 0.302, 0.312, 0.406, 0.736, 0.34, 0.365, 0.392, 0.385, 0.353, 0.436, 0.637, 0.888, 0.591, 0.321, 0.414, 0.393, 0.462, 0.441, 0.414, 0.727, 0.687, 0.383, 0.4, 0.454, 0.393, 0.488, 0.394, 0.495, 0.32, 0.358, 0.319, 0.282, 0.275, 0.249, 0.548, 0.843, 0.725, 0.286, 0.309, 0.396, 0.31, 0.318, 0.358, 0.602, 0.405, 0.274, 0.443, 0.5, 0.265, 0.24, 0.237, 0.795, 0.713, 0.404, 0.32, 0.481, 0.563, 0.431, 0.726, 0.534, 0.366, 0.454, 0.733, 0.413, 0.311, 0.326, 0.455, 0.876, 0.32, 0.31, 0.342, 0.308, 0.266, 0.31, 0.491, 0.822, 0.421, 0.29, 0.242, 0.215, 0.216, 0.189, 0.155, 0.727, 0.535, 0.328, 0.348, 0.431, 0.319, 0.447, 0.466, 0.596, 0.256, 0.328, 0.268, 0.219, 0.203, 0.192, 0.828, 0.837, 0.459, 0.288, 0.376, 0.323, 0.311, 0.241, 0.339, 0.482, 0.42, 0.263, 0.697, 0.337, 0.262, 0.249, 0.217, 0.907, 0.636, 0.361, 0.343, 0.483, 0.399, 0.41, 0.474, 0.717, 0.451, 0.383, 0.605, 0.399, 0.384, 0.37, 0.461, 0.726, 0.4, 0.275, 0.317, 0.307, 0.282, 0.22, 0.288, 0.59, 0.534, 0.298, 0.253, 0.21, 0.267, 0.228, 0.162, 0.601, 0.563, 0.319, 0.269, 0.454, 0.391, 0.443, 0.434, 0.619, 0.289, 0.296, 0.231, 0.232, 0.203, 0.181, 0.594, 0.684, 0.665, 0.391, 0.508, 0.877, 0.47, 0.385, 0.8, 0.555, 0.389, 0.397, 0.61, 0.43, 0.283, 0.409, 0.553, 0.669, 0.51, 0.348, 0.337, 0.443, 0.425, 0.44, 0.627, 0.74, 0.35, 0.337, 1.0, 0.508, 0.363, 0.359, 0.531, 0.753, 0.408, 0.242, 0.75, 0.449, 0.389, 0.386, 0.901, 0.55, 0.44, 0.477, 0.423, 0.364, 0.347, 0.252, 0.222, 0.957, 0.412, 0.394, 0.377, 0.471, 0.396, 0.479, 0.517, 0.933, 0.492, 0.532, 0.487, 0.545, 0.376, 0.531, 0.524]}, "note": "Exactly the same groove, beat for beat. Every drum playing it was swapped for Latin percussion."}, {"before": {"file": "funk-band-source.mp3", "title": "Funk Playing Cut", "label": "NIGHT SHIFT", "cat": "NL-238", "kind": "Loop", "chips": ["Full band", "Funk", "'70s", "Hard hitting", "Wide"], "want": "a full funk band playing together, drums, bass, electric guitar, horns and organ, hard hitting, right on the beat, funk, recorded in 1972, analogue tape, warm, wide stereo", "bpm": 100, "dur": 9.6, "key": "", "secs": 8.5, "peaks": [0.963, 0.546, 0.469, 0.51, 0.516, 0.205, 0.335, 0.316, 0.297, 0.741, 0.621, 0.585, 0.578, 0.344, 0.286, 0.274, 0.857, 0.524, 0.641, 0.33, 0.297, 0.182, 0.134, 0.113, 0.405, 0.594, 0.582, 0.509, 0.656, 0.389, 0.473, 0.336, 0.741, 0.198, 0.238, 0.309, 0.174, 0.713, 0.644, 0.463, 0.648, 0.202, 0.165, 0.124, 0.216, 0.368, 0.617, 0.444, 0.768, 0.469, 0.377, 0.375, 0.356, 0.325, 0.284, 0.192, 0.809, 0.572, 0.339, 0.319, 0.332, 0.262, 0.213, 0.182, 0.75, 0.476, 0.35, 0.31, 0.253, 0.222, 0.187, 0.225, 0.63, 0.665, 0.408, 0.408, 0.288, 0.206, 0.15, 0.167, 1.0, 0.587, 0.592, 0.446, 0.372, 0.324, 0.186, 0.131, 0.442, 0.607, 0.483, 0.436, 0.652, 0.373, 0.697, 0.515, 0.681, 0.332, 0.327, 0.381, 0.514, 0.563, 0.521, 0.437, 0.634, 0.19, 0.135, 0.105, 0.336, 0.539, 0.622, 0.561, 0.602, 0.407, 0.366, 0.33, 0.493, 0.499, 0.586, 0.531, 0.679, 0.432, 0.237, 0.326, 0.326, 0.378, 0.351, 0.307, 0.718, 0.512, 0.333, 0.389, 0.339, 0.323, 0.265, 0.337, 0.427, 0.741, 0.443, 0.353, 0.355, 0.311, 0.176, 0.197, 0.896, 0.582, 0.441, 0.364, 0.384, 0.202, 0.123, 0.614, 0.753, 0.832, 0.599, 0.522, 0.657, 0.271, 0.469, 0.404, 0.745, 0.441, 0.465, 0.509, 0.542, 0.662, 0.515, 0.504, 0.703, 0.222, 0.129, 0.163, 0.469, 0.535, 0.574, 0.411, 0.871, 0.486, 0.394, 0.302, 0.353, 0.363, 0.332, 0.478, 0.696, 0.318, 0.314, 0.322, 0.215, 0.197, 0.193, 0.159, 0.856, 0.602, 0.345, 0.358, 0.3, 0.259, 0.25, 0.615, 0.624, 0.537, 0.449, 0.371, 0.338, 0.199, 0.159, 0.523, 0.828, 0.616, 0.532, 0.449, 0.362, 0.295, 0.182, 0.542, 0.693, 0.634, 0.553, 0.483, 0.754, 0.198, 0.18, 0.641, 0.724, 0.45, 0.403, 0.586, 0.552, 0.589, 0.452, 0.387, 0.69, 0.147, 0.115, 0.153, 0.434, 0.51, 0.571, 0.497, 0.647, 0.358, 0.407, 0.452, 0.49, 0.471, 0.464, 0.545, 0.563, 0.262, 0.282, 0.292, 0.341, 0.33, 0.268, 0.298]}, "after": {"file": "jazz-from-funk-band.mp3", "title": "Guitar Jazz Transfer", "label": "BACK ROOM", "cat": "KC-650", "kind": "Loop", "chips": ["Jazz trio", "Upright bass", "Brushes", "'50s"], "want": "a jazz trio, upright bass, brushed drums and piano, no horns, no guitar, relaxed, recorded in 1959, analogue tape, warm", "bpm": 100, "dur": 9.6, "key": "", "secs": 9.0, "peaks": [0.458, 0.507, 0.399, 0.323, 0.305, 0.358, 0.278, 0.275, 0.451, 0.454, 0.425, 0.435, 0.4, 0.527, 0.61, 0.559, 0.687, 0.643, 0.712, 0.659, 0.549, 0.391, 0.349, 0.481, 0.865, 0.841, 0.854, 0.723, 0.364, 0.281, 0.249, 0.199, 0.547, 0.742, 0.628, 0.574, 0.554, 0.493, 0.302, 0.223, 0.596, 0.504, 0.385, 0.279, 0.303, 0.341, 0.528, 0.602, 0.673, 0.617, 0.517, 0.318, 0.211, 0.251, 0.263, 0.243, 0.397, 0.476, 0.494, 0.503, 0.491, 0.376, 0.395, 0.706, 0.586, 0.356, 0.249, 0.205, 0.195, 0.143, 0.126, 0.136, 0.53, 0.382, 0.375, 0.273, 0.29, 0.313, 0.271, 0.251, 0.219, 0.293, 0.338, 0.28, 0.319, 0.273, 0.282, 0.427, 0.702, 0.802, 0.649, 0.394, 0.331, 0.317, 0.281, 0.159, 0.63, 0.578, 0.654, 0.57, 0.524, 0.649, 0.59, 0.502, 0.761, 0.57, 0.439, 0.442, 0.332, 0.814, 0.756, 0.77, 0.791, 0.566, 0.411, 0.22, 0.26, 0.661, 0.677, 0.613, 0.675, 0.514, 0.305, 0.265, 0.213, 0.461, 0.559, 0.427, 0.761, 0.638, 0.573, 0.488, 0.349, 0.442, 0.396, 0.41, 0.664, 0.43, 0.357, 0.417, 0.401, 0.407, 0.364, 0.431, 0.482, 0.595, 0.401, 0.446, 0.431, 0.321, 0.325, 0.329, 0.588, 0.67, 0.634, 0.646, 0.427, 0.41, 0.302, 0.21, 0.605, 0.699, 0.736, 0.557, 0.413, 0.432, 0.492, 0.505, 0.619, 0.306, 0.302, 0.307, 0.316, 0.635, 0.741, 0.688, 0.8, 0.546, 0.406, 0.326, 0.289, 0.333, 0.285, 0.301, 0.441, 0.504, 0.548, 0.514, 0.515, 0.433, 0.356, 0.473, 0.481, 0.334, 0.332, 0.266, 0.269, 0.224, 0.17, 0.412, 0.467, 0.323, 0.429, 0.291, 0.35, 0.351, 0.246, 0.316, 0.523, 0.358, 0.368, 0.352, 0.393, 0.365, 0.375, 1.0, 0.913, 0.912, 0.674, 0.373, 0.343, 0.272, 0.407, 0.657, 0.708, 0.604, 0.431, 0.41, 0.668, 0.633, 0.471, 0.605, 0.467, 0.377, 0.358, 0.331, 0.78, 0.807, 0.671, 0.719, 0.827, 0.595, 0.285, 0.192, 0.596, 0.714, 0.74, 0.761, 0.383, 0.655, 0.623, 0.509, 0.459, 0.249, 0.208, 0.22]}, "note": "The same arrangement, played by a jazz trio in 1959 instead of a funk band in 1972."}], "iso": [{"file": "shaker.mp3", "title": "Steady Recorded Test Press", "label": "BLUE CRATE", "cat": "CN-841", "kind": "Instrument", "chips": ["Shaker", "Sixteenths", "Dry", "'70s"], "want": "a shaker, shaker only, shaker and nothing else playing, steady sixteenth notes, dry, close microphone, recorded in 1972", "bpm": 100, "dur": 4.8, "key": "", "secs": 7.4, "peaks": [0.042, 0.096, 0.29, 0.817, 0.276, 0.109, 0.063, 0.031, 0.067, 0.198, 0.125, 0.086, 0.042, 0.065, 0.068, 0.081, 0.02, 0.065, 0.186, 0.381, 0.142, 0.114, 0.074, 0.099, 0.007, 0.015, 0.005, 0.013, 0.02, 0.003, 0.021, 0.044, 0.071, 0.312, 1.0, 0.374, 0.284, 0.079, 0.235, 0.109, 0.105, 0.112, 0.096, 0.075, 0.04, 0.078, 0.03, 0.029, 0.059, 0.055, 0.172, 0.3, 0.128, 0.094, 0.019, 0.049, 0.008, 0.018, 0.003, 0.002, 0.002, 0.021, 0.005, 0.009, 0.079, 0.099, 0.388, 0.826, 0.253, 0.135, 0.138, 0.156, 0.085, 0.083, 0.102, 0.177, 0.115, 0.087, 0.096, 0.063, 0.013, 0.093, 0.104, 0.204, 0.243, 0.171, 0.04, 0.025, 0.04, 0.033, 0.014, 0.024, 0.011, 0.003, 0.003, 0.048, 0.022, 0.109, 0.332, 0.712, 0.266, 0.142, 0.081, 0.042, 0.08, 0.071, 0.123, 0.134, 0.115, 0.082, 0.049, 0.049, 0.047, 0.05, 0.154, 0.487, 0.216, 0.209, 0.094, 0.062, 0.03, 0.016, 0.052, 0.138, 0.161, 0.082, 0.065, 0.034, 0.06, 0.255, 0.648, 0.56, 0.137, 0.1, 0.089, 0.122, 0.027, 0.104, 0.149, 0.107, 0.058, 0.054, 0.11, 0.046, 0.075, 0.054, 0.234, 0.271, 0.154, 0.058, 0.04, 0.077, 0.032, 0.004, 0.026, 0.024, 0.02, 0.011, 0.012, 0.061, 0.097, 0.201, 0.634, 0.667, 0.16, 0.097, 0.173, 0.174, 0.163, 0.097, 0.162, 0.076, 0.146, 0.05, 0.04, 0.063, 0.047, 0.069, 0.139, 0.204, 0.208, 0.077, 0.061, 0.034, 0.021, 0.041, 0.007, 0.017, 0.034, 0.017, 0.005, 0.062, 0.032, 0.255, 0.775, 0.782, 0.193, 0.074, 0.078, 0.062, 0.126, 0.059, 0.081, 0.112, 0.107, 0.068, 0.039, 0.053, 0.024, 0.039, 0.14, 0.29, 0.247, 0.119, 0.073, 0.02, 0.038, 0.019, 0.013, 0.008, 0.003, 0.004, 0.048, 0.02, 0.035, 0.197, 0.827, 0.84, 0.236, 0.131, 0.082, 0.123, 0.067, 0.127, 0.117, 0.093, 0.103, 0.067, 0.078, 0.072, 0.018, 0.082, 0.166, 0.223, 0.202, 0.184, 0.107, 0.053, 0.045, 0.024, 0.032, 0.026, 0.008, 0.039, 0.028, 0.109]}, {"file": "bongos.mp3", "title": "Played Bongos Lacquer", "label": "DEEP BIN", "cat": "JR-259", "kind": "Instrument", "chips": ["Bongos", "Hand played", "Latin", "'70s"], "want": "bongos, bongos only, bongos and nothing else playing, hand played, latin, recorded in 1972, analogue tape, warm", "bpm": 100, "dur": 4.8, "key": "", "secs": 6.6, "peaks": [0.614, 0.537, 0.561, 0.319, 0.329, 0.277, 0.462, 0.653, 0.571, 0.19, 0.173, 0.163, 0.144, 0.143, 0.21, 0.537, 0.219, 0.113, 0.104, 0.107, 0.089, 0.133, 0.073, 0.095, 0.409, 0.258, 0.25, 0.142, 0.115, 0.106, 0.114, 0.43, 0.626, 0.384, 0.115, 0.095, 0.088, 0.088, 0.1, 0.5, 0.177, 0.11, 0.088, 0.056, 0.056, 0.052, 0.083, 0.052, 0.148, 0.469, 0.442, 0.368, 0.261, 0.23, 0.213, 0.295, 0.742, 0.307, 0.215, 0.172, 0.155, 0.144, 0.136, 0.301, 0.36, 0.161, 0.101, 0.091, 0.089, 0.084, 0.124, 0.094, 0.329, 0.436, 0.37, 0.198, 0.228, 0.164, 0.145, 0.271, 0.535, 0.127, 0.095, 0.098, 0.083, 0.078, 0.066, 0.053, 0.201, 0.256, 0.156, 0.137, 0.109, 0.103, 0.091, 0.063, 0.074, 0.967, 0.825, 0.685, 0.416, 0.348, 0.322, 0.325, 0.305, 0.235, 0.219, 0.186, 0.174, 0.164, 0.125, 0.115, 0.243, 0.234, 0.166, 0.125, 0.088, 0.087, 0.08, 0.068, 0.063, 0.066, 0.048, 0.057, 0.05, 0.049, 0.043, 0.034, 0.763, 0.544, 0.541, 0.355, 0.281, 0.254, 0.451, 0.885, 0.469, 0.214, 0.173, 0.137, 0.126, 0.12, 0.529, 0.374, 0.121, 0.105, 0.093, 0.121, 0.104, 0.068, 0.098, 0.356, 0.343, 0.2, 0.146, 0.119, 0.113, 0.097, 0.49, 0.66, 0.343, 0.101, 0.096, 0.086, 0.073, 0.052, 0.542, 0.288, 0.086, 0.07, 0.059, 0.063, 0.087, 0.096, 0.051, 0.217, 0.505, 0.499, 0.326, 0.27, 0.274, 0.216, 0.26, 0.69, 0.631, 0.212, 0.157, 0.146, 0.132, 0.12, 0.116, 0.416, 0.195, 0.111, 0.105, 0.096, 0.095, 0.116, 0.086, 0.107, 0.541, 0.358, 0.22, 0.188, 0.191, 0.147, 0.377, 0.349, 0.146, 0.09, 0.104, 0.093, 0.089, 0.083, 0.064, 0.058, 0.305, 0.212, 0.151, 0.118, 0.092, 0.085, 0.072, 0.057, 0.63, 0.832, 1.0, 0.603, 0.453, 0.362, 0.286, 0.302, 0.285, 0.223, 0.204, 0.175, 0.178, 0.172, 0.122, 0.12, 0.215, 0.225, 0.143, 0.112, 0.105, 0.096, 0.084, 0.082, 0.062, 0.06, 0.054, 0.057, 0.048, 0.044, 0.051, 0.044]}], "odd": [{"file": "alien-transmission.mp3", "title": "Alien Ring Test Press", "label": "SUBFLOOR", "cat": "GF-877", "kind": "Texture", "chips": ["Alien", "Mutated", "Metallic", "No beat"], "want": "an alien transmission, mutated metallic voices, inhuman and unearthly, shifting formants, ring modulation, no melody, no drums, no beat", "bpm": 0, "dur": 8.0, "key": "", "secs": 9.9, "peaks": [0.807, 0.376, 0.359, 0.391, 0.504, 0.602, 0.559, 0.338, 0.424, 0.391, 0.338, 0.404, 0.456, 0.453, 0.366, 0.365, 0.476, 0.403, 0.403, 0.398, 0.376, 0.362, 0.3, 0.329, 0.629, 0.44, 0.34, 0.331, 0.46, 0.265, 0.227, 0.21, 0.256, 0.37, 0.361, 0.378, 0.341, 0.364, 0.364, 0.321, 0.485, 0.454, 0.376, 0.329, 0.414, 0.381, 0.356, 0.316, 0.267, 0.28, 0.259, 0.283, 0.444, 0.303, 0.281, 0.321, 0.383, 0.351, 0.369, 0.432, 0.449, 0.466, 0.436, 0.506, 0.497, 0.53, 0.54, 0.661, 0.595, 0.569, 0.351, 0.295, 0.409, 0.284, 0.275, 0.234, 0.404, 0.244, 0.282, 0.295, 0.397, 0.439, 0.312, 0.282, 0.339, 0.388, 0.243, 0.281, 0.343, 0.273, 0.284, 0.225, 0.274, 0.231, 0.319, 0.291, 0.451, 0.402, 0.347, 0.27, 0.64, 0.506, 0.493, 0.379, 0.657, 0.527, 0.54, 0.456, 0.608, 0.673, 0.322, 0.519, 0.563, 0.643, 0.529, 0.457, 0.679, 0.815, 0.542, 0.498, 0.609, 0.569, 0.378, 0.423, 0.44, 0.386, 0.283, 0.086, 0.155, 0.186, 0.18, 0.169, 0.21, 0.212, 0.169, 0.195, 0.244, 0.233, 0.142, 0.138, 0.219, 0.16, 0.114, 0.148, 0.301, 0.309, 0.317, 0.365, 0.345, 0.311, 0.285, 0.315, 0.4, 0.348, 0.288, 0.361, 0.566, 0.429, 0.389, 0.576, 0.622, 0.429, 0.47, 0.195, 0.262, 0.263, 0.163, 0.206, 0.34, 0.339, 0.091, 0.106, 0.163, 0.133, 0.098, 0.145, 0.199, 0.259, 0.251, 0.258, 0.297, 0.392, 0.184, 0.188, 0.214, 0.209, 0.183, 0.252, 0.446, 0.285, 0.281, 0.417, 1.0, 0.227, 0.26, 0.273, 0.346, 0.326, 0.315, 0.3, 0.442, 0.326, 0.302, 0.275, 0.408, 0.298, 0.209, 0.222, 0.241, 0.212, 0.215, 0.219, 0.241, 0.282, 0.25, 0.273, 0.338, 0.467, 0.268, 0.31, 0.339, 0.374, 0.328, 0.364, 0.288, 0.318, 0.323, 0.33, 0.378, 0.331, 0.346, 0.321, 0.542, 0.358, 0.313, 0.318, 0.466, 0.355, 0.329, 0.313, 0.355, 0.363, 0.339, 0.323, 0.331, 0.27, 0.239, 0.243, 0.337, 0.332, 0.327, 0.347, 0.337, 0.291, 0.288, 0.26]}, {"file": "creeping-drone.mp3", "title": "Drone Creeping Take", "label": "ROBOT RECORDS", "cat": "KM-491", "kind": "Texture", "chips": ["Drone", "Dissonant", "Bowed metal", "No beat"], "want": "a creeping dissonant drone, detuned strings and bowed metal, unsettling, slowly rising, no drums, no beat", "bpm": 0, "dur": 8.0, "key": "", "secs": 10.1, "peaks": [0.004, 0.017, 0.032, 0.051, 0.08, 0.099, 0.123, 0.122, 0.116, 0.132, 0.152, 0.179, 0.206, 0.274, 0.293, 0.297, 0.269, 0.218, 0.208, 0.237, 0.241, 0.213, 0.184, 0.184, 0.263, 0.263, 0.247, 0.25, 0.234, 0.253, 0.286, 0.312, 0.332, 0.393, 0.396, 0.397, 0.396, 0.407, 0.387, 0.379, 0.325, 0.273, 0.266, 0.285, 0.333, 0.386, 0.377, 0.36, 0.359, 0.334, 0.31, 0.343, 0.363, 0.368, 0.382, 0.412, 0.41, 0.502, 0.531, 0.591, 0.61, 0.623, 0.617, 0.598, 0.603, 0.593, 0.565, 0.556, 0.65, 0.784, 0.761, 0.694, 0.652, 0.673, 0.624, 0.586, 0.605, 0.539, 0.586, 0.568, 0.47, 0.436, 0.412, 0.448, 0.37, 0.384, 0.481, 0.503, 0.566, 0.489, 0.469, 0.381, 0.444, 0.622, 0.628, 0.601, 0.534, 0.539, 0.675, 0.683, 0.561, 0.599, 0.604, 0.66, 0.619, 0.688, 0.61, 0.632, 0.576, 0.509, 0.52, 0.405, 0.45, 0.385, 0.477, 0.493, 0.496, 0.535, 0.658, 0.567, 0.6, 0.737, 0.817, 0.785, 0.745, 0.783, 0.706, 0.637, 0.56, 0.558, 0.551, 0.63, 0.732, 0.581, 0.624, 0.479, 0.479, 0.574, 0.461, 0.363, 0.528, 0.543, 0.757, 0.731, 0.753, 0.76, 0.814, 0.846, 0.91, 0.884, 0.932, 0.818, 0.904, 0.963, 1.0, 0.931, 0.908, 0.827, 0.654, 0.66, 0.657, 0.674, 0.396, 0.397, 0.461, 0.553, 0.607, 0.665, 0.703, 0.669, 0.442, 0.357, 0.336, 0.266, 0.365, 0.44, 0.559, 0.618, 0.578, 0.594, 0.563, 0.489, 0.366, 0.283, 0.242, 0.219, 0.217, 0.229, 0.239, 0.264, 0.263, 0.237, 0.268, 0.203, 0.239, 0.258, 0.289, 0.306, 0.332, 0.402, 0.395, 0.346, 0.263, 0.188, 0.164, 0.146, 0.156, 0.163, 0.161, 0.169, 0.185, 0.171, 0.14, 0.148, 0.166, 0.178, 0.197, 0.213, 0.218, 0.257, 0.264, 0.278, 0.241, 0.223, 0.225, 0.257, 0.264, 0.241, 0.199, 0.164, 0.103, 0.084, 0.089, 0.092, 0.098, 0.097, 0.1, 0.138, 0.151, 0.155, 0.155, 0.174, 0.178, 0.198, 0.214, 0.19, 0.143, 0.146, 0.163, 0.162, 0.14, 0.068, 0.037, 0.018, 0.005, 0.001]}, {"file": "torn-tape.mp3", "title": "Lurching Beat Master", "label": "CRATE 9", "cat": "BP-916", "kind": "Texture", "chips": ["Torn tape", "Granular noise", "Static", "No beat"], "want": "torn tape and broken machinery, granular noise, static and crackle, lurching and stuttering, no pitch, no drums, no beat", "bpm": 0, "dur": 8.0, "key": "", "secs": 10.9, "peaks": [0.674, 0.51, 0.449, 0.254, 0.248, 0.517, 0.043, 0.447, 0.272, 0.263, 0.669, 0.261, 0.463, 0.173, 0.184, 0.28, 0.584, 0.711, 0.557, 0.327, 0.55, 0.53, 0.413, 0.622, 0.518, 0.6, 1.0, 0.219, 0.649, 0.35, 0.661, 0.455, 0.544, 0.498, 0.19, 0.331, 0.154, 0.293, 0.154, 0.3, 0.185, 0.318, 0.17, 0.316, 0.576, 0.382, 0.155, 0.16, 0.1, 0.219, 0.376, 0.311, 0.438, 0.412, 0.122, 0.417, 0.472, 0.464, 0.065, 0.135, 0.68, 0.395, 0.463, 0.041, 0.115, 0.206, 0.643, 0.127, 0.008, 0.001, 0.091, 0.505, 0.552, 0.565, 0.713, 0.434, 0.343, 0.377, 0.029, 0.027, 0.079, 0.511, 0.195, 0.731, 0.175, 0.515, 0.718, 0.375, 0.527, 0.436, 0.067, 0.003, 0.011, 0.338, 0.209, 0.238, 0.149, 0.319, 0.135, 0.29, 0.171, 0.278, 0.181, 0.299, 0.216, 0.335, 0.365, 0.554, 0.275, 0.164, 0.141, 0.116, 0.223, 0.292, 0.333, 0.239, 0.261, 0.136, 0.232, 0.379, 0.294, 0.002, 0.183, 0.001, 0.187, 0.145, 0.0, 0.163, 0.027, 0.157, 0.154, 0.303, 0.303, 0.3, 0.258, 0.241, 0.002, 0.238, 0.263, 0.289, 0.153, 0.005, 0.243, 0.19, 0.393, 0.147, 0.253, 0.246, 0.175, 0.073, 0.136, 0.161, 0.171, 0.131, 0.001, 0.098, 0.134, 0.166, 0.193, 0.002, 0.23, 0.172, 0.149, 0.166, 0.168, 0.158, 0.185, 0.189, 0.159, 0.28, 0.214, 0.238, 0.223, 0.001, 0.0, 0.001, 0.04, 0.324, 0.19, 0.169, 0.173, 0.173, 0.211, 0.002, 0.0, 0.217, 0.164, 0.177, 0.154, 0.163, 0.145, 0.187, 0.197, 0.15, 0.168, 0.143, 0.279, 0.301, 0.331, 0.302, 0.269, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.19, 0.195, 0.085, 0.02, 0.013, 0.019, 0.017, 0.02, 0.019, 0.026, 0.027, 0.044, 0.085, 0.058, 0.273, 0.295, 0.297, 0.323, 0.292, 0.23, 0.0, 0.291, 0.269, 0.309, 0.323, 0.199, 0.204, 0.236, 0.007, 0.108, 0.164, 0.127, 0.258, 0.263, 0.226, 0.324, 0.001, 0.001, 0.002, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"file": "melting-organ.mp3", "title": "Melting Warped Transfer", "label": "LOST PRESS", "cat": "TH-885", "kind": "Texture", "chips": ["Organ", "Warped", "Wow &amp; flutter", "No beat"], "want": "a mutated organ melting, warped pitch bending, heavy tape wow and flutter, decaying, underwater, no drums, no beat", "bpm": 0, "dur": 8.0, "key": "", "secs": 11.1, "peaks": [0.225, 0.3, 0.524, 0.436, 0.648, 0.551, 0.258, 0.248, 0.264, 0.282, 0.277, 0.274, 0.34, 0.485, 0.607, 0.607, 0.301, 0.24, 0.264, 0.272, 0.262, 0.291, 0.265, 0.269, 0.519, 0.608, 0.629, 0.429, 0.44, 0.459, 0.378, 0.29, 0.297, 0.414, 0.552, 0.443, 0.561, 0.553, 0.587, 0.507, 0.437, 0.319, 0.221, 0.415, 0.347, 0.467, 0.466, 0.563, 0.645, 0.668, 0.573, 0.484, 0.306, 0.424, 0.465, 0.446, 0.454, 0.44, 0.581, 0.457, 0.564, 0.397, 0.601, 0.656, 0.763, 0.588, 0.543, 0.752, 0.722, 0.364, 0.788, 0.877, 0.905, 0.734, 0.631, 0.599, 0.261, 0.835, 0.59, 0.428, 0.325, 0.305, 0.318, 0.327, 0.351, 0.372, 0.349, 0.359, 0.363, 0.339, 0.318, 0.31, 0.272, 0.271, 0.259, 0.225, 0.208, 0.213, 0.208, 0.192, 0.15, 0.141, 0.12, 0.199, 0.13, 0.144, 0.172, 0.16, 0.173, 0.169, 0.139, 0.166, 0.166, 0.206, 0.232, 0.256, 0.286, 0.342, 0.399, 0.422, 0.496, 0.572, 0.578, 0.609, 0.6, 0.605, 0.589, 0.609, 0.573, 0.566, 0.577, 0.592, 0.52, 0.475, 0.436, 0.415, 0.329, 0.291, 0.279, 0.283, 0.256, 0.196, 0.18, 0.173, 0.129, 0.144, 0.119, 0.185, 0.168, 0.181, 0.23, 0.157, 0.158, 0.164, 0.232, 0.211, 0.189, 0.186, 0.204, 0.274, 0.287, 0.309, 0.369, 0.395, 0.366, 0.376, 0.421, 0.422, 0.354, 0.359, 0.348, 0.296, 0.344, 0.332, 0.272, 0.255, 0.221, 0.208, 0.189, 0.166, 0.164, 0.155, 0.157, 0.134, 0.132, 0.127, 0.107, 0.127, 0.136, 0.168, 0.184, 0.184, 0.203, 0.264, 0.276, 0.293, 0.304, 0.39, 0.45, 0.452, 0.429, 0.514, 0.636, 0.598, 1.0, 0.916, 0.526, 0.647, 0.646, 0.399, 0.473, 0.736, 0.563, 0.312, 0.716, 0.949, 0.539, 0.466, 0.737, 0.724, 0.258, 0.423, 0.683, 0.212, 0.433, 0.845, 0.146, 0.495, 0.645, 0.195, 0.492, 0.73, 0.434, 0.394, 0.733, 0.345, 0.744, 0.704, 0.737, 0.001, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}]}</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('examples-data').textContent);
+  document.getElementById('nojs').remove();
+
+  var audio = new Audio();
+  var current = null;                       // the row that owns the audio
+
+  // The same bars the app draws, on the same 3px pitch and the same colours,
+  // so a waveform here and a waveform in the shop are the same picture.
+  function drawBars(cv, peaks, done) {
+    var box = cv.parentNode.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    var w = Math.max(40, Math.round(box.width)), h = Math.max(10, Math.round(box.height));
+    if (cv.width !== w * dpr || cv.height !== h * dpr) {
+      cv.width = w * dpr; cv.height = h * dpr;
+    }
+    var g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    var pitch = 3, bars = Math.max(1, Math.floor(w / pitch)), mid = Math.floor(h / 2);
+    for (var i = 0; i < bars; i++) {
+      var a = Math.floor((i * peaks.length) / bars);
+      var b = Math.max(a + 1, Math.floor(((i + 1) * peaks.length) / bars));
+      var m = 0;
+      for (var k = a; k < b; k++) m = Math.max(m, peaks[k]);
+      var half = Math.max(1, Math.round(m * (h / 2 - 2)));
+      var past = done >= 0 && (i / bars) <= done;
+      g.fillStyle = past ? '#ffc93c' : '#7a5a3a';
+      g.fillRect(i * pitch, mid - half, 2, half * 2);
+    }
+    if (done >= 0) {
+      g.fillStyle = '#fff3d1';
+      g.fillRect(Math.min(w - 1, Math.round(done * w)), 0, 1, h);
+    }
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function makeRow(rec, host) {
+    var root = el('div', 'rec');
+
+    var top = el('div', 'top');
+    var play = el('button', 'play', '▶');
+    play.type = 'button';
+    play.setAttribute('aria-label', 'Play ' + rec.title);
+
+    var box = el('span', 'wavebox');
+    var cv = document.createElement('canvas');
+    var name = el('span', 'wname', rec.title);
+    box.append(cv, name);
+    top.append(play, box);
+
+    var chips = el('div', 'chips');
+    rec.chips.forEach(function (c) { chips.append(el('span', 'chip', c)); });
+    [rec.kind, rec.bpm ? rec.bpm + ' BPM' : null, rec.key || null,
+     rec.dur + 's'].forEach(function (c) {
+      if (c) chips.append(el('span', 'chip num', c));
+    });
+    chips.append(el('span', 'chip num', 'made in ' + rec.secs + 's'));
+
+    var said = el('div', 'said');
+    said.append(el('b', null, 'What was typed in'), el('span', null, rec.want));
+
+    // Fifteen records each showing five chips and a prompt is what made the
+    // page look like a wall of text. The waveform is the thing worth seeing.
+    var more = document.createElement('details');
+    more.className = 'more';
+    var sum = document.createElement('summary');
+    sum.textContent = 'details';
+    more.append(sum, chips, said);
+
+    root.append(top, more);
+    host.append(root);
+
+    var row = { rec: rec, play: play, cv: cv, box: box };
+    var paint = function () {
+      drawBars(cv, rec.peaks, current === row && audio.duration
+        ? audio.currentTime / audio.duration : -1);
+    };
+    row.paint = paint;
+
+    function start(at) {
+      if (current && current !== row) current.stop();
+      if (current !== row) {
+        current = row;
+        audio.src = 'media/audio/' + rec.file;
+      }
+      if (at != null) audio.currentTime = at * (audio.duration || rec.dur);
+      audio.play();
+      play.classList.add('on');
+      play.textContent = '■';
+      play.setAttribute('aria-label', 'Pause ' + rec.title);
+    }
+    row.stop = function () {
+      play.classList.remove('on');
+      play.textContent = '▶';
+      play.setAttribute('aria-label', 'Play ' + rec.title);
+      paint();
+    };
+    play.onclick = function () {
+      if (current === row && !audio.paused) { audio.pause(); row.stop(); return; }
+      start(null);
+    };
+    // Clicking the waveform scrubs, which is what a waveform is for.
+    box.onclick = function (e) {
+      var r = box.getBoundingClientRect();
+      start(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)));
+    };
+
+    paint();
+    rows.push(row);
+    return row;
+  }
+
+  var rows = [];
+  var list = document.getElementById('examples');
+  data.examples.forEach(function (rec) { makeRow(rec, list); });
+
+  // Before/after: the source record, then what he pressed from it.
+  var pairHost = document.getElementById('pairs');
+  (data.pairs || []).forEach(function (p) {
+    var box = el('div', 'pair');
+    box.append(el('div', 'ba', 'The sample it was given'));
+    makeRow(p.before, box);
+    var aft = el('div', 'ba aft', 'What it made from that');
+    box.append(aft);
+    makeRow(p.after, box);
+    var asked = el('p', 'asked', p.note);
+    box.append(asked);
+    pairHost.append(box);
+  });
+
+  var isoHost = document.getElementById('iso');
+  (data.iso || []).forEach(function (rec) { makeRow(rec, isoHost); });
+  var oddHost = document.getElementById('odd');
+  (data.odd || []).forEach(function (rec) { makeRow(rec, oddHost); });
+
+  // The pair rows are built inside a container that is still detached, so at
+  // paint() time their canvases measure zero and get the 40px floor -- an
+  // 80px bitmap stretched over 480px, which is why they came out blocky.
+  // Repaint once everything is in the document, and observe from then on so
+  // a resize or a panel opening cannot put them back out of step.
+  rows.forEach(function (r) { r.paint(); });
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function (entries) {
+      entries.forEach(function (e) {
+        var r = rows.find(function (x) { return x.box === e.target; });
+        if (r) r.paint();
+      });
+    });
+    rows.forEach(function (r) { ro.observe(r.box); });
+  }
+
+  audio.addEventListener('timeupdate', function () { if (current) current.paint(); });
+  audio.addEventListener('ended', function () {
+    if (current) { current.stop(); current = null; }
+  });
+  window.addEventListener('resize', function () {
+    rows.forEach(function (r) { r.paint(); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -63,3 +63,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opa
 /* little room: once you've played something, Undo and Clear take the button row (the menu still leads to the tools) */
 .keys .btn{flex:none}
 @media(max-width:400px),(max-height:520px){#start .keys:has(#undo:not([hidden])) a{display:none}}
+
+/* one way in per product, so make it big */
+.btn.go{min-height:clamp(64px,5.4vw,84px);padding:10px clamp(36px,3.4vw,56px);font-size:clamp(21px,1.75vw,28px);clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+@media(max-height:520px){.btn.go{min-height:56px;padding:6px 30px;font-size:19px}}
