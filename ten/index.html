@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TEN — keyboard groovebox</title>
+<!-- WHAT THIS IS, for whoever reads the page without running it: search engines and AI agents.
+     The manual, and how an agent makes music here, is in about/ (tools/about.js writes it). -->
+<meta name="description" content="A free music studio you play on your computer keyboard, in the browser. Nine channels, a looper that keeps what you just played, and a full synthesizer on every channel.">
+<link rel="canonical" href="https://gadbaruch.com/ten/">
+<link rel="help" href="about/index.html" title="About TEN, and the manual">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="TEN, for AI agents">
+<meta property="og:type" content="website"><meta property="og:title" content="TEN: a music studio on your computer keyboard">
+<meta property="og:description" content="A free music studio you play on your computer keyboard, in the browser. Nine channels, a looper that keeps what you just played, and a full synthesizer on every channel.">
+<meta property="og:url" content="https://gadbaruch.com/ten/"><meta property="og:image" content="https://gadbaruch.com/ten/ui/full-1.webp"><meta name="twitter:card" content="summary_large_image">
 <script>
 /* THE MINIMAL VIEW (?ui=junior, ui/junior.js) is a second face on this same page and set. Opened
    straight into it: whether anybody has played here is asked now, before the first autosave */
@@ -214,6 +223,7 @@ if(!/[?&]ui=old\b/.test(location.search)){document.documentElement.className+=' 
 </style>
 </head>
 <body>
+<noscript><h1>TEN</h1><p>A free music studio you play on your computer keyboard, in the browser. Nine channels, a looper that keeps what you just played, and a full synthesizer on every channel. It needs JavaScript to run.</p><p><a href="about/index.html">About TEN, and the manual</a>. <a href="about/agents.md">How AI agents use it</a>.</p></noscript>
 <pre id="screen"></pre>
 <!-- the kept basses and the recipes the dice roll: plain scripts, written by tools/pack_bass.js. Without them TEN runs as before -->
 <script src="sounds/bass.js"></script>
@@ -1609,7 +1619,7 @@ const recPlayed=(pi,tBeat,midi,vel,durBeats)=>recPlayNote(pi,tBeat,sndOut(pi,mid
    shown on the `build` row, and that row also ASKS the server: it fetches the
    page with no-store, compares this string, and reloads past the cache if the
    answer is newer. */
-const BUILD='2026-12-30.1352';
+const BUILD='2026-12-30.2029';
 function checkUpdate(){
   const bare=location.href.split('?')[0].split('#')[0];
   flash('checking the server…');

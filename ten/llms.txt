@@ -1,0 +1,22 @@
+# TEN
+
+> A free music studio you play on your computer keyboard, in the browser. Nine channels, a looper that keeps what you just played, and a full synthesizer on every channel. No account and nothing to install. Made by Gad Baruch Hinkis.
+
+TEN runs at https://gadbaruch.com/ten/. It is made for a Mac in Chrome, with a smaller touch version for iPhone and iPad. It has 752 built-in sounds, a synthesizer, drum kits, modelled instruments and audio channels, and it exports WAV. It is not a full recording studio: no plugins, no long timeline, no online collaboration.
+
+An AI agent can make music for a person in TEN without a browser: a whole set, notes and sounds, fits in a link. Read "TEN for agents" first.
+
+## Docs
+
+- [TEN for agents](https://gadbaruch.com/ten/about/agents.md): how to write a set and hand it over as a link, how to work in the page, the format, and the rules that keep it sounding right
+- [The manual](https://gadbaruch.com/ten/about/manual.md): what TEN is, why it exists, how to play it, and all 121 features with their keys
+
+## Files
+
+- [make_set.py](https://gadbaruch.com/ten/about/make_set.py): a script that turns notes into a TEN link. Python 3, no packages, no network
+- [Sound names](https://gadbaruch.com/ten/about/sounds/index.json): 618 sounds by kind. Each kind has a file beside it, one sound to a line
+
+## Optional
+
+- [The about page](https://gadbaruch.com/ten/about/): the manual as a web page
+- [Gad Baruch Hinkis](https://gadbaruch.com/): the maker

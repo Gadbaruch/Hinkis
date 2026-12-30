@@ -61,6 +61,9 @@ pm.innerHTML = `<div class="pm-h">Sets <span>kept in this browser. Click one to 
   <div class="pm-row">
     <button type="button" data-a="undo">Undo <span class="st-cap">⌘Z</span></button>
     <button type="button" data-a="redo">Redo <span class="st-cap">⌘⇧Z</span></button>
+  </div>
+  <div class="pm-row">
+    <button type="button" data-a="about" title="What TEN is, why, and every key. Opens beside this one">About TEN, and the manual</button>
   </div>`;
 document.body.appendChild(pm);
 let pmOpen = false, confirmAt = null;       // a click that loses work asks once: {a, i, t}
@@ -99,6 +102,7 @@ pm.addEventListener('click', e => {
   if (a === 'bak') { pmOpen = false; ST.chord(['MetaLeft', 'KeyL']); ST.tap('KeyB'); }
   if (a === 'link') linkFile();
   if (a === 'import') importSet();
+  if (a === 'about') { pmOpen = false; window.open('about/index.html', '_blank', 'noopener'); }   // a page of its own: the music goes on here
   if (a === 'undo') doUndo();
   if (a === 'redo') doRedo();
   ST.moved();
