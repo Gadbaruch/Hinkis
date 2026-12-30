@@ -113,3 +113,8 @@ input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:colo
 .ruler{height:88px}#track{height:124px}
 .ch.on:has(+.take){min-height:clamp(140px,19vh,200px)}.armed .ch.on,.armed .ch.on:has(+.take){min-height:clamp(120px,21vh,230px)}#sing{height:min(36vh,330px)}
 @media(max-width:600px){.take .head{padding:6px 8px;gap:6px;justify-content:space-between}.take .head b{display:none}.take .pl{width:36px;height:36px}.us,.take:not(.used) .us{padding:0 9px!important;font-size:14px;height:36px}.us .i{display:none}}
+
+/* Takes and the beat wear their own colors. */
+:root{--mixb:74%}@media(prefers-color-scheme:dark){:root{--mixb:100%}}
+.ruler input[type=range]{--k:color-mix(in srgb,var(--part,var(--dim)) var(--mixb),var(--fg))}
+.take .head b,.used .head b{color:var(--c)}
