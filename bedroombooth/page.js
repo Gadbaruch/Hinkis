@@ -68,23 +68,21 @@ function layout() { const w = V.b - V.a; for (const r of R) for (const e of r.ce
 // ---- drawing ----
 const X = (w, p) => (p - V.a) / (V.b - V.a) * w;
 function fit(cv) { const r = devicePixelRatio, w = cv.clientWidth, h = cv.clientHeight, W = Math.round(w * r), H = Math.round(h * r); if (cv.width !== W) cv.width = W; if (cv.height !== H) cv.height = H; const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }
-// The beat is drawn as soft bars. The pale bar is the whole sound, the solid one is the low end, so you can see the kicks and the bass come in.
+// Every waveform is one solid shape in one color.
 export function bars(g, k, va, vb, w, a, b, y, h, alpha = 1) {
-  const spp = (vb - va) / w, S1 = 5, W = 3, x0 = Math.ceil(Math.max(0, (a - va) / spp + 1) / S1) * S1, x1 = Math.min(w, (b - va) / spp) - W, A = [], B = [];
-  for (let x = x0; x <= x1; x += S1) { const s = Math.max(0, (va + x * spp) / 64 | 0), e = Math.min(k.a.length, Math.max(s + 1, (va + (x + S1) * spp) / 64 | 0)); let m = 0, t = 0, l = 0; for (let i = s; i < e; i++) { t += k.a[i]; if (k.a[i] > m) m = k.a[i]; l += k.lo[i]; } const n = Math.max(1, e - s), v = Math.min(1, (t / n * .75 + m * .25) / k.max); A.push(Math.max(W, v ** 1.25 * h)); B.push(Math.min(v, l / n / k.max * 1.3) ** 1.1 * h * .8); }
-  for (const [L, o] of [[A, .45], [B, 1]]) { g.globalAlpha = alpha * o; g.beginPath(); L.forEach((v, i) => v >= W && g.roundRect(x0 + i * S1, y - v / 2, W, v, W / 2)); g.fill(); } g.globalAlpha = 1;
+  const spp = (vb - va) / w, D = 1.5, x0 = Math.max(0, (a - va) / spp), x1 = Math.min(w, (b - va) / spp), T = [];
+  for (let x = x0; x <= x1; x += D) { const s = Math.max(0, (va + x * spp) / 64 | 0), e = Math.min(k.a.length, Math.max(s + 1, (va + (x + D) * spp) / 64 | 0)); let m = 0, t = 0; for (let i = s; i < e; i++) { t += k.a[i]; if (k.a[i] > m) m = k.a[i]; } T.push(Math.max(.7, Math.min(1, (t / Math.max(1, e - s) * .6 + m * .4) / k.max) ** 1.25 * h / 2)); }
+  g.globalAlpha = alpha; curve(g, T, x0, D, y); g.globalAlpha = 1;
 }
-// A voice is drawn as one smooth shape, lighter in the middle.
 function curve(g, T, x0, dx, y) {
   const n = T.length; if (n < 2) return; const t = T.map((v, i) => (T[Math.max(0, i - 1)] + 2 * v + T[Math.min(n - 1, i + 1)]) / 4), X = i => x0 + i * dx; g.beginPath(); g.moveTo(X(0), y);
   for (const s of [-1, 1]) { const at = i => s < 0 ? i : n - 1 - i; g.lineTo(X(at(0)), y + s * t[at(0)]); for (let i = 0; i < n - 1; i++) { const p = at(i), q = at(i + 1); g.quadraticCurveTo(X(p), y + s * t[p], (X(p) + X(q)) / 2, y + s * (t[p] + t[q]) / 2); } g.lineTo(X(at(n - 1)), y + s * t[at(n - 1)]); } g.closePath(); g.fill();
 }
 const lift = v => Math.min(1, v) ** .7;
-function shape(g, top, body, x0, dx, y, h, alpha) { const c = g.fillStyle; g.globalAlpha = alpha * .42; curve(g, top, x0, dx, y); if (typeof c === 'string') { const f = g.createLinearGradient(0, y - h / 2, 0, y + h / 2); f.addColorStop(0, c); f.addColorStop(.5, `color-mix(in srgb, ${c} 72%, ${K('glow')})`); f.addColorStop(1, c); g.fillStyle = f; } g.globalAlpha = alpha; curve(g, body, x0, dx, y); g.fillStyle = c; g.globalAlpha = 1; }
 export function columns(g, lv, at, va, vb, w, a, b, y, h, alpha = 1, gain = 1.15) {
-  const spp = (vb - va) / w, D = 1.5, x0 = Math.max(0, (a - va) / spp), x1 = Math.min(w, (b - va) / spp), top = [], body = [];
-  for (let x = x0; x < x1 + D; x += D) { const s = Math.max(0, (va + x * spp - at) / 64 | 0), e = Math.min(lv.length, Math.max(s + 1, (va + (x + D) * spp - at) / 64 | 0)); let m = 0, t = 0; for (let k = s; k < e; k++) { t += lv[k]; if (lv[k] > m) m = lv[k]; } top.push(Math.max(.7, lift(m * gain) * h / 2)); body.push(Math.max(.7, e > s ? lift(t / (e - s) * gain * .7) * h / 2 : 0)); }
-  shape(g, top, body, x0, D, y, h, alpha);
+  const spp = (vb - va) / w, D = 1.5, x0 = Math.max(0, (a - va) / spp), x1 = Math.min(w, (b - va) / spp), T = [];
+  for (let x = x0; x < x1 + D; x += D) { const s = Math.max(0, (va + x * spp - at) / 64 | 0), e = Math.min(lv.length, Math.max(s + 1, (va + (x + D) * spp - at) / 64 | 0)); let m = 0; for (let k = s; k < e; k++) if (lv[k] > m) m = lv[k]; T.push(Math.max(.7, lift(m * gain) * h / 2)); }
+  g.globalAlpha = alpha; curve(g, T, x0, D, y); g.globalAlpha = 1;
 }
 const wave = (g, w, o, a, b, y, h, al, gain = 1.05) => { if (b > V.a && a < V.b) { g.save(); g.beginPath(); g.rect(X(w, a), 0, X(w, b) - X(w, a), 9999); g.clip(); columns(g, pk(o).a, o.start, V.a, V.b, w, Math.max(a, V.a), Math.min(b, V.b), y, h, al, gain); g.restore(); } };
 const box = (g, w, a, b, y, h, r = 12) => { const x = X(w, a), e = X(w, b); if (e < 0 || x > w) return; g.beginPath(); g.roundRect(x, y, Math.max(3, e - x), h, r); g.fill(); };
@@ -110,7 +108,7 @@ function drawRow(r, now) {
   if (r.on && S.range && !S.win) { g.globalAlpha = .2; g.fillStyle = K('rec'); g.fillRect(X(w, S.range[0]), 0, X(w, end) - X(w, S.range[0]), h); g.globalAlpha = 1; }
   g.fillStyle = col; for (const s of c.arr) wave(g, w, s.take, s.start, s.end, mid, H, dim);
   c.arr.forEach((s, i) => { if (!i || c.arr[i - 1].end !== s.start || s.start < V.a || s.start > V.b) return; const hv = hover?.c === c && hover.kind === 'join' && hover.i === i || drag?.kind === 'join' && drag.c === c && drag.i === i, x = X(w, s.start); g.fillStyle = K('fg'); g.globalAlpha = hv ? 1 : .55; g.fillRect(x - (hv ? 1.5 : .5), 3, hv ? 3 : 1, h - 6); g.beginPath(); g.arc(x, h - 9, hv ? 6 : 3.5, 0, 7); g.fill(); g.globalAlpha = 1; });
-  for (const k of caps) if (k.rec?.ch === c.id) { const a = k.rec.in, e = Math.min(k.rec.stop ?? now, k.rec.out ?? Infinity); if (e <= a || a > V.b || e < V.a) continue; const x = Math.max(0, X(w, a)), y = Math.min(w, X(w, e)); g.fillStyle = K('strip'); g.fillRect(x, 0, y - x, h); g.fillStyle = K('rec'); g.globalAlpha = .16; box(g, w, Math.max(a, V.a), Math.min(e, V.b), 3, h - 6); g.globalAlpha = 1; const bins = new Float32Array(Math.ceil(w) + 1); for (const q of k.chunks) { const p = songAt(k, q.f); if (p < a || p > e || p < V.a - 1024 || p > V.b) continue; for (let i = Math.max(0, X(w, p) | 0), n = X(w, p + 1024); i <= n && i < bins.length; i++) bins[i] = Math.max(bins[i], q.pk); } g.save(); g.beginPath(); g.rect(x, 0, y - x, h); g.clip(); const i0 = x | 0, T = [...bins.slice(i0, Math.ceil(y) + 1)]; shape(g, T.map(v => Math.max(.7, lift(v * 1.05) * H / 2)), T.map(v => Math.max(.7, lift(v * .55) * H / 2)), i0, 1, mid, H, 1); g.restore(); }
+  for (const k of caps) if (k.rec?.ch === c.id) { const a = k.rec.in, e = Math.min(k.rec.stop ?? now, k.rec.out ?? Infinity); if (e <= a || a > V.b || e < V.a) continue; const x = Math.max(0, X(w, a)), y = Math.min(w, X(w, e)); g.fillStyle = K('strip'); g.fillRect(x, 0, y - x, h); g.fillStyle = K('rec'); g.globalAlpha = .16; box(g, w, Math.max(a, V.a), Math.min(e, V.b), 3, h - 6); g.globalAlpha = 1; const bins = new Float32Array(Math.ceil(w) + 1); for (const q of k.chunks) { const p = songAt(k, q.f); if (p < a || p > e || p < V.a - 1024 || p > V.b) continue; for (let i = Math.max(0, X(w, p) | 0), n = X(w, p + 1024); i <= n && i < bins.length; i++) bins[i] = Math.max(bins[i], q.pk); } g.save(); g.beginPath(); g.rect(x, 0, y - x, h); g.clip(); const i0 = x | 0, T = [...bins.slice(i0, Math.ceil(y) + 1)]; curve(g, T.map(v => Math.max(.7, lift(v * 1.05) * H / 2)), i0, 1, mid); g.restore(); }
   if (r.on && !r.ms.some(x => x.takes.length) && !recording()) { g.fillStyle = K('dim'); g.font = '600 24px "Avenir Next",system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const say = matchMedia('(hover:none)').matches ? 'Press Record' : 'Press R to record', tw = g.measureText(say).width; g.fillText(say, w / 2 + 14, h / 2); g.fillStyle = K('rec'); g.beginPath(); g.arc(w / 2 - tw / 2 - 6, h / 2, 9, 0, 7); g.fill(); g.textAlign = 'left'; }
   if (r.on) { flag(g, w, h, S.punch, 1); if (end != null) flag(g, w, h, end, -1); }
 }

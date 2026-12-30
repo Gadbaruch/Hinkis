@@ -28,12 +28,11 @@ export function vocalBuffer(ctx, arr, len) {
   render(arr, hi - lo, lo, b.getChannelData(0)); return { buf: b, at: lo };
 }
 export { glide };
-// For drawing the beat: overall loudness, the low end on its own, and how loud the song gets.
+// For drawing the beat: its loudness, and how loud the song gets.
 export function beatPeaks(d) {
-  const n = Math.ceil(d.length / 64), a = new Float32Array(n), lo = new Float32Array(n); let l = 0, m = 0;
-  for (let i = 0; i < d.length; i++) { const k = i >> 6; l += (d[i] - l) * .018; m += (l - m) * .018; const x = Math.abs(d[i]), y = Math.abs(m) * 1.6; if (x > a[k]) a[k] = x; if (y > lo[k]) lo[k] = y; }
-  const q = []; for (let i = 0; i < n; i += 16) { let s = 0, c = 0; for (let k = i; k < i + 16 && k < n; k++) { s += a[k]; c++; } q.push(s / c); }
-  q.sort((x, y) => x - y); return { a, lo, max: Math.max(.02, q[q.length * .985 | 0] || 0) };
+  const n = Math.ceil(d.length / 64), a = new Float32Array(n), q = []; for (let i = 0; i < d.length; i++) { const x = Math.abs(d[i]); if (x > a[i >> 6]) a[i >> 6] = x; }
+  for (let i = 0; i < n; i += 16) { let s = 0, c = 0; for (let k = i; k < i + 16 && k < n; k++) { s += a[k]; c++; } q.push(s / c); }
+  q.sort((x, y) => x - y); return { a, max: Math.max(.02, q[q.length * .985 | 0] || 0) };
 }
 export function peaks(d) {
   const mk = (src, n) => { const o = new Float32Array(Math.ceil(src.length / n)); for (let i = 0; i < src.length; i++) { const a = Math.abs(src[i]), k = i / n | 0; if (a > o[k]) o[k] = a; } return o; };
