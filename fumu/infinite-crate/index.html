@@ -34,9 +34,24 @@
   .tag{font-size:17px;margin:0 0 26px}
   .get{display:block;text-align:center;text-decoration:none;background:var(--gold);color:var(--ink);border:3px solid #000;box-shadow:6px 6px 0 #0008;padding:22px 16px;font-size:24px;font-weight:700}
   .get:hover{background:#ffdc6a}.get:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #0008}
+  .facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0}
+  .facts li{font-size:14px;line-height:1.3;padding:5px 9px;background:#241a22;border:2px solid #000;color:var(--paper)}
   .need{font-size:14px;margin:18px 0 0;color:var(--paper)}
   .need b{color:var(--gold)}
   main{max-width:1036px;margin:0 auto;padding:8px 24px 32px}
+  h2{font-size:20px;line-height:1.2;margin:0 0 4px;color:var(--gold)}
+  .listen{margin:0 0 36px}.listen>p{margin:0 0 16px;font-size:15px}
+  .recs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .rec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px 14px;align-items:center;width:100%;height:100%;padding:14px;font:inherit;text-align:left;color:var(--paper);background:var(--wall2);border:3px solid #000;cursor:pointer}
+  .rec:hover b{color:var(--gold)}
+  .rec b{display:block;font-size:17px;line-height:1.3;color:#fff}.what>span{display:block;font-size:14px;line-height:1.4}
+  .ico{width:44px;height:44px;background:var(--gold);border:3px solid #000;display:grid;place-items:center}
+  .ico::before{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:var(--ink);margin-left:3px}
+  .rec[aria-pressed=true] .ico::before{border:0;width:14px;height:14px;background:var(--ink);margin:0}
+  .wave{grid-column:1/-1;position:relative;height:44px;background:#1b1218;border:2px solid #000}
+  .wave svg{position:absolute;inset:2px 4px;width:calc(100% - 8px);height:calc(100% - 4px)}
+  .wave path{stroke:#8d6b47;stroke-width:2.4;fill:none}.wave .lit path{stroke:var(--gold)}
+  .wave .lit{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
   details{border:3px solid #000;background:var(--wall2);margin:0 0 12px}
   summary{cursor:pointer;padding:16px 18px;font-size:17px}
   summary:hover{color:var(--gold)}
@@ -53,8 +68,9 @@
   .grid{columns:3;column-gap:32px}.grp{break-inside:avoid;margin:0 0 24px}
   .grp h3{font-size:16px;color:var(--gold);margin:0 0 6px}.grp ul{margin:0;padding:0 0 0 16px}.grp li{font-size:14px;margin:0 0 6px}.grp li::marker{color:var(--teal)}
   footer{color:var(--soft);font-size:13px;padding:0 24px 40px;max-width:1036px;margin:0 auto}
-  @media(max-width:860px){.first{grid-template-columns:minmax(0,600px);gap:26px;min-height:0;padding:20px 18px 36px}.film{justify-self:start;max-width:none}.steps{grid-template-columns:1fr}.grid{columns:1}}
+  @media(max-width:860px){.first{grid-template-columns:minmax(0,600px);gap:26px;min-height:0;padding:20px 18px 36px}.film{justify-self:start;max-width:none}.steps,.recs{grid-template-columns:1fr}.grid{columns:1}}
   @media(max-width:559px){.first{padding:0 0 32px}.film{border-width:0 0 3px;box-shadow:none;aspect-ratio:auto}.film video{height:auto;aspect-ratio:1}.film button{position:static;display:block;width:100%;min-height:52px;border-width:3px 0 0;box-shadow:none;background:var(--paper)}.side{padding:0 18px}.side .home{margin:0 0 10px}main{padding:0 18px 28px}h1{font-size:27px}}
+  @media(max-width:359px){h1{font-size:23px}}
 </style>
 </head>
 <body>
@@ -68,11 +84,38 @@
     <h1>Infinite Crate <span class="beta">Beta</span></h1>
     <p class="tag">Tell Digby what you want to hear. About ten seconds later you have a new sample, made on your own Mac and ready to drag into your track.</p>
     <a class="get" href="https://github.com/Gadbaruch/Hinkis/releases/download/infinite-crate-v0.1/InfiniteCrate.zip">Download free</a>
+    <ul class="facts"><li>No subscription</li><li>No sign-up</li><li>No credits</li><li>Works offline</li></ul>
     <p class="need"><b>Apple Silicon Mac</b>, macOS 13 or later, 8 GB of free space. The first time you open it, it fetches 6.9 GB. After that it works offline.</p>
     <!-- INSTALL --><p class="need">Your Mac will refuse it the first time. <a href="#install">Here’s the one-time fix</a>.</p><!-- /INSTALL -->
   </div>
 </div>
 <main>
+  <section class="listen">
+    <h2>Hear what comes out</h2>
+    <p>Each one took about ten seconds to make on a Mac.</p>
+    <ul class="recs">
+      <li><button type="button" class="rec" data-src="media/audio/funk-drums-72.mp3" aria-pressed="false">
+        <span class="ico" aria-hidden="true"></span>
+        <span class="what"><b>Funk drums, 1972</b><span>Drums only, hard hitting, on tape</span></span>
+        <span class="wave"><svg class="dim" viewBox="0 0 256 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4v32M5 8v24M9 11v18M13 7v26M17 3v34M21 10v20M25 7v26M29 7v26M33 8v24M37 11v18M41 12v16M45 10v20M49 3v34M53 5v30M57 10v20M61 14v12M65 5v30M69 15v10M73 13v14M77 8v24M81 3v34M85 9v22M89 7v26M93 5v30M97 11v18M101 3v34M105 5v30M109 10v20M113 3v34M117 5v30M121 14v12M125 9v22M129 5v30M133 13v14M137 8v24M141 6v28M145 1v38M149 16v8M153 7v26M157 7v26M161 5v30M165 7v26M169 11v18M173 12v16M177 6v28M181 7v26M185 6v28M189 12v16M193 6v28M197 10v20M201 7v26M205 4v32M209 7v26M213 14v12M217 5v30M221 1v38M225 8v24M229 7v26M233 7v26M237 12v16M241 6v28M245 7v26M249 5v30M253 8v24"/></svg><svg class="lit" viewBox="0 0 256 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4v32M5 8v24M9 11v18M13 7v26M17 3v34M21 10v20M25 7v26M29 7v26M33 8v24M37 11v18M41 12v16M45 10v20M49 3v34M53 5v30M57 10v20M61 14v12M65 5v30M69 15v10M73 13v14M77 8v24M81 3v34M85 9v22M89 7v26M93 5v30M97 11v18M101 3v34M105 5v30M109 10v20M113 3v34M117 5v30M121 14v12M125 9v22M129 5v30M133 13v14M137 8v24M141 6v28M145 1v38M149 16v8M153 7v26M157 7v26M161 5v30M165 7v26M169 11v18M173 12v16M177 6v28M181 7v26M185 6v28M189 12v16M193 6v28M197 10v20M201 7v26M205 4v32M209 7v26M213 14v12M217 5v30M221 1v38M225 8v24M229 7v26M233 7v26M237 12v16M241 6v28M245 7v26M249 5v30M253 8v24"/></svg></span>
+      </button></li>
+      <li><button type="button" class="rec" data-src="media/audio/latin-from-funk-drums.mp3" aria-pressed="false">
+        <span class="ico" aria-hidden="true"></span>
+        <span class="what"><b>Latin percussion, 1972</b><span>Made from a funk drum loop</span></span>
+        <span class="wave"><svg class="dim" viewBox="0 0 256 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 8v24M5 6v28M9 5v30M13 9v22M17 5v30M21 10v20M25 8v24M29 7v26M33 6v28M37 8v24M41 3v34M45 11v18M49 6v28M53 11v18M57 10v20M61 10v20M65 4v32M69 12v16M73 9v22M77 10v20M81 5v30M85 6v28M89 6v28M93 11v18M97 3v34M101 11v18M105 4v32M109 16v8M113 6v28M117 11v18M121 9v22M125 4v32M129 4v32M133 14v12M137 7v26M141 14v12M145 3v34M149 11v18M153 6v28M157 11v18M161 6v28M165 14v12M169 9v22M173 15v10M177 9v22M181 11v18M185 8v24M189 9v22M193 7v26M197 3v34M201 8v24M205 10v20M209 7v26M213 8v24M217 1v38M221 10v20M225 6v28M229 3v34M233 10v20M237 13v14M241 2v36M245 10v20M249 2v36M253 10v20"/></svg><svg class="lit" viewBox="0 0 256 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 8v24M5 6v28M9 5v30M13 9v22M17 5v30M21 10v20M25 8v24M29 7v26M33 6v28M37 8v24M41 3v34M45 11v18M49 6v28M53 11v18M57 10v20M61 10v20M65 4v32M69 12v16M73 9v22M77 10v20M81 5v30M85 6v28M89 6v28M93 11v18M97 3v34M101 11v18M105 4v32M109 16v8M113 6v28M117 11v18M121 9v22M125 4v32M129 4v32M133 14v12M137 7v26M141 14v12M145 3v34M149 11v18M153 6v28M157 11v18M161 6v28M165 14v12M169 9v22M173 15v10M177 9v22M181 11v18M185 8v24M189 9v22M193 7v26M197 3v34M201 8v24M205 10v20M209 7v26M213 8v24M217 1v38M221 10v20M225 6v28M229 3v34M233 10v20M237 13v14M241 2v36M245 10v20M249 2v36M253 10v20"/></svg></span>
+      </button></li>
+      <li><button type="button" class="rec" data-src="media/audio/jazz-from-funk-band.mp3" aria-pressed="false">
+        <span class="ico" aria-hidden="true"></span>
+        <span class="what"><b>Jazz trio, 1959</b><span>Made from a funk band loop</span></span>
+        <span class="wave"><svg class="dim" viewBox="0 0 256 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 10v20M5 13v14M9 11v18M13 8v24M17 7v26M21 10v20M25 4v32M29 13v14M33 6v28M37 10v20M41 9v22M45 9v22M49 7v26M53 15v10M57 10v20M61 7v26M65 9v22M69 16v8M73 10v20M77 14v12M81 14v12M85 12v16M89 5v30M93 14v12M97 8v24M101 8v24M105 6v28M109 5v30M113 5v30M117 7v26M121 7v26M125 9v22M129 6v28M133 12v16M137 7v26M141 12v16M145 9v22M149 12v16M153 7v26M157 12v16M161 6v28M165 10v20M169 8v24M173 6v28M177 5v30M181 14v12M185 10v20M189 10v20M193 11v18M197 12v16M201 11v18M205 13v14M209 10v20M213 1v38M217 3v34M221 7v26M225 7v26M229 7v26M233 11v18M237 5v30M241 4v32M245 6v28M249 7v26M253 11v18"/></svg><svg class="lit" viewBox="0 0 256 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 10v20M5 13v14M9 11v18M13 8v24M17 7v26M21 10v20M25 4v32M29 13v14M33 6v28M37 10v20M41 9v22M45 9v22M49 7v26M53 15v10M57 10v20M61 7v26M65 9v22M69 16v8M73 10v20M77 14v12M81 14v12M85 12v16M89 5v30M93 14v12M97 8v24M101 8v24M105 6v28M109 5v30M113 5v30M117 7v26M121 7v26M125 9v22M129 6v28M133 12v16M137 7v26M141 12v16M145 9v22M149 12v16M153 7v26M157 12v16M161 6v28M165 10v20M169 8v24M173 6v28M177 5v30M181 14v12M185 10v20M189 10v20M193 11v18M197 12v16M201 11v18M205 13v14M209 10v20M213 1v38M217 3v34M221 7v26M225 7v26M229 7v26M233 11v18M237 5v30M241 4v32M245 6v28M249 7v26M253 11v18"/></svg></span>
+      </button></li>
+      <li><button type="button" class="rec" data-src="media/audio/melting-organ.mp3" aria-pressed="false">
+        <span class="ico" aria-hidden="true"></span>
+        <span class="what"><b>An organ, melting</b><span>Warped, underwater, no beat</span></span>
+        <span class="wave"><svg class="dim" viewBox="0 0 256 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 10v20M5 8v24M9 15v10M13 8v24M17 14v12M21 14v12M25 8v24M29 11v18M33 10v20M37 9v22M41 12v16M45 9v22M49 7v26M53 11v18M57 9v22M61 7v26M65 6v28M69 3v34M73 3v34M77 4v32M81 14v12M85 13v14M89 13v14M93 15v10M97 16v8M101 16v8M105 17v6M109 17v6M113 15v10M117 12v16M121 8v24M125 8v24M129 9v22M133 10v20M137 14v12M141 15v10M145 17v6M149 16v8M153 16v8M157 15v10M161 12v16M165 12v16M169 13v14M173 14v12M177 16v8M181 17v6M185 18v4M189 17v6M193 14v12M197 11v18M201 8v24M205 1v38M209 6v28M213 2v36M217 6v28M221 7v26M225 4v32M229 6v28M233 6v28M237 6v28M241 19v2M245 19v2M249 19v2M253 19v2"/></svg><svg class="lit" viewBox="0 0 256 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 10v20M5 8v24M9 15v10M13 8v24M17 14v12M21 14v12M25 8v24M29 11v18M33 10v20M37 9v22M41 12v16M45 9v22M49 7v26M53 11v18M57 9v22M61 7v26M65 6v28M69 3v34M73 3v34M77 4v32M81 14v12M85 13v14M89 13v14M93 15v10M97 16v8M101 16v8M105 17v6M109 17v6M113 15v10M117 12v16M121 8v24M125 8v24M129 9v22M133 10v20M137 14v12M141 15v10M145 17v6M149 16v8M153 16v8M157 15v10M161 12v16M165 12v16M169 13v14M173 14v12M177 16v8M181 17v6M185 18v4M189 17v6M193 14v12M197 11v18M201 8v24M205 1v38M209 6v28M213 2v36M217 6v28M221 7v26M225 4v32M229 6v28M233 6v28M237 6v28M241 19v2M245 19v2M249 19v2M253 19v2"/></svg></span>
+      </button></li>
+    </ul>
+  </section>
   <section class="folds">
     <!-- INSTALL: delete this block the day the app is signed -->
     <details id="install"><summary>Opening it the first time</summary><div class="in">
@@ -226,10 +269,22 @@
 <script>
 (() => {
   const v = document.getElementById('v'), film = document.getElementById('film'), b = document.getElementById('snd');
-  const paint = () => { const on = !v.muted && !v.paused; film.classList.toggle('loud', on); b.textContent = on ? 'Sound off' : v.paused ? 'Play with sound' : 'Sound on'; };
+  const paint = () => { const on = !v.muted && !v.paused; film.classList.toggle('loud', on); b.textContent = on ? 'Sound off' : v.paused ? 'Play' : 'Sound on'; };
   // silent until asked, then from the top so the first thing you hear is the first record
   const flip = () => { if (v.muted || v.paused) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); } else v.muted = true; paint(); };
   b.addEventListener('click', flip); v.addEventListener('click', flip);
+  // the four records share one player, and never talk over the video
+  const a = new Audio(); let cur = null;
+  const at = p => cur && cur.style.setProperty('--p', p + '%');
+  const stop = () => { if (!cur) return; a.pause(); at(0); cur.setAttribute('aria-pressed', 'false'); cur = null; };
+  document.querySelectorAll('.rec').forEach(r => r.addEventListener('click', () => {
+    if (cur === r) return stop();
+    stop(); v.muted = true; cur = r; r.setAttribute('aria-pressed', 'true');
+    a.src = r.dataset.src; a.play().catch(() => { if (cur === r) stop(); });
+    const step = () => { if (cur !== r) return; at(a.duration ? 100 * a.currentTime / a.duration : 0); requestAnimationFrame(step); }; step();
+  }));
+  a.addEventListener('ended', stop);
+  v.addEventListener('volumechange', () => { if (!v.muted) stop(); });
   ['play', 'pause', 'volumechange'].forEach(e => v.addEventListener(e, paint));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // it only runs while someone can see it
