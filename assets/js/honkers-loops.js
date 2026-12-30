@@ -4,9 +4,9 @@
   if (!box) return;
   const base = '/assets/video/honkers/';
   const band = [
-    ['screechy', 'Screechy', 'the singer'],
-    ['flappy', 'Flappy', 'the sax player'],
-    ['neckbreaka', 'Neckbreaka', 'the keytar player'],
+    ['screechy', 'Screechy 2 Shoes Taylor', 'the singer'],
+    ['flappy', 'Flapjack Melone', 'the sax player'],
+    ['neckbreaka', 'DJ Neckbreaka', 'the keytar player'],
   ];
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -16,9 +16,10 @@
       padding: 1rem; background: #fff; min-height: 0; }
     .hk-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
     .hk-one { appearance: none; background: none; border: 3px solid transparent; padding: 0; cursor: pointer;
-      font: 400 1.25rem/1 var(--font-display); letter-spacing: .04em; color: var(--ink); min-width: 0; }
+      display: flex; flex-direction: column;
+      font: 400 clamp(.9rem, 4.4vw, 1.25rem)/1 var(--font-display); letter-spacing: .04em; color: var(--ink); min-width: 0; }
     .hk-one video { display: block; width: 100%; aspect-ratio: 1; }
-    .hk-one span { display: block; padding: .45rem .2rem; }
+    .hk-one span { flex: 1; padding: .45rem 0; text-wrap: balance; }
     .hk-one:hover { border-color: var(--line-strong); }
     .hk-one:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
     .hk-one[aria-pressed="true"] { border-color: var(--ink); }
