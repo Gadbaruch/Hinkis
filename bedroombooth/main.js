@@ -175,7 +175,7 @@ function punchOut() { const p = pos(), cap = S.cap; closeRec(p); if (!cap.rec) r
 export function stop() { if (!S.t) return; const p = pos(); if (recording()) closeRec(p); halt(); home(); follow(S.punch); ui(); }
 let liveBuf = [];
 function onChunk({ f, d, miss }) {
-  const x = d[+$('ch').value]; let k = 0, zero = true; for (const v of x) { const a = Math.abs(v); if (a > k) k = a; if (a) zero = false; } $('lvl').value = k; $('micB').style.setProperty('--lv', Math.min(1, k * 1.15).toFixed(2));
+  const x = d[+$('ch').value]; let k = 0, zero = true; for (const v of x) { const a = Math.abs(v); if (a > k) k = a; if (a) zero = false; } $('lvl').value = k; $('fxB').style.setProperty('--lv', Math.min(1, k * 1.15).toFixed(2));
   if (S.bits === null && k > .01 && stream?.getAudioTracks?.()[0].getSettings().sampleRate === SR) S.bits = x.every(v => Number.isInteger(v * 32768)) ? 'looks like 16-bit' : 'finer than 16-bit';
   for (const cap of [...caps]) {
     cap.chunks.push({ f, x, pk: k, bad: miss > 0 || (zero && SIM === null) }); if (cap.sync) continue;
