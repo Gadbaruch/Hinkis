@@ -7,7 +7,7 @@
     <title>Gad Baruch Hinkis — Music, Tech & Ideas</title>
     <meta name="description" content="The full body of work: artist projects, music-tech products, software instruments, and ideas. One ecosystem." />
     <link rel="stylesheet" href="./assets/css/styles.css?v=70" />
-    <link rel="stylesheet" href="./assets/css/home.css?v=31" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=32" />
     <!-- PostHog analytics -->
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ai Ri init Vi Yi Rr zi Gi Zi capture calculateEventProperties en register register_once register_for_session unregister unregister_for_session sn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync an identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rn Ki createPersonProfile setInternalOrTestUser nn $i hn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Xi debug Mr tn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -49,23 +49,16 @@
         <h1 class="play-name"><span class="t-loud">GAD</span> <span class="t-soul">Baruch</span> <span class="t-slab">Hinkis</span></h1>
         <div class="play-main">
           <div class="play-stage" id="play-stage" role="group" aria-label="Playable letters"></div>
+          <button class="play-stop" id="play-stop" type="button" aria-label="Stop and clear the music" hidden></button>
           <button class="face" id="face" type="button" aria-label="Collage of Gad's face, cut from his shows and videos, with scenes from his projects. Press for a new mix."></button>
-        </div>
-        <div class="play-bar">
-          <p class="play-hint">Play my name: tap it, drag across it or type it. Start the loop and it repeats whatever you play. Hover my face to recut it, click to change everything.</p>
-          <div class="play-controls">
-            <button class="btn" type="button" id="play-toggle" aria-pressed="false">Start the loop</button>
-            <button class="btn btn-clear" type="button" id="play-beat" hidden>Beat off</button>
-            <button class="btn btn-clear" type="button" id="play-clear" hidden>Clear</button>
-          </div>
         </div>
       </section>
 
       <section class="intro" aria-label="What I do">
         <div class="intro-pitch">
-          <h2>I make music, and the instruments that get everyone else playing.</h2>
+          <h2>I make music and get everyone playing.</h2>
           <div>
-            <p>I'm a producer, product builder and performer. All of it comes back to play: finding new ways to make music, and getting more people to make it.</p>
+            <p>I'm a producer, product builder and performer, always after new ways to make music and more people to make it with.</p>
             <div class="intro-social">
               <a class="btn" href="#contact">Work with me</a>
               <a href="https://www.linkedin.com/in/gadhinkis/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -74,10 +67,11 @@
             </div>
           </div>
         </div>
+        <h2 class="work-head">What I do</h2>
         <!-- One row is open at a time (assets/js/work.js) -->
         <div class="work" id="work">
           <article class="job job-music is-open">
-            <h3><button class="job-title" type="button" aria-expanded="true" aria-controls="job-music"><span data-fit="0">Music production</span></button></h3>
+            <h3><button class="job-title" type="button" aria-expanded="true" aria-controls="job-music"><span>Music production</span></button></h3>
             <p class="job-what">I write, produce and mix records, from hip-hop to electro-swing to things without a name yet.</p>
             <div class="job-more" id="job-music">
               <p class="job-help">Bring me a song, an album or half an idea. I can take it from first sketch to final mix, or join as co-writer and beatmaker. <a class="job-site" href="./producer/?lang=en">Visit my producer site&nbsp;→</a></p>
@@ -103,11 +97,11 @@
             </div>
           </article>
           <article class="job job-products">
-            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-products"><span data-fit="2">Music products</span></button></h3>
+            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-products"><span>Apps and instruments</span></button></h3>
             <p class="job-what">I lead, design and build apps, instruments and plugins that make music feel like play.</p>
             <div class="job-more" id="job-products" inert>
               <p class="job-help">I can take a product from idea to release, design how an instrument looks, feels and sounds, or build the prototype that proves it.</p>
-              <ul class="slides" aria-label="Music products">
+              <ul class="slides" aria-label="Apps and instruments">
                 <li class="slide">
                   <a class="slide-media" href="https://www.meta.com/en-gb/experiences/patchworld-build-worlds-music-games/3715150718552632/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/patchworld.webp" alt="" loading="lazy"><video src="./assets/images/work/patchworld.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
                   <div class="slide-copy"><h4>PatchWorld</h4><p class="slide-sub">Meta Quest</p><p>Build worlds, make music and perform live in VR, together.</p><p class="slide-links"><a href="https://www.meta.com/en-gb/experiences/patchworld-build-worlds-music-games/3715150718552632/" target="_blank" rel="noopener noreferrer" aria-label="PatchWorld: Try it on Quest">Try it on Quest</a></p></div>
@@ -124,12 +118,12 @@
                   <a class="slide-media" href="https://fullspectra.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/images/work/fullspectra.webp" alt="" loading="lazy"><video src="./assets/images/work/spectra.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
                   <div class="slide-copy"><h4>Fullspectra</h4><p class="slide-sub">Website, free</p><p>A guide to 2,500 music tools, sorted by how they sound.</p><p class="slide-links"><a href="https://fullspectra.org/" target="_blank" rel="noopener noreferrer" aria-label="Fullspectra: Find a tool">Find a tool</a></p></div>
                 </li>
-                <li class="slide-all"><a href="./products/" aria-label="See all: All products"><span class="see" aria-hidden="true"><span data-fit="2">See</span><span data-fit="2">all</span></span><span class="see-label">All products&nbsp;→</span></a></li>
+                <li class="slide-all"><a href="./products/" aria-label="See all: All products"><span class="see" aria-hidden="true"><span data-fit="0">SEE</span><span data-fit="0">ALL</span></span><span class="see-label">All products&nbsp;→</span></a></li>
               </ul>
             </div>
           </article>
           <article class="job job-live">
-            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-live"><span data-fit="1">Performances and workshops</span></button></h3>
+            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-live"><span>Performances and workshops</span></button></h3>
             <p class="job-what">I play live shows and DJ sets, and give workshops and lectures on music and technology.</p>
             <div class="job-more" id="job-live" inert>
               <p class="job-help">For festivals, clubs, schools and companies: a looping vocal set, a DJ night, a full band, or a session where everyone makes something.</p>
@@ -150,12 +144,12 @@
                   <div class="slide-media"><img src="./assets/images/work/vr.webp" alt="" loading="lazy"><video src="./assets/images/work/vr.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
                   <div class="slide-copy"><h4>Making music in VR</h4><p class="slide-sub">Workshop, half a day</p><p>Discover a studio without walls, and connect it to your own gear.</p></div>
                 </li>
-                <li class="slide-all"><a href="./live/" aria-label="See all: All shows and workshops"><span class="see" aria-hidden="true"><span data-fit="1">See</span><span data-fit="1">all</span></span><span class="see-label">All shows and workshops&nbsp;→</span></a></li>
+                <li class="slide-all"><a href="./live/" aria-label="See all: All shows and workshops"><span class="see" aria-hidden="true"><span data-fit="0">SEE</span><span data-fit="0">ALL</span></span><span class="see-label">All shows and workshops&nbsp;→</span></a></li>
               </ul>
             </div>
           </article>
           <article class="job job-art">
-            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-art"><span data-fit="3">Interactive experiences</span></button></h3>
+            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-art"><span>Interactive experiences</span></button></h3>
             <p class="job-what">I make installations and shows where the crowd is the band.</p>
             <div class="job-more" id="job-art" inert>
               <p class="job-help">Each one is built around the place it lives in, and nobody needs to know how to play.</p>
@@ -168,12 +162,12 @@
                   <div class="slide-media"><img src="./assets/images/work/xr.webp" alt="" loading="lazy"><video src="./assets/images/work/xr.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
                   <div class="slide-copy"><h4>Live XR music show</h4><p class="slide-sub">Mixed reality performance</p><p>A concert played on virtual instruments in front of a real crowd.</p></div>
                 </li>
-                <li class="slide-all"><a href="./polyjam/" aria-label="See all: All installations"><span class="see" aria-hidden="true"><span data-fit="3">See</span><span data-fit="3">all</span></span><span class="see-label">All installations&nbsp;→</span></a></li>
+                <li class="slide-all"><a href="./polyjam/" aria-label="See all: All installations"><span class="see" aria-hidden="true"><span data-fit="0">SEE</span><span data-fit="0">ALL</span></span><span class="see-label">All installations&nbsp;→</span></a></li>
               </ul>
             </div>
           </article>
           <article class="job job-fun">
-            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-fun"><span data-fit="0">Games and fun stuff</span></button></h3>
+            <h3><button class="job-title" type="button" aria-expanded="false" aria-controls="job-fun"><span>Games and fun stuff</span></button></h3>
             <p class="job-what">I make small games and web experiments, just because.</p>
             <div class="job-more" id="job-fun" inert>
               <p class="job-help">Free, in the browser, nothing to install.</p>
@@ -198,56 +192,20 @@
       </section>
 
       <!-- ── Contact ──────────────────────────────────────────────── -->
-      <section class="band talk" id="contact">
-        <div>
-          <h2 class="type-text" data-type="[[[&quot;L&quot;, 0, 1], [&quot;e&quot;, 0, 1], [&quot;t&quot;, 0, 1], [&quot;’&quot;, 0, 1], [&quot;s&quot;, 0, 1]], [[&quot;m&quot;, 3, 1], [&quot;a&quot;, 3, 1], [&quot;k&quot;, 3, 1], [&quot;e&quot;, 3, 1]], [[&quot;s&quot;, 1, 1], [&quot;o&quot;, 1, 1], [&quot;m&quot;, 1, 1], [&quot;e&quot;, 1, 1], [&quot;t&quot;, 1, 1], [&quot;h&quot;, 1, 1], [&quot;i&quot;, 1, 1], [&quot;n&quot;, 1, 1], [&quot;g&quot;, 1, 1]], [[&quot;h&quot;, 2, 1], [&quot;a&quot;, 2, 1], [&quot;p&quot;, 2, 1], [&quot;p&quot;, 2, 1], [&quot;e&quot;, 2, 1], [&quot;n&quot;, 2, 1]]]" data-type-class="type-talk">Let's make something happen.</h2>
-          <p class="band-lead">Bookings, commissions, workshops, collaborations.</p>
+      <section class="talk" id="contact" aria-labelledby="talk-head">
+        <h2 id="talk-head">Hire me for</h2>
+        <div class="talk-jobs" id="talk-jobs" role="group" aria-labelledby="talk-head">
+          <button type="button" aria-pressed="false">Music production</button>
+          <button type="button" aria-pressed="false">Sound design</button>
+          <button type="button" aria-pressed="false">Product design</button>
+          <button type="button" aria-pressed="false">Instrument design</button>
+          <button type="button" aria-pressed="false">Live show</button>
+          <button type="button" aria-pressed="false">DJ set</button>
+          <button type="button" aria-pressed="false">Workshop</button>
+          <button type="button" aria-pressed="false">Lecture</button>
+          <button type="button" aria-pressed="false">Installation</button>
         </div>
-        <div>
-          <form class="contact-form" id="contact-form" onsubmit="return sendContactMail(event)">
-            <div class="contact-row">
-              <label class="contact-field">
-                <span>Name</span>
-                <input type="text" name="name" id="cf-name" required autocomplete="name" />
-              </label>
-              <label class="contact-field">
-                <span>Your email</span>
-                <input type="email" name="email" id="cf-email" required autocomplete="email" />
-              </label>
-            </div>
-            <label class="contact-field">
-              <span>Subject</span>
-              <input type="text" name="subject" id="cf-subject" placeholder="Booking, commission, workshop…" />
-            </label>
-            <label class="contact-field">
-              <span>Message</span>
-              <textarea name="message" id="cf-message" rows="5" required></textarea>
-            </label>
-            <div class="contact-actions">
-              <button class="btn btn-primary" type="submit">Send message</button>
-              <span class="contact-fallback">opens your email app · or write to <a href="mailto:gbhinkis@gmail.com">gbhinkis@gmail.com</a></span>
-            </div>
-            <p class="contact-status" id="contact-status" hidden></p>
-          </form>
-          <script>
-            function sendContactMail(e) {
-              e.preventDefault();
-              var name = document.getElementById('cf-name').value.trim();
-              var email = document.getElementById('cf-email').value.trim();
-              var subject = document.getElementById('cf-subject').value.trim() || 'Message from gadbaruch.com';
-              var message = document.getElementById('cf-message').value.trim();
-              var body = 'From: ' + name + ' <' + email + '>\n\n' + message + '\n\n— sent via gadbaruch.com';
-              var mailto = 'mailto:gbhinkis@gmail.com'
-                + '?subject=' + encodeURIComponent('[gadbaruch.com] ' + subject)
-                + '&body=' + encodeURIComponent(body);
-              window.location.href = mailto;
-              var s = document.getElementById('contact-status');
-              s.textContent = "Your email app should be opening. If nothing happened, copy the message above and send it to gbhinkis@gmail.com directly.";
-              s.hidden = false;
-              return false;
-            }
-          </script>
-        </div>
+        <p class="talk-send"><a class="btn" id="talk-send" href="mailto:gbhinkis@gmail.com">Write to me</a> <a class="talk-mail" href="mailto:gbhinkis@gmail.com">gbhinkis@gmail.com</a></p>
       </section>
 
     </main>
@@ -263,10 +221,11 @@
     <script src="./assets/js/main.js?v=69"></script>
     <script src="./assets/js/stretch.js?v=6"></script>
     <script src="./assets/js/band.js?v=7"></script>
-    <script src="./assets/js/home.js?v=15"></script>
+    <script src="./assets/js/home.js?v=16"></script>
     <script src="./assets/js/face.js?v=9"></script>
     <script src="./assets/js/work.js?v=10"></script>
-    <script src="./assets/js/home-stats.js?v=2"></script>
+    <script src="./assets/js/talk.js?v=1"></script>
+    <script src="./assets/js/home-stats.js?v=3"></script>
       <script>
       (function() {
         var btn = document.getElementById('nav-toggle');

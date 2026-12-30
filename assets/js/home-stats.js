@@ -16,8 +16,7 @@
 
   // ── The name and the face ──────────────────────────────────
   document.addEventListener('gad:play', e => send('home_name_played', { how: e.detail }, 'name'));
-  // A press on the stop button counts for nothing.
-  on('#play-toggle', 'click', e => { if (e.currentTarget.getAttribute('aria-pressed') === 'true') send('home_loop_started', {}, 'loop'); });
+  document.addEventListener('gad:loop', () => send('home_loop_started', {}, 'loop'));
   on('#face', 'click', () => send('home_face_shuffled', {}, 'face'));
 
   // ── The rows ───────────────────────────────────────────────
@@ -38,6 +37,8 @@
   });
 
   // ── Contact ────────────────────────────────────────────────
-  on('#contact', 'click', e => { if (e.target.closest('a[href^="mailto:"]')) send('home_contact', { how: 'email link' }); });
-  on('#contact-form', 'submit', () => send('home_contact', { how: 'form' }));
+  on('#contact', 'click', e => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (a) send('home_contact', a.id ? { how: 'button', jobs: a.dataset.jobs || 'none picked' } : { how: 'email link' });
+  });
 })();

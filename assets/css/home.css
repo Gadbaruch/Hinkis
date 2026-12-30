@@ -43,7 +43,6 @@
 .c-m { background: var(--magenta); color: var(--ink); } .c-a { background: var(--aqua); color: var(--ink); }
 .c-p { background: var(--purple); color: #fff; } .c-w { background: #fff; color: var(--ink); }
 .c-yl { color: var(--yellow); }
-.type-talk { height: clamp(330px, 42vw, 640px); }
 
 /* ── Playable name ───────────────────────────────────────── */
 .play { height: calc(100svh - var(--nav-h)); min-height: 520px; max-height: 1200px; display: flex; flex-direction: column; background: var(--ink); }
@@ -85,15 +84,12 @@
 .slice.hair { top: 0; height: 40.3%; } .slice.eyes { top: 40.3%; height: 29.85%; } .slice.mouth { top: 70.15%; bottom: 0; }
 .home .face:focus-visible { outline: 5px solid #fff; outline-offset: -9px; }
 
-.play-bar { display: flex; align-items: center; gap: 1rem 1.8rem; padding: .9rem var(--pad); color: #fff; }
-.play-hint { margin: 0; font-size: clamp(.95rem, 1.2vw, 1.1rem); line-height: 1.4; }
-.play-controls { display: none; margin-left: auto; gap: .6rem; flex-shrink: 0; }
-.play.is-live .play-controls { display: flex; }
-.home .play-bar .btn { background: var(--yellow); color: var(--ink); }
-.home .play-bar .btn:hover, .home #play-toggle[aria-pressed="true"] { background: var(--aqua); }
-.home .play-bar .btn-clear { background: transparent; color: #fff; padding-inline: .8rem; }
-.home .play-bar .btn-clear:hover { background: var(--magenta); color: var(--ink); padding-inline: .8rem; }
-.home .play-bar .btn:focus-visible { outline-color: #fff; }
+/* Only there while something plays: sits on the seam between the name and the face */
+.play-main { position: relative; }
+.play-stop { appearance: none; border: 0; padding: 0; position: absolute; z-index: 3; left: calc(100% * 1.18 / 2.18); bottom: 28px; width: 76px; height: 76px; margin-left: -38px; border-radius: 50%; background: #fff; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.play-stop::before { content: ''; width: 26px; height: 26px; background: var(--ink); }
+.play-stop:hover { background: var(--ink); } .play-stop:hover::before { background: #fff; }
+.play-stop[hidden] { display: none; }
 
 /* ── Intro ───────────────────────────────────────────────── */
 .intro { background: #fff; }
@@ -101,9 +97,11 @@
 .intro h2 { margin: 0; max-width: 21ch; font: 400 clamp(2.6rem, 4.8vw, 5rem)/1 var(--font-display); text-wrap: balance; }
 .intro-pitch p { margin: 0 0 1.4rem; max-width: 46ch; font-size: 1.2rem; line-height: 1.5; }
 
-/* What I do: five rows, one open (work.js) */
+/* What I do: five rows, one open (work.js). Plain black on white, a line
+   between them, so the projects bring the colour. */
+.intro .work-head { max-width: none; padding: 0 var(--pad) 1rem; }
 .work { --ease: cubic-bezier(.3, 1.35, .5, 1); --title: clamp(44px, 6.2vh, 58px); --big: 96px; --left: 34%; --right: calc(var(--pad) + var(--left) + 3.5rem); display: flex; flex-direction: column; height: clamp(780px, 100vh, 1040px); overflow-anchor: none; }
-.job { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; transition: flex-grow .5s var(--ease); }
+.job { border-top: 2px solid var(--ink); position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; transition: flex-grow .5s var(--ease); }
 .job.is-open { flex-grow: 8; }
 .job h3 { margin: 0; position: absolute; left: var(--pad); top: 0; bottom: 0; width: var(--left); }
 .job-title { appearance: none; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
@@ -111,8 +109,8 @@
 .job:not(.is-open) .job-title::before { content: ''; position: absolute; inset: 0 -100vw 0 calc(var(--pad) * -1); }
 .job-title:focus-visible { outline: none; }
 .job:has(.job-title:focus-visible) { outline: 4px solid currentColor; outline-offset: -8px; }
-.job-title .fit { position: absolute; left: 0; width: 100%; top: 10px; height: var(--title); transition: height .5s var(--ease), top .5s; pointer-events: none; }
-.job.is-open .job-title .fit { height: var(--big); top: 20px; }
+.job-title span { position: absolute; left: 0; top: 10px; height: var(--title); display: flex; align-items: center; font: 400 clamp(2rem, 3.1vw, 2.9rem)/1 var(--font-display); white-space: nowrap; transition: transform .5s var(--ease); pointer-events: none; }
+.job:not(.is-open):hover .job-title span { transform: translateX(10px); }
 /* The sentence never moves; open, more of it appears underneath */
 .job-what { position: absolute; margin: 0; left: var(--right); right: var(--pad); top: 10px; height: var(--title); display: flex; align-items: center; font-weight: 700; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.3; pointer-events: none; }
 .job-more { position: absolute; inset: 0; opacity: 0; transition: opacity .15s; pointer-events: none; }
@@ -122,7 +120,7 @@
 .job-site:hover { text-decoration-thickness: 5px; }
 .job:not(.is-open) .job-site { pointer-events: none; }
 
-.slide-copy { flex: none; height: 8.6rem; padding-top: .55rem; }
+.slide-copy { flex: none; height: 10rem; padding-top: .55rem; }
 /* The highlights, all in view, then one big way in to everything else.
    The one under the pointer widens and the others make room. */
 .slides { --n: 4; --all: 200px; --w: calc((100vw - 2 * var(--pad) - var(--all) - 14px * var(--n)) / var(--n)); list-style: none; margin: 0; padding: 0 var(--pad) 16px; position: absolute; inset: calc(var(--big) + 40px) 0 0; display: flex; gap: 14px; pointer-events: auto; }
@@ -132,10 +130,9 @@
 .see { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 18px; overflow: hidden; background: var(--ink); color: #fff; }
 .see span { min-height: 0; min-width: 0; }
 .see .fit { height: 100%; }
-.job-music .see { background: var(--yellow); color: var(--ink); }
-.slide-all a:hover .see, .slide-all a:focus-visible .see { background: #fff; color: var(--ink); }
+.slide-all a:hover .see, .slide-all a:focus-visible .see { background: var(--yellow); color: var(--ink); }
 .slide-all a:focus-visible { outline: 4px solid currentColor; outline-offset: 3px; }
-.see-label { flex: none; height: 8.6rem; padding-top: .55rem; font: 700 1.1rem/1.25 var(--font-body); }
+.see-label { flex: none; height: 10rem; padding-top: .55rem; font: 700 1.1rem/1.25 var(--font-body); }
 .slides:has(.slide:nth-child(3) + .slide-all) { --n: 3; }
 .slides:has(.slide:nth-child(2) + .slide-all) { --n: 2; }
 @media (min-width: 901px) and (max-width: 1250px) {
@@ -151,58 +148,41 @@
 /* Keeps the game's title in the picture */
 .slide-media video[src*="adamstone"] { object-position: 50% 0; }
 /* Record covers stay whole */
+.job-music .slide-media { background: none; }
 .job-music .slide-media img { object-fit: contain; object-position: left; }
+@media (min-width: 901px) { .job-music .slide-media, .job-music .see { flex: 0 1 var(--w); } }
 .slide-media video { opacity: 0; }
 .slide.is-live video { opacity: 1; }
-.slide-type { position: absolute; inset: 0; padding: 9% 7%; background: #fff; color: var(--ink); }
+.slide-type { position: absolute; inset: 0; padding: 9% 7%; background: var(--ink); color: #fff; }
 .slide-type .fit { height: 100%; }
 .slide-copy h4 { margin: 0; font: 700 1.1rem/1.25 var(--font-body); }
 .slide-copy p { margin: .1rem 0 0; font-size: .97rem; line-height: 1.35; }
 .slide-copy .slide-sub { font-size: .9rem; }
-.slide-links { display: flex; gap: 1.1rem; }
+.slide-links { display: flex; flex-wrap: wrap; gap: 0 .9rem; white-space: nowrap; }
 .slide-copy a { font: 700 .97rem/1.4 var(--font-body); color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .slide-copy a:hover { text-decoration-thickness: 5px; }
-.job-music { background: var(--ink); color: var(--yellow); }
-.job-products { background: var(--magenta); color: var(--ink); }
-.job-live { background: var(--yellow); color: var(--ink); }
-.job-art { background: var(--purple); color: #fff; }
-.job-fun { background: var(--aqua); color: var(--ink); }
-.row-actions { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; }
 .intro .btn:hover { background: var(--magenta); color: var(--ink); }
 .intro-social { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem;  }
 .intro-social a:not(.btn) { padding: .4rem 0; font-weight: 700; text-decoration: underline; text-decoration-color: var(--aqua); text-decoration-thickness: 4px; text-underline-offset: 5px; }
 .intro-social a:hover { text-decoration-color: var(--magenta); }
 
-.band { padding: clamp(4rem, 8vw, 8rem) var(--pad); }
-.band-lead { margin: 1.6rem 0 0; font-weight: 700; font-size: clamp(1.2rem, 1.9vw, 1.7rem); line-height: 1.3; max-width: 30ch; text-wrap: balance; }
-.band-desc { margin: 1rem 0 0; max-width: 52ch; font-size: 1.1rem; line-height: 1.6; }
-.band .row-actions { margin-top: 2rem; }
-
 /* ── Contact ─────────────────────────────────────────────── */
-.talk { background: var(--yellow); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem 5rem; }
-.talk .contact-row { display: flex; }
-.talk .contact-row > * { flex: 1 1 0; min-width: 0; transition: flex-grow .55s cubic-bezier(.2,1.4,.35,1); }
-.talk .contact-row > :focus-within { flex-grow: 2; }
-.talk textarea { height: 9rem; transition: height .55s cubic-bezier(.2,1.4,.35,1); }
-.talk textarea:focus { height: 15rem; }
-.talk .contact-form { margin: 0; max-width: none; gap: 1.6rem; }
-.talk .contact-field > span { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
-.talk .contact-field input, .talk .contact-field textarea { font-family: var(--font-body); font-size: 1.1rem; border: 0; padding: .9rem 1rem; background: #fff; transform: none; box-shadow: none; }
-.talk .contact-field input:focus, .talk .contact-field textarea:focus { outline: 4px solid var(--magenta); outline-offset: 0; }
-.talk .contact-field input::placeholder { color: #666; }
-.home .talk .contact-actions .btn { background: var(--ink); color: #fff; }
-.home .talk .contact-actions .btn:hover { background: var(--magenta); color: var(--ink); }
-.talk .contact-fallback { font-family: var(--font-body); font-size: .95rem; opacity: 1; }
-.talk .contact-fallback a { font-weight: 700; text-decoration: underline; }
-.talk .contact-status { background: #fff; border: 0; font-family: var(--font-body); font-size: 1rem; }
+.talk { background: var(--yellow); padding: clamp(2.4rem, 4vw, 4rem) var(--pad); }
+.talk h2 { margin: 0 0 1.1rem; font: 400 clamp(2.6rem, 4.8vw, 5rem)/1 var(--font-display); }
+.talk-jobs { display: flex; flex-wrap: wrap; gap: .6rem; }
+.talk-jobs button { appearance: none; border: 0; cursor: pointer; padding: .65rem 1.1rem; background: #fff; color: var(--ink); font: 700 clamp(1rem, 1.35vw, 1.25rem)/1.3 var(--font-body); }
+.talk-jobs button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+@media (hover: hover) { .talk-jobs button:not([aria-pressed="true"]):hover { background: var(--magenta); } }
+.talk-send { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin: 1.6rem 0 0; }
+.talk-mail { padding: .4rem 0; font-weight: 700; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
 @media (max-width: 900px) {
-  .intro-pitch, .talk { grid-template-columns: minmax(0, 1fr); }
+  .intro-pitch { grid-template-columns: minmax(0, 1fr); }
   .work { height: auto; }
   .job, .job.is-open { flex: none; padding: 1.1rem 0 1.2rem; }
   .job h3, .job-what, .job-help { position: relative; left: 0; right: 0; top: 0; bottom: 0; width: auto; height: auto; margin: 0 var(--pad); }
-  .job-title, .job.is-open .job-title { position: relative; display: block; height: 15vw; max-height: 90px; }
-  .job-title .fit, .job.is-open .job-title .fit { top: 0; height: 100%; }
+  .job-title, .job.is-open .job-title { position: relative; display: block; height: auto; }
+  .job-title span, .job.is-open .job-title span { position: static; height: auto; transform: none; font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
   .job-what { margin-top: .7rem; }
   .job-more { display: none; position: static; }
   .job.is-open .job-more { display: block; }
@@ -218,16 +198,12 @@
   .see { flex: none; height: min(42vw, 330px); padding: 12px; gap: 10px; }
   .see-label { height: auto; }
   .play { height: auto; max-height: none; min-height: 0; }
-  .play-main { display: contents; }
-  .play.is-live .play-stage { flex: none; height: calc(100svh - var(--nav-h) - 150px); min-height: 360px; }
-  .play-bar { order: 1; }
-  .face { order: 2; flex: none; width: 100%; height: min(112vw, 90svh); }
-}
-@media (max-width: 640px) {
-  .play-bar { flex-direction: column; align-items: stretch; gap: .7rem; padding-block: .8rem 1rem; }
-  .play-controls { margin-left: 0; }
-  .play-controls .btn:first-child { flex: 1; }
+  .play-main { flex-direction: column; }
+  .play.is-live .play-stage { flex: none; height: var(--stage); }
+  .play-main { --stage: max(360px, calc(100svh - var(--nav-h) - 56px)); }
+  .play-stop { left: 50%; top: calc(var(--stage) - 56px); bottom: auto; }
+  .face { flex: none; width: 100%; height: min(112vw, 90svh); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home .btn, .talk .contact-row > *, .talk textarea, .job, .job .fit, .job-what, .job-more, .slide { transition: none !important; animation: none !important; }
+  .home .btn, .job, .job-title span, .job-what, .job-more, .slide { transition: none !important; animation: none !important; }
 }

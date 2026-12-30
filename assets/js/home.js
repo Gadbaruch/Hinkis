@@ -1,6 +1,7 @@
 // The name as an instrument: fifteen letters, fifteen sounds (see band.js).
-// The letters stretch toward the pointer and otherwise stand still. While the
-// loop runs, whatever you play is snapped to sixteenths and repeats.
+// The letters stretch toward the pointer and otherwise stand still. The
+// first one you play starts the loop; from then on whatever you play is snapped
+// to sixteenths and repeats. The stop button clears it all.
 (function () {
   const root = document.querySelector('.play');
   const stage = document.getElementById('play-stage');
@@ -133,7 +134,7 @@
   }
   const wrap = n => ((n % STEPS) + STEPS) % STEPS;
   function arpTick() {
-    if (!timer || !beatOn || performance.now() - arp.seen > 80) { clearInterval(arp.timer); arp.timer = 0; arp.due = []; return; }
+    if (!timer || performance.now() - arp.seen > 80) { clearInterval(arp.timer); arp.timer = 0; arp.due = []; return; }
     const now = ctx.currentTime;
     while (true) {
       let k = Math.floor((Math.max(now, arp.next - STEP * 0.5) - nextTime) / STEP) - 1, s, t;
@@ -147,7 +148,7 @@
     // Called every frame with the note under the pointer. Returns how many notes
     // have sounded since the last call, or null while there is no beat.
     run(hz) {
-      if (!timer || !beatOn || ctx.state !== 'running') return null;
+      if (!timer || ctx.state !== 'running') return null;
       arp.hz = hz; arp.seen = performance.now();
       if (!arp.timer) { arp.next = ctx.currentTime; arp.due = []; arp.timer = setInterval(arpTick, 20); arpTick(); }
       let n = 0;
@@ -162,10 +163,10 @@
   const KEEP = 28;
   const beat = Array.from({ length: STEPS }, () => []);
   TUNE.forEach(([i, steps]) => steps.forEach(s => beat[s].push(i)));
-  let mine = [], beatOn = true, cues = [], timer = 0, step = 0, nextTime = 0;
+  let mine = [], cues = [], timer = 0, step = 0, nextTime = 0;
   function tick() {
     while (nextTime < ctx.currentTime + 0.12) {
-      const now = new Set(beatOn ? beat[step] : []);
+      const now = new Set(beat[step]);
       // A hit already sounded live when it was played, so it waits one round.
       mine.forEach(m => { if (m.s === step && m.from < nextTime) now.add(m.i); });
       for (const i of now) {
@@ -177,40 +178,45 @@
       nextTime += STEP;
     }
   }
-  const toggle = document.getElementById('play-toggle');
-  const clear = document.getElementById('play-clear');
-  const beatBtn = document.getElementById('play-beat');
-  function start() {
-    audio(); mine = []; cues = [];
-    step = 0; nextTime = ctx.currentTime + 0.08;
-    timer = setInterval(tick, 30);
-    toggle.textContent = 'Stop'; toggle.setAttribute('aria-pressed', 'true'); beatBtn.hidden = false;
+  const stopBtn = document.getElementById('play-stop');
+  // Starts on the letter just played. A finger may only be starting to scroll,
+  // so touch waits for its release (`pend`): by then the letter has sounded and
+  // the loop joins in from where it would have been.
+  let pend = null;
+  function begin(i, since) {
+    const now = ctx.currentTime;
+    pend = null; cues = []; step = 0;
+    nextTime = since ?? now + 0.005;
+    mine = [{ s: 0, i, from: since === undefined ? 0 : since + STEP }];
+    while (nextTime < now) { step = (step + 1) % STEPS; nextTime += STEP; }
+    timer = setInterval(tick, 30); tick();
+    stopBtn.hidden = false;
+    document.dispatchEvent(new CustomEvent('gad:loop'));
   }
   function stop() {
-    clearInterval(timer); timer = 0; cues = [];
-    toggle.textContent = 'Start the loop'; toggle.setAttribute('aria-pressed', 'false');
-    clear.hidden = beatBtn.hidden = true;
+    clearInterval(timer); timer = 0; cues = []; mine = [];
+    stopBtn.hidden = true;
   }
-  toggle.addEventListener('click', () => (timer ? stop() : start()));
-  clear.addEventListener('click', () => { mine = []; clear.hidden = true; });
-  beatBtn.addEventListener('click', () => {
-    beatOn = !beatOn;
-    beatBtn.textContent = beatOn ? 'Beat off' : 'Beat on';
-  });
+  stopBtn.addEventListener('click', stop);
 
   // Live quantize: with the loop running, a played note waits for the next swung
   // sixteenth (about a tenth of a second at most). One up to 15 ms behind the grid sounds at
   // once and still counts as on it. What you hear is exactly what repeats.
   const LATE_OK = 0.015;
-  function play(i, how = 'mouse or touch') {
+  function play(i, how = 'mouse or touch', wait = false) {
     audio();
     document.dispatchEvent(new CustomEvent('gad:play', { detail: how }));   // home-stats.js counts it
     const now = ctx.currentTime;
-    if (!timer) { hit(i, now + 0.005); react(keys[i], 1.5); return; }
+    if (!timer) {
+      if (!wait) return begin(i);
+      hit(i, now + 0.005); react(keys[i], 1.5);
+      pend = { i, t: now + 0.005 };
+      return;
+    }
     let n = Math.floor((now - LATE_OK - nextTime) / STEP) - 1, grid;
     do { n++; grid = nextTime + n * STEP + at(wrap(step + n)); } while (grid < now - LATE_OK);
     const s = wrap(step + n), t = Math.max(grid, now + 0.005);
-    const taken = (beatOn && beat[s].includes(i)) || mine.some(m => m.s === s && m.i === i);
+    const taken = beat[s].includes(i) || mine.some(m => m.s === s && m.i === i);
     if (!taken) {                     // otherwise the loop is already playing it there
       hit(i, t);
       cues.push({ t, i, f: 1.5 });
@@ -218,7 +224,6 @@
       mine.push({ s, i, from: grid + STEP * 2 });
       if (mine.length > KEEP) mine.shift();
     }
-    clear.hidden = !mine.length;
   }
 
   // ── Hands ──────────────────────────────────────────────────
@@ -236,17 +241,19 @@
     if (e.button) return;
     track(e);
     held = keyAt(e);
-    if (held >= 0) play(held);
+    if (held >= 0) play(held, undefined, e.pointerType !== 'mouse');
   });
   stage.addEventListener('pointermove', e => {
     track(e);
     if (held < 0 || !e.buttons) return;
     const i = keyAt(e);
-    if (i >= 0 && i !== held) { held = i; play(i); }
+    if (i >= 0 && i !== held) { held = i; if (pend) begin(pend.i, pend.t); play(i); }
   });
   stage.addEventListener('pointerleave', () => { pointer = null; held = -1; });
   ['pointerup', 'pointercancel'].forEach(n => window.addEventListener(n, e => {
     held = -1;
+    if (pend && n === 'pointerup') { audio(); begin(pend.i, pend.t); }
+    pend = null;
     if (e.pointerType !== 'mouse') pointer = null;
   }));
   // Enter / Space on a focused letter arrives as a click with no pointer.
@@ -258,6 +265,7 @@
   window.addEventListener('keydown', e => {
     if (!visible || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'Escape' && timer) return stop();
     const c = e.key.toLowerCase();
     const hits = keys.filter(k => k.ch.toLowerCase() === c);
     if (!hits.length) return;
@@ -269,9 +277,9 @@
   // ── Go ─────────────────────────────────────────────────────
   new IntersectionObserver(seenList => { const e = seenList[seenList.length - 1];
     visible = e.isIntersecting;
-    if (!visible && timer) stop();
+    if (e.intersectionRatio < 0.2 && timer) stop();
     wake();
-  }).observe(stage);
+  }, { threshold: [0, 0.2] }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (document.hidden && timer) stop(); wake(); });
 
   ready.then(() => {
