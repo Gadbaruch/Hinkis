@@ -1,0 +1,2722 @@
+[
+ {
+  "name": "tr808-kick-08",
+  "file": "oneshots/kick/tr808-kick-08.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "tr808",
+  "cat": "kik"
+ },
+ {
+  "name": "tr808-kick-22",
+  "file": "oneshots/kick/tr808-kick-22.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "tr808",
+  "cat": "kik"
+ },
+ {
+  "name": "cr78-kick-02",
+  "file": "oneshots/kick/cr78-kick-02.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "cr78",
+  "cat": "kik"
+ },
+ {
+  "name": "linn-kick-02",
+  "file": "oneshots/kick/linn-kick-02.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "linn",
+  "cat": "kik"
+ },
+ {
+  "name": "mrk2-kick-01",
+  "file": "oneshots/kick/mrk2-kick-01.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "mrk2",
+  "cat": "kik"
+ },
+ {
+  "name": "tr505-kick-01",
+  "file": "oneshots/kick/tr505-kick-01.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "tr505",
+  "cat": "kik"
+ },
+ {
+  "name": "rx5-kick-04",
+  "file": "oneshots/kick/rx5-kick-04.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "rx5",
+  "cat": "kik"
+ },
+ {
+  "name": "rx5-kick-06",
+  "file": "oneshots/kick/rx5-kick-06.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "rx5",
+  "cat": "kik"
+ },
+ {
+  "name": "rx5-kick-07",
+  "file": "oneshots/kick/rx5-kick-07.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "rx5",
+  "cat": "kik"
+ },
+ {
+  "name": "rx5-kick-08",
+  "file": "oneshots/kick/rx5-kick-08.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "rx5",
+  "cat": "kik"
+ },
+ {
+  "name": "rx5-kick-09",
+  "file": "oneshots/kick/rx5-kick-09.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "rx5",
+  "cat": "kik"
+ },
+ {
+  "name": "rx5-kick-11",
+  "file": "oneshots/kick/rx5-kick-11.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "rx5",
+  "cat": "kik"
+ },
+ {
+  "name": "rx5-kick-14",
+  "file": "oneshots/kick/rx5-kick-14.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "rx5",
+  "cat": "kik"
+ },
+ {
+  "name": "tr8-kick-02",
+  "file": "oneshots/kick/tr8-kick-02.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "tr8",
+  "cat": "kik"
+ },
+ {
+  "name": "tr8-kick-08",
+  "file": "oneshots/kick/tr8-kick-08.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "tr8",
+  "cat": "kik"
+ },
+ {
+  "name": "tr8-kick-12",
+  "file": "oneshots/kick/tr8-kick-12.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "tr8",
+  "cat": "kik"
+ },
+ {
+  "name": "tr8-kick-15",
+  "file": "oneshots/kick/tr8-kick-15.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "tr8",
+  "cat": "kik"
+ },
+ {
+  "name": "dr5-kick-11",
+  "file": "oneshots/kick/dr5-kick-11.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "dr5",
+  "cat": "kik"
+ },
+ {
+  "name": "dr5-kick-21",
+  "file": "oneshots/kick/dr5-kick-21.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "dr5",
+  "cat": "kik"
+ },
+ {
+  "name": "dr5-kick-26",
+  "file": "oneshots/kick/dr5-kick-26.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "dr5",
+  "cat": "kik"
+ },
+ {
+  "name": "dr5-kick-30",
+  "file": "oneshots/kick/dr5-kick-30.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "dr5",
+  "cat": "kik"
+ },
+ {
+  "name": "tr808-snare-03",
+  "file": "oneshots/snare/tr808-snare-03.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr808",
+  "cat": "snr"
+ },
+ {
+  "name": "tr808-snare-16",
+  "file": "oneshots/snare/tr808-snare-16.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr808",
+  "cat": "snr"
+ },
+ {
+  "name": "tr808-snare-17",
+  "file": "oneshots/snare/tr808-snare-17.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr808",
+  "cat": "snr"
+ },
+ {
+  "name": "tr808-snare-18",
+  "file": "oneshots/snare/tr808-snare-18.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr808",
+  "cat": "snr"
+ },
+ {
+  "name": "tr808-snare-21",
+  "file": "oneshots/snare/tr808-snare-21.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr808",
+  "cat": "snr"
+ },
+ {
+  "name": "tr808-snare-22",
+  "file": "oneshots/snare/tr808-snare-22.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr808",
+  "cat": "snr"
+ },
+ {
+  "name": "cr78-snare-01",
+  "file": "oneshots/snare/cr78-snare-01.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "cr78",
+  "cat": "snr"
+ },
+ {
+  "name": "linn-snare-01",
+  "file": "oneshots/snare/linn-snare-01.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "linn",
+  "cat": "snr"
+ },
+ {
+  "name": "linn-snare-02",
+  "file": "oneshots/snare/linn-snare-02.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "linn",
+  "cat": "snr"
+ },
+ {
+  "name": "linn-snare-03",
+  "file": "oneshots/snare/linn-snare-03.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "linn",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-snare-03",
+  "file": "oneshots/snare/rx5-snare-03.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-snare-04",
+  "file": "oneshots/snare/rx5-snare-04.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-snare-10",
+  "file": "oneshots/snare/rx5-snare-10.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-snare-13",
+  "file": "oneshots/snare/rx5-snare-13.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-snare-14",
+  "file": "oneshots/snare/rx5-snare-14.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-snare-15",
+  "file": "oneshots/snare/rx5-snare-15.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-snare-19",
+  "file": "oneshots/snare/rx5-snare-19.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-snare-01",
+  "file": "oneshots/snare/tr8-snare-01.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-snare-03",
+  "file": "oneshots/snare/tr8-snare-03.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-snare-07",
+  "file": "oneshots/snare/tr8-snare-07.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-snare-12",
+  "file": "oneshots/snare/tr8-snare-12.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-snare-14",
+  "file": "oneshots/snare/tr8-snare-14.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-snare-15",
+  "file": "oneshots/snare/tr8-snare-15.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "dr5-snare-01",
+  "file": "oneshots/snare/dr5-snare-01.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "dr5",
+  "cat": "snr"
+ },
+ {
+  "name": "dr5-snare-04",
+  "file": "oneshots/snare/dr5-snare-04.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "dr5",
+  "cat": "snr"
+ },
+ {
+  "name": "dr5-snare-35",
+  "file": "oneshots/snare/dr5-snare-35.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "dr5",
+  "cat": "snr"
+ },
+ {
+  "name": "tr808-clap-01",
+  "file": "oneshots/clap/tr808-clap-01.flac",
+  "kind": "one",
+  "inst": "clap",
+  "style": "tr808",
+  "cat": "snr"
+ },
+ {
+  "name": "linn-clap-01",
+  "file": "oneshots/clap/linn-clap-01.flac",
+  "kind": "one",
+  "inst": "clap",
+  "style": "linn",
+  "cat": "snr"
+ },
+ {
+  "name": "tr505-clap-01",
+  "file": "oneshots/clap/tr505-clap-01.flac",
+  "kind": "one",
+  "inst": "clap",
+  "style": "tr505",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-clap-01",
+  "file": "oneshots/clap/tr8-clap-01.flac",
+  "kind": "one",
+  "inst": "clap",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-clap-07",
+  "file": "oneshots/clap/tr8-clap-07.flac",
+  "kind": "one",
+  "inst": "clap",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "tr808-rim-01",
+  "file": "oneshots/rim/tr808-rim-01.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "tr808",
+  "cat": "snr"
+ },
+ {
+  "name": "cr78-rim-01",
+  "file": "oneshots/rim/cr78-rim-01.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "cr78",
+  "cat": "snr"
+ },
+ {
+  "name": "linn-rim-01",
+  "file": "oneshots/rim/linn-rim-01.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "linn",
+  "cat": "snr"
+ },
+ {
+  "name": "linn-rim-02",
+  "file": "oneshots/rim/linn-rim-02.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "linn",
+  "cat": "snr"
+ },
+ {
+  "name": "linn-rim-03",
+  "file": "oneshots/rim/linn-rim-03.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "linn",
+  "cat": "snr"
+ },
+ {
+  "name": "tr505-rim-01",
+  "file": "oneshots/rim/tr505-rim-01.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "tr505",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-rim-01",
+  "file": "oneshots/rim/rx5-rim-01.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "rx5-rim-03",
+  "file": "oneshots/rim/rx5-rim-03.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "rx5",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-rim-01",
+  "file": "oneshots/rim/tr8-rim-01.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "tr8-rim-02",
+  "file": "oneshots/rim/tr8-rim-02.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "tr8",
+  "cat": "snr"
+ },
+ {
+  "name": "dr5-rim-05",
+  "file": "oneshots/rim/dr5-rim-05.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "dr5",
+  "cat": "snr"
+ },
+ {
+  "name": "tr808-hat-closed-01",
+  "file": "oneshots/hat-closed/tr808-hat-closed-01.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "tr808",
+  "cat": "hh"
+ },
+ {
+  "name": "cr78-hat-closed-01",
+  "file": "oneshots/hat-closed/cr78-hat-closed-01.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "cr78",
+  "cat": "hh"
+ },
+ {
+  "name": "cr78-hat-closed-02",
+  "file": "oneshots/hat-closed/cr78-hat-closed-02.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "cr78",
+  "cat": "hh"
+ },
+ {
+  "name": "cr78-hat-closed-03",
+  "file": "oneshots/hat-closed/cr78-hat-closed-03.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "cr78",
+  "cat": "hh"
+ },
+ {
+  "name": "linn-hat-closed-01",
+  "file": "oneshots/hat-closed/linn-hat-closed-01.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "linn",
+  "cat": "hh"
+ },
+ {
+  "name": "linn-hat-closed-02",
+  "file": "oneshots/hat-closed/linn-hat-closed-02.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "linn",
+  "cat": "hh"
+ },
+ {
+  "name": "linn-hat-closed-03",
+  "file": "oneshots/hat-closed/linn-hat-closed-03.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "linn",
+  "cat": "hh"
+ },
+ {
+  "name": "linn-hat-closed-04",
+  "file": "oneshots/hat-closed/linn-hat-closed-04.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "linn",
+  "cat": "hh"
+ },
+ {
+  "name": "linn-hat-closed-05",
+  "file": "oneshots/hat-closed/linn-hat-closed-05.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "linn",
+  "cat": "hh"
+ },
+ {
+  "name": "mrk2-hat-closed-01",
+  "file": "oneshots/hat-closed/mrk2-hat-closed-01.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "mrk2",
+  "cat": "hh"
+ },
+ {
+  "name": "rx5-hat-closed-02",
+  "file": "oneshots/hat-closed/rx5-hat-closed-02.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "rx5",
+  "cat": "hh"
+ },
+ {
+  "name": "tr8-hat-closed-06",
+  "file": "oneshots/hat-closed/tr8-hat-closed-06.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "tr8",
+  "cat": "hh"
+ },
+ {
+  "name": "tr8-hat-closed-07",
+  "file": "oneshots/hat-closed/tr8-hat-closed-07.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "tr8",
+  "cat": "hh"
+ },
+ {
+  "name": "tr808-hat-open-01",
+  "file": "oneshots/hat-open/tr808-hat-open-01.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "tr808",
+  "cat": "hh"
+ },
+ {
+  "name": "tr808-hat-open-02",
+  "file": "oneshots/hat-open/tr808-hat-open-02.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "tr808",
+  "cat": "hh"
+ },
+ {
+  "name": "tr808-hat-open-03",
+  "file": "oneshots/hat-open/tr808-hat-open-03.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "tr808",
+  "cat": "hh"
+ },
+ {
+  "name": "linn-hat-open-01",
+  "file": "oneshots/hat-open/linn-hat-open-01.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "linn",
+  "cat": "hh"
+ },
+ {
+  "name": "mrk2-hat-open-01",
+  "file": "oneshots/hat-open/mrk2-hat-open-01.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "mrk2",
+  "cat": "hh"
+ },
+ {
+  "name": "tr505-hat-open-01",
+  "file": "oneshots/hat-open/tr505-hat-open-01.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "tr505",
+  "cat": "hh"
+ },
+ {
+  "name": "rx5-hat-open-01",
+  "file": "oneshots/hat-open/rx5-hat-open-01.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "rx5",
+  "cat": "hh"
+ },
+ {
+  "name": "rx5-hat-open-02",
+  "file": "oneshots/hat-open/rx5-hat-open-02.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "rx5",
+  "cat": "hh"
+ },
+ {
+  "name": "tr8-hat-open-01",
+  "file": "oneshots/hat-open/tr8-hat-open-01.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "tr8",
+  "cat": "hh"
+ },
+ {
+  "name": "tr8-hat-open-04",
+  "file": "oneshots/hat-open/tr8-hat-open-04.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "tr8",
+  "cat": "hh"
+ },
+ {
+  "name": "tr8-hat-open-07",
+  "file": "oneshots/hat-open/tr8-hat-open-07.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "tr8",
+  "cat": "hh"
+ },
+ {
+  "name": "tr8-hat-open-09",
+  "file": "oneshots/hat-open/tr8-hat-open-09.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "tr8",
+  "cat": "hh"
+ },
+ {
+  "name": "tr808-cymbal-12",
+  "file": "oneshots/cymbal/tr808-cymbal-12.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "tr808",
+  "cat": "cymb"
+ },
+ {
+  "name": "cr78-cymbal-01",
+  "file": "oneshots/cymbal/cr78-cymbal-01.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "cr78",
+  "cat": "cymb"
+ },
+ {
+  "name": "linn-cymbal-01",
+  "file": "oneshots/cymbal/linn-cymbal-01.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "linn",
+  "cat": "cymb"
+ },
+ {
+  "name": "mrk2-cymbal-01",
+  "file": "oneshots/cymbal/mrk2-cymbal-01.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "mrk2",
+  "cat": "cymb"
+ },
+ {
+  "name": "mrk2-cymbal-02",
+  "file": "oneshots/cymbal/mrk2-cymbal-02.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "mrk2",
+  "cat": "cymb"
+ },
+ {
+  "name": "tr505-cymbal-01",
+  "file": "oneshots/cymbal/tr505-cymbal-01.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "tr505",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-cymbal-01",
+  "file": "oneshots/cymbal/rx5-cymbal-01.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-cymbal-02",
+  "file": "oneshots/cymbal/rx5-cymbal-02.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-cymbal-03",
+  "file": "oneshots/cymbal/rx5-cymbal-03.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-cymbal-04",
+  "file": "oneshots/cymbal/rx5-cymbal-04.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-cymbal-05",
+  "file": "oneshots/cymbal/rx5-cymbal-05.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-cymbal-06",
+  "file": "oneshots/cymbal/rx5-cymbal-06.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "tr8-cymbal-04",
+  "file": "oneshots/cymbal/tr8-cymbal-04.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "tr8",
+  "cat": "cymb"
+ },
+ {
+  "name": "dr5-cymbal-01",
+  "file": "oneshots/cymbal/dr5-cymbal-01.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "dr5",
+  "cat": "cymb"
+ },
+ {
+  "name": "linn-ride-01",
+  "file": "oneshots/ride/linn-ride-01.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "linn",
+  "cat": "cymb"
+ },
+ {
+  "name": "tr505-ride-01",
+  "file": "oneshots/ride/tr505-ride-01.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "tr505",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-ride-01",
+  "file": "oneshots/ride/rx5-ride-01.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-ride-02",
+  "file": "oneshots/ride/rx5-ride-02.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "rx5-ride-03",
+  "file": "oneshots/ride/rx5-ride-03.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "rx5",
+  "cat": "cymb"
+ },
+ {
+  "name": "tr8-ride-04",
+  "file": "oneshots/ride/tr8-ride-04.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "tr8",
+  "cat": "cymb"
+ },
+ {
+  "name": "tr808-tom-02",
+  "file": "oneshots/tom/tr808-tom-02.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr808",
+  "cat": "tom"
+ },
+ {
+  "name": "tr808-tom-09",
+  "file": "oneshots/tom/tr808-tom-09.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr808",
+  "cat": "tom"
+ },
+ {
+  "name": "linn-tom-01",
+  "file": "oneshots/tom/linn-tom-01.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "linn",
+  "cat": "tom"
+ },
+ {
+  "name": "linn-tom-02",
+  "file": "oneshots/tom/linn-tom-02.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "linn",
+  "cat": "tom"
+ },
+ {
+  "name": "linn-tom-03",
+  "file": "oneshots/tom/linn-tom-03.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "linn",
+  "cat": "tom"
+ },
+ {
+  "name": "linn-tom-04",
+  "file": "oneshots/tom/linn-tom-04.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "linn",
+  "cat": "tom"
+ },
+ {
+  "name": "tr505-tom-01",
+  "file": "oneshots/tom/tr505-tom-01.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr505",
+  "cat": "tom"
+ },
+ {
+  "name": "tr505-tom-02",
+  "file": "oneshots/tom/tr505-tom-02.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr505",
+  "cat": "tom"
+ },
+ {
+  "name": "tr505-tom-03",
+  "file": "oneshots/tom/tr505-tom-03.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr505",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-02",
+  "file": "oneshots/tom/rx5-tom-02.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-03",
+  "file": "oneshots/tom/rx5-tom-03.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-04",
+  "file": "oneshots/tom/rx5-tom-04.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-05",
+  "file": "oneshots/tom/rx5-tom-05.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-06",
+  "file": "oneshots/tom/rx5-tom-06.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-07",
+  "file": "oneshots/tom/rx5-tom-07.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-10",
+  "file": "oneshots/tom/rx5-tom-10.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-11",
+  "file": "oneshots/tom/rx5-tom-11.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-12",
+  "file": "oneshots/tom/rx5-tom-12.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-14",
+  "file": "oneshots/tom/rx5-tom-14.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-15",
+  "file": "oneshots/tom/rx5-tom-15.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-16",
+  "file": "oneshots/tom/rx5-tom-16.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-18",
+  "file": "oneshots/tom/rx5-tom-18.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-19",
+  "file": "oneshots/tom/rx5-tom-19.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "rx5-tom-20",
+  "file": "oneshots/tom/rx5-tom-20.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "rx5",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-01",
+  "file": "oneshots/tom/tr8-tom-01.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-02",
+  "file": "oneshots/tom/tr8-tom-02.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-07",
+  "file": "oneshots/tom/tr8-tom-07.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-08",
+  "file": "oneshots/tom/tr8-tom-08.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-09",
+  "file": "oneshots/tom/tr8-tom-09.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-11",
+  "file": "oneshots/tom/tr8-tom-11.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-16",
+  "file": "oneshots/tom/tr8-tom-16.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-20",
+  "file": "oneshots/tom/tr8-tom-20.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "tr8-tom-21",
+  "file": "oneshots/tom/tr8-tom-21.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "tr8",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-perc-15",
+  "file": "oneshots/tom/dr5-perc-15.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-perc-16",
+  "file": "oneshots/tom/dr5-perc-16.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-rim-06",
+  "file": "oneshots/tom/dr5-rim-06.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-rim-07",
+  "file": "oneshots/tom/dr5-rim-07.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-rim-08",
+  "file": "oneshots/tom/dr5-rim-08.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-rim-09",
+  "file": "oneshots/tom/dr5-rim-09.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-tom-03",
+  "file": "oneshots/tom/dr5-tom-03.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-tom-04",
+  "file": "oneshots/tom/dr5-tom-04.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-tom-05",
+  "file": "oneshots/tom/dr5-tom-05.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-tom-09",
+  "file": "oneshots/tom/dr5-tom-09.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-tom-13",
+  "file": "oneshots/tom/dr5-tom-13.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-tom-19",
+  "file": "oneshots/tom/dr5-tom-19.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-tom-20",
+  "file": "oneshots/tom/dr5-tom-20.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "dr5-tom-21",
+  "file": "oneshots/tom/dr5-tom-21.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "dr5",
+  "cat": "tom"
+ },
+ {
+  "name": "tr808-conga-02",
+  "file": "oneshots/conga/tr808-conga-02.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr808",
+  "cat": "perc"
+ },
+ {
+  "name": "tr808-conga-10",
+  "file": "oneshots/conga/tr808-conga-10.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr808",
+  "cat": "perc"
+ },
+ {
+  "name": "cr78-conga-01",
+  "file": "oneshots/conga/cr78-conga-01.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "cr78",
+  "cat": "perc"
+ },
+ {
+  "name": "linn-conga-04",
+  "file": "oneshots/conga/linn-conga-04.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "linn",
+  "cat": "perc"
+ },
+ {
+  "name": "linn-conga-05",
+  "file": "oneshots/conga/linn-conga-05.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "linn",
+  "cat": "perc"
+ },
+ {
+  "name": "tr505-conga-01",
+  "file": "oneshots/conga/tr505-conga-01.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr505",
+  "cat": "perc"
+ },
+ {
+  "name": "tr505-conga-02",
+  "file": "oneshots/conga/tr505-conga-02.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr505",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-conga-01",
+  "file": "oneshots/conga/rx5-conga-01.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-conga-03",
+  "file": "oneshots/conga/rx5-conga-03.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-conga-01",
+  "file": "oneshots/conga/tr8-conga-01.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-conga-03",
+  "file": "oneshots/conga/tr8-conga-03.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-conga-04",
+  "file": "oneshots/conga/tr8-conga-04.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-conga-05",
+  "file": "oneshots/conga/tr8-conga-05.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-conga-06",
+  "file": "oneshots/conga/tr8-conga-06.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-conga-04",
+  "file": "oneshots/conga/dr5-conga-04.flac",
+  "kind": "one",
+  "inst": "conga",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "cr78-bongo-01",
+  "file": "oneshots/bongo/cr78-bongo-01.flac",
+  "kind": "one",
+  "inst": "bongo",
+  "style": "cr78",
+  "cat": "perc"
+ },
+ {
+  "name": "cr78-bongo-02",
+  "file": "oneshots/bongo/cr78-bongo-02.flac",
+  "kind": "one",
+  "inst": "bongo",
+  "style": "cr78",
+  "cat": "perc"
+ },
+ {
+  "name": "mrk2-bongo-01",
+  "file": "oneshots/bongo/mrk2-bongo-01.flac",
+  "kind": "one",
+  "inst": "bongo",
+  "style": "mrk2",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-bongo-01",
+  "file": "oneshots/bongo/rx5-bongo-01.flac",
+  "kind": "one",
+  "inst": "bongo",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-bongo-02",
+  "file": "oneshots/bongo/rx5-bongo-02.flac",
+  "kind": "one",
+  "inst": "bongo",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "tr808-cowbell-01",
+  "file": "oneshots/cowbell/tr808-cowbell-01.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "tr808",
+  "cat": "perc"
+ },
+ {
+  "name": "cr78-cowbell-01",
+  "file": "oneshots/cowbell/cr78-cowbell-01.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "cr78",
+  "cat": "perc"
+ },
+ {
+  "name": "linn-cowbell-01",
+  "file": "oneshots/cowbell/linn-cowbell-01.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "linn",
+  "cat": "perc"
+ },
+ {
+  "name": "tr505-cowbell-01",
+  "file": "oneshots/cowbell/tr505-cowbell-01.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "tr505",
+  "cat": "perc"
+ },
+ {
+  "name": "tr505-cowbell-02",
+  "file": "oneshots/cowbell/tr505-cowbell-02.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "tr505",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-cowbell-01",
+  "file": "oneshots/cowbell/rx5-cowbell-01.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-cowbell-02",
+  "file": "oneshots/cowbell/rx5-cowbell-02.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-cowbell-02",
+  "file": "oneshots/cowbell/tr8-cowbell-02.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-cowbell-01",
+  "file": "oneshots/cowbell/dr5-cowbell-01.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-cowbell-02",
+  "file": "oneshots/cowbell/dr5-cowbell-02.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-cowbell-03",
+  "file": "oneshots/cowbell/dr5-cowbell-03.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-cowbell-04",
+  "file": "oneshots/cowbell/dr5-cowbell-04.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "trap-clap-01",
+  "file": "oneshots/cowbell/trap-clap-01.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "trap",
+  "cat": "perc"
+ },
+ {
+  "name": "tr808-clave-01",
+  "file": "oneshots/clave/tr808-clave-01.flac",
+  "kind": "one",
+  "inst": "clave",
+  "style": "tr808",
+  "cat": "wood"
+ },
+ {
+  "name": "mrk2-clave-01",
+  "file": "oneshots/clave/mrk2-clave-01.flac",
+  "kind": "one",
+  "inst": "clave",
+  "style": "mrk2",
+  "cat": "wood"
+ },
+ {
+  "name": "tr8-clave-02",
+  "file": "oneshots/clave/tr8-clave-02.flac",
+  "kind": "one",
+  "inst": "clave",
+  "style": "tr8",
+  "cat": "wood"
+ },
+ {
+  "name": "cr78-wood-01",
+  "file": "oneshots/wood/cr78-wood-01.flac",
+  "kind": "one",
+  "inst": "wood",
+  "style": "cr78",
+  "cat": "wood"
+ },
+ {
+  "name": "mrk2-wood-01",
+  "file": "oneshots/wood/mrk2-wood-01.flac",
+  "kind": "one",
+  "inst": "wood",
+  "style": "mrk2",
+  "cat": "wood"
+ },
+ {
+  "name": "dr5-wood-03",
+  "file": "oneshots/wood/dr5-wood-03.flac",
+  "kind": "one",
+  "inst": "wood",
+  "style": "dr5",
+  "cat": "wood"
+ },
+ {
+  "name": "tr808-shaker-01",
+  "file": "oneshots/shaker/tr808-shaker-01.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "tr808",
+  "cat": "perc"
+ },
+ {
+  "name": "cr78-shaker-01",
+  "file": "oneshots/shaker/cr78-shaker-01.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "cr78",
+  "cat": "perc"
+ },
+ {
+  "name": "linn-shaker-01",
+  "file": "oneshots/shaker/linn-shaker-01.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "linn",
+  "cat": "perc"
+ },
+ {
+  "name": "linn-shaker-02",
+  "file": "oneshots/shaker/linn-shaker-02.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "linn",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-shaker-01",
+  "file": "oneshots/shaker/rx5-shaker-01.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-shaker-01",
+  "file": "oneshots/shaker/tr8-shaker-01.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-shaker-02",
+  "file": "oneshots/shaker/tr8-shaker-02.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-shaker-01",
+  "file": "oneshots/shaker/dr5-shaker-01.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-shaker-05",
+  "file": "oneshots/shaker/dr5-shaker-05.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-shaker-06",
+  "file": "oneshots/shaker/dr5-shaker-06.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "tr505-timbale-01",
+  "file": "oneshots/timbale/tr505-timbale-01.flac",
+  "kind": "one",
+  "inst": "timbale",
+  "style": "tr505",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-timbale-01",
+  "file": "oneshots/timbale/rx5-timbale-01.flac",
+  "kind": "one",
+  "inst": "timbale",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-timbale-02",
+  "file": "oneshots/timbale/rx5-timbale-02.flac",
+  "kind": "one",
+  "inst": "timbale",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-timbale-01",
+  "file": "oneshots/timbale/dr5-timbale-01.flac",
+  "kind": "one",
+  "inst": "timbale",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-04",
+  "file": "oneshots/perc/rx5-perc-04.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-05",
+  "file": "oneshots/perc/rx5-perc-05.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-06",
+  "file": "oneshots/perc/rx5-perc-06.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-08",
+  "file": "oneshots/perc/rx5-perc-08.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-09",
+  "file": "oneshots/perc/rx5-perc-09.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-10",
+  "file": "oneshots/perc/rx5-perc-10.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-11",
+  "file": "oneshots/perc/rx5-perc-11.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-13",
+  "file": "oneshots/perc/rx5-perc-13.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-14",
+  "file": "oneshots/perc/rx5-perc-14.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-15",
+  "file": "oneshots/perc/rx5-perc-15.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-16",
+  "file": "oneshots/perc/rx5-perc-16.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-17",
+  "file": "oneshots/perc/rx5-perc-17.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-18",
+  "file": "oneshots/perc/rx5-perc-18.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-19",
+  "file": "oneshots/perc/rx5-perc-19.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-20",
+  "file": "oneshots/perc/rx5-perc-20.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-21",
+  "file": "oneshots/perc/rx5-perc-21.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-22",
+  "file": "oneshots/perc/rx5-perc-22.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-24",
+  "file": "oneshots/perc/rx5-perc-24.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "rx5-perc-25",
+  "file": "oneshots/perc/rx5-perc-25.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "rx5",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-perc-04",
+  "file": "oneshots/perc/tr8-perc-04.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-perc-05",
+  "file": "oneshots/perc/tr8-perc-05.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-perc-06",
+  "file": "oneshots/perc/tr8-perc-06.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "tr8-perc-08",
+  "file": "oneshots/perc/tr8-perc-08.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "tr8",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-perc-05",
+  "file": "oneshots/perc/dr5-perc-05.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-perc-07",
+  "file": "oneshots/perc/dr5-perc-07.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-perc-10",
+  "file": "oneshots/perc/dr5-perc-10.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-perc-11",
+  "file": "oneshots/perc/dr5-perc-11.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-perc-12",
+  "file": "oneshots/perc/dr5-perc-12.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-perc-13",
+  "file": "oneshots/perc/dr5-perc-13.flac",
+  "kind": "one",
+  "inst": "perc",
+  "style": "dr5",
+  "cat": "perc"
+ },
+ {
+  "name": "dr5-fx-01",
+  "file": "oneshots/fx/dr5-fx-01.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-02",
+  "file": "oneshots/fx/dr5-fx-02.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-03",
+  "file": "oneshots/fx/dr5-fx-03.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-04",
+  "file": "oneshots/fx/dr5-fx-04.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-05",
+  "file": "oneshots/fx/dr5-fx-05.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-06",
+  "file": "oneshots/fx/dr5-fx-06.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-07",
+  "file": "oneshots/fx/dr5-fx-07.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-08",
+  "file": "oneshots/fx/dr5-fx-08.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-09",
+  "file": "oneshots/fx/dr5-fx-09.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-10",
+  "file": "oneshots/fx/dr5-fx-10.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-12",
+  "file": "oneshots/fx/dr5-fx-12.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-13",
+  "file": "oneshots/fx/dr5-fx-13.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "dr5-fx-14",
+  "file": "oneshots/fx/dr5-fx-14.flac",
+  "kind": "one",
+  "inst": "fx",
+  "style": "dr5",
+  "cat": "zap"
+ },
+ {
+  "name": "jazz-kick",
+  "file": "oneshots/acoustic/jazz/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-jazz",
+  "cat": "kik"
+ },
+ {
+  "name": "jazz-snare",
+  "file": "oneshots/acoustic/jazz/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-jazz",
+  "cat": "snr"
+ },
+ {
+  "name": "jazz-rim",
+  "file": "oneshots/acoustic/jazz/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-jazz",
+  "cat": "snr"
+ },
+ {
+  "name": "jazz-hat-closed",
+  "file": "oneshots/acoustic/jazz/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-jazz",
+  "cat": "hh"
+ },
+ {
+  "name": "jazz-hat-open",
+  "file": "oneshots/acoustic/jazz/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-jazz",
+  "cat": "hh"
+ },
+ {
+  "name": "jazz-cymbal",
+  "file": "oneshots/acoustic/jazz/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-jazz",
+  "cat": "cymb"
+ },
+ {
+  "name": "jazz-tom",
+  "file": "oneshots/acoustic/jazz/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-jazz",
+  "cat": "tom"
+ },
+ {
+  "name": "jazz-cowbell",
+  "file": "oneshots/acoustic/jazz/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-jazz",
+  "cat": "perc"
+ },
+ {
+  "name": "jazz-shaker",
+  "file": "oneshots/acoustic/jazz/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-jazz",
+  "cat": "perc"
+ },
+ {
+  "name": "rock-kick",
+  "file": "oneshots/acoustic/rock/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-rock",
+  "cat": "kik"
+ },
+ {
+  "name": "rock-snare",
+  "file": "oneshots/acoustic/rock/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-rock",
+  "cat": "snr"
+ },
+ {
+  "name": "rock-rim",
+  "file": "oneshots/acoustic/rock/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-rock",
+  "cat": "snr"
+ },
+ {
+  "name": "rock-hat-closed",
+  "file": "oneshots/acoustic/rock/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-rock",
+  "cat": "hh"
+ },
+ {
+  "name": "rock-hat-open",
+  "file": "oneshots/acoustic/rock/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-rock",
+  "cat": "hh"
+ },
+ {
+  "name": "rock-cymbal",
+  "file": "oneshots/acoustic/rock/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-rock",
+  "cat": "cymb"
+ },
+ {
+  "name": "rock-tom",
+  "file": "oneshots/acoustic/rock/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-rock",
+  "cat": "tom"
+ },
+ {
+  "name": "rock-cowbell",
+  "file": "oneshots/acoustic/rock/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-rock",
+  "cat": "perc"
+ },
+ {
+  "name": "rock-shaker",
+  "file": "oneshots/acoustic/rock/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-rock",
+  "cat": "perc"
+ },
+ {
+  "name": "funk-kick",
+  "file": "oneshots/acoustic/funk/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-funk",
+  "cat": "kik"
+ },
+ {
+  "name": "funk-snare",
+  "file": "oneshots/acoustic/funk/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-funk",
+  "cat": "snr"
+ },
+ {
+  "name": "funk-rim",
+  "file": "oneshots/acoustic/funk/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-funk",
+  "cat": "snr"
+ },
+ {
+  "name": "funk-hat-closed",
+  "file": "oneshots/acoustic/funk/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-funk",
+  "cat": "hh"
+ },
+ {
+  "name": "funk-hat-open",
+  "file": "oneshots/acoustic/funk/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-funk",
+  "cat": "hh"
+ },
+ {
+  "name": "funk-cymbal",
+  "file": "oneshots/acoustic/funk/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-funk",
+  "cat": "cymb"
+ },
+ {
+  "name": "funk-tom",
+  "file": "oneshots/acoustic/funk/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-funk",
+  "cat": "tom"
+ },
+ {
+  "name": "funk-cowbell",
+  "file": "oneshots/acoustic/funk/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-funk",
+  "cat": "perc"
+ },
+ {
+  "name": "funk-shaker",
+  "file": "oneshots/acoustic/funk/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-funk",
+  "cat": "perc"
+ },
+ {
+  "name": "vint-kick",
+  "file": "oneshots/acoustic/vint/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-vint",
+  "cat": "kik"
+ },
+ {
+  "name": "vint-snare",
+  "file": "oneshots/acoustic/vint/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-vint",
+  "cat": "snr"
+ },
+ {
+  "name": "vint-rim",
+  "file": "oneshots/acoustic/vint/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-vint",
+  "cat": "snr"
+ },
+ {
+  "name": "vint-hat-closed",
+  "file": "oneshots/acoustic/vint/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-vint",
+  "cat": "hh"
+ },
+ {
+  "name": "vint-hat-open",
+  "file": "oneshots/acoustic/vint/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-vint",
+  "cat": "hh"
+ },
+ {
+  "name": "vint-cymbal",
+  "file": "oneshots/acoustic/vint/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-vint",
+  "cat": "cymb"
+ },
+ {
+  "name": "vint-tom",
+  "file": "oneshots/acoustic/vint/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-vint",
+  "cat": "tom"
+ },
+ {
+  "name": "vint-cowbell",
+  "file": "oneshots/acoustic/vint/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-vint",
+  "cat": "perc"
+ },
+ {
+  "name": "vint-shaker",
+  "file": "oneshots/acoustic/vint/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-vint",
+  "cat": "perc"
+ },
+ {
+  "name": "latn-kick",
+  "file": "oneshots/acoustic/latn/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-latn",
+  "cat": "kik"
+ },
+ {
+  "name": "latn-snare",
+  "file": "oneshots/acoustic/latn/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-latn",
+  "cat": "snr"
+ },
+ {
+  "name": "latn-rim",
+  "file": "oneshots/acoustic/latn/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-latn",
+  "cat": "snr"
+ },
+ {
+  "name": "latn-hat-closed",
+  "file": "oneshots/acoustic/latn/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-latn",
+  "cat": "hh"
+ },
+ {
+  "name": "latn-hat-open",
+  "file": "oneshots/acoustic/latn/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-latn",
+  "cat": "hh"
+ },
+ {
+  "name": "latn-cymbal",
+  "file": "oneshots/acoustic/latn/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-latn",
+  "cat": "cymb"
+ },
+ {
+  "name": "latn-tom",
+  "file": "oneshots/acoustic/latn/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-latn",
+  "cat": "tom"
+ },
+ {
+  "name": "latn-cowbell",
+  "file": "oneshots/acoustic/latn/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-latn",
+  "cat": "perc"
+ },
+ {
+  "name": "latn-shaker",
+  "file": "oneshots/acoustic/latn/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-latn",
+  "cat": "perc"
+ },
+ {
+  "name": "orch-kick",
+  "file": "oneshots/acoustic/orch/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-orch",
+  "cat": "kik"
+ },
+ {
+  "name": "orch-snare",
+  "file": "oneshots/acoustic/orch/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-orch",
+  "cat": "snr"
+ },
+ {
+  "name": "orch-rim",
+  "file": "oneshots/acoustic/orch/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-orch",
+  "cat": "snr"
+ },
+ {
+  "name": "orch-hat-closed",
+  "file": "oneshots/acoustic/orch/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-orch",
+  "cat": "hh"
+ },
+ {
+  "name": "orch-hat-open",
+  "file": "oneshots/acoustic/orch/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-orch",
+  "cat": "hh"
+ },
+ {
+  "name": "orch-cymbal",
+  "file": "oneshots/acoustic/orch/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-orch",
+  "cat": "cymb"
+ },
+ {
+  "name": "orch-tom",
+  "file": "oneshots/acoustic/orch/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-orch",
+  "cat": "tom"
+ },
+ {
+  "name": "orch-cowbell",
+  "file": "oneshots/acoustic/orch/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-orch",
+  "cat": "perc"
+ },
+ {
+  "name": "orch-shaker",
+  "file": "oneshots/acoustic/orch/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-orch",
+  "cat": "perc"
+ },
+ {
+  "name": "brsh-kick",
+  "file": "oneshots/acoustic/brsh/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-brsh",
+  "cat": "kik"
+ },
+ {
+  "name": "brsh-snare",
+  "file": "oneshots/acoustic/brsh/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-brsh",
+  "cat": "snr"
+ },
+ {
+  "name": "brsh-rim",
+  "file": "oneshots/acoustic/brsh/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-brsh",
+  "cat": "snr"
+ },
+ {
+  "name": "brsh-hat-closed",
+  "file": "oneshots/acoustic/brsh/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-brsh",
+  "cat": "hh"
+ },
+ {
+  "name": "brsh-hat-open",
+  "file": "oneshots/acoustic/brsh/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-brsh",
+  "cat": "hh"
+ },
+ {
+  "name": "brsh-cymbal",
+  "file": "oneshots/acoustic/brsh/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-brsh",
+  "cat": "cymb"
+ },
+ {
+  "name": "brsh-tom",
+  "file": "oneshots/acoustic/brsh/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-brsh",
+  "cat": "tom"
+ },
+ {
+  "name": "brsh-cowbell",
+  "file": "oneshots/acoustic/brsh/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-brsh",
+  "cat": "perc"
+ },
+ {
+  "name": "brsh-shaker",
+  "file": "oneshots/acoustic/brsh/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-brsh",
+  "cat": "perc"
+ },
+ {
+  "name": "dry-kick",
+  "file": "oneshots/acoustic/dry/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-dry",
+  "cat": "kik"
+ },
+ {
+  "name": "dry-snare",
+  "file": "oneshots/acoustic/dry/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-dry",
+  "cat": "snr"
+ },
+ {
+  "name": "dry-rim",
+  "file": "oneshots/acoustic/dry/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-dry",
+  "cat": "snr"
+ },
+ {
+  "name": "dry-hat-closed",
+  "file": "oneshots/acoustic/dry/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-dry",
+  "cat": "hh"
+ },
+ {
+  "name": "dry-hat-open",
+  "file": "oneshots/acoustic/dry/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-dry",
+  "cat": "hh"
+ },
+ {
+  "name": "dry-cymbal",
+  "file": "oneshots/acoustic/dry/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-dry",
+  "cat": "cymb"
+ },
+ {
+  "name": "dry-tom",
+  "file": "oneshots/acoustic/dry/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-dry",
+  "cat": "tom"
+ },
+ {
+  "name": "dry-cowbell",
+  "file": "oneshots/acoustic/dry/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-dry",
+  "cat": "perc"
+ },
+ {
+  "name": "dry-shaker",
+  "file": "oneshots/acoustic/dry/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-dry",
+  "cat": "perc"
+ },
+ {
+  "name": "big-kick",
+  "file": "oneshots/acoustic/big/kick.flac",
+  "kind": "one",
+  "inst": "kick",
+  "style": "ac-big",
+  "cat": "kik"
+ },
+ {
+  "name": "big-snare",
+  "file": "oneshots/acoustic/big/snare.flac",
+  "kind": "one",
+  "inst": "snare",
+  "style": "ac-big",
+  "cat": "snr"
+ },
+ {
+  "name": "big-rim",
+  "file": "oneshots/acoustic/big/rim.flac",
+  "kind": "one",
+  "inst": "rim",
+  "style": "ac-big",
+  "cat": "snr"
+ },
+ {
+  "name": "big-hat-closed",
+  "file": "oneshots/acoustic/big/hat-closed.flac",
+  "kind": "one",
+  "inst": "hat-closed",
+  "style": "ac-big",
+  "cat": "hh"
+ },
+ {
+  "name": "big-hat-open",
+  "file": "oneshots/acoustic/big/hat-open.flac",
+  "kind": "one",
+  "inst": "hat-open",
+  "style": "ac-big",
+  "cat": "hh"
+ },
+ {
+  "name": "big-cymbal",
+  "file": "oneshots/acoustic/big/cymbal.flac",
+  "kind": "one",
+  "inst": "cymbal",
+  "style": "ac-big",
+  "cat": "cymb"
+ },
+ {
+  "name": "big-tom",
+  "file": "oneshots/acoustic/big/tom.flac",
+  "kind": "one",
+  "inst": "tom",
+  "style": "ac-big",
+  "cat": "tom"
+ },
+ {
+  "name": "big-cowbell",
+  "file": "oneshots/acoustic/big/cowbell.flac",
+  "kind": "one",
+  "inst": "cowbell",
+  "style": "ac-big",
+  "cat": "perc"
+ },
+ {
+  "name": "big-shaker",
+  "file": "oneshots/acoustic/big/shaker.flac",
+  "kind": "one",
+  "inst": "shaker",
+  "style": "ac-big",
+  "cat": "perc"
+ },
+ {
+  "name": "jazz-ride",
+  "file": "oneshots/acoustic/jazz/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-jazz",
+  "cat": "cymb"
+ },
+ {
+  "name": "rock-ride",
+  "file": "oneshots/acoustic/rock/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-rock",
+  "cat": "cymb"
+ },
+ {
+  "name": "funk-ride",
+  "file": "oneshots/acoustic/funk/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-funk",
+  "cat": "cymb"
+ },
+ {
+  "name": "vint-ride",
+  "file": "oneshots/acoustic/vint/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-vint",
+  "cat": "cymb"
+ },
+ {
+  "name": "latn-ride",
+  "file": "oneshots/acoustic/latn/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-latn",
+  "cat": "cymb"
+ },
+ {
+  "name": "orch-ride",
+  "file": "oneshots/acoustic/orch/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-orch",
+  "cat": "cymb"
+ },
+ {
+  "name": "brsh-ride",
+  "file": "oneshots/acoustic/brsh/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-brsh",
+  "cat": "cymb"
+ },
+ {
+  "name": "dry-ride",
+  "file": "oneshots/acoustic/dry/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-dry",
+  "cat": "cymb"
+ },
+ {
+  "name": "big-ride",
+  "file": "oneshots/acoustic/big/ride.flac",
+  "kind": "one",
+  "inst": "ride",
+  "style": "ac-big",
+  "cat": "cymb"
+ }
+]

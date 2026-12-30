@@ -1,0 +1,71 @@
+/* TEN Junior (ui/junior.js). One flat colour, one black disc, big black type. The colour is the
+   sound you are on; nothing has a frame, a shadow or a gradient. --ink is all the type there is. */
+#jr{z-index:2147483000;--ink:#0B0B0C;--c:#FF5130;--m:clamp(20px,2.6vw,44px);position:fixed;inset:0;color:var(--ink);font-family:Anybody,'Arial Black',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#jr canvas{position:absolute;inset:0;width:100%;height:100%}
+#jr button{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation}
+#jr button:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:10px}
+.jr-s{position:absolute;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px);width:min(30vw,440px);pointer-events:none}
+.jr-s>*{pointer-events:auto}
+#jr1{left:var(--m);top:var(--m)}#jr2{left:var(--m);bottom:var(--m);flex-direction:column-reverse}
+#jr3{right:var(--m);top:var(--m);align-items:flex-end}#jr4{right:var(--m);bottom:var(--m);flex-direction:column-reverse;align-items:flex-end}
+#jr .jr-w{display:flex;align-items:flex-start;gap:.14em;font-size:clamp(34px,min(5.6vw,10vh),104px);line-height:.82;font-weight:900;letter-spacing:-.035em;color:rgb(11 11 12/.4);font-variation-settings:'wdth' 90;transition:color .15s;contain:layout;white-space:nowrap}
+#jr3 .jr-w,#jr4 .jr-w{flex-direction:row-reverse}
+#jr .jr-w:hover{color:rgb(11 11 12/.65)}#jr .on .jr-w{color:var(--ink)}
+.jr-w sup{font-size:.26em;line-height:1;font-weight:800;letter-spacing:0;font-variation-settings:'wdth' 100;margin-top:.1em}
+.jr-c{display:flex;flex-direction:column;gap:12px;width:min(100%,262px)}
+.jr-s:not(.on) .jr-c{display:none}
+.jr-d{display:flex;gap:8px}
+#jr .jr-b{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;height:92px;padding:10px 11px 12px 13px;border-radius:18px;background:var(--ink);color:var(--c);font-size:15px;line-height:1.05;font-weight:750;transition:transform .12s}
+#jr .jr-b:hover{transform:translateY(-3px)}#jr .jr-b:active,#jr .jr-b.hit{transform:scale(.94)}
+.jr-b span{display:flex;align-items:center;justify-content:space-between}
+.jr-k{display:inline-grid;place-items:center;min-width:24px;height:24px;box-sizing:border-box;padding:0 7px;border-radius:7px;border:1.5px solid currentColor;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;transition:transform .1s}
+.jr-k.two{height:42px;width:36px;padding:5px 0 6px;font-size:17px;align-content:space-between}.jr-k em,.jr-k s{font-style:normal;text-decoration:none;line-height:.9}
+.jr-k.hit{transform:translateY(2px) scale(.92)}
+.jr-b svg{display:block;width:24px;height:24px;transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.jr-t{display:flex;align-items:center;gap:10px;height:30px;font-size:13px;font-weight:700;cursor:ew-resize;touch-action:none}
+.jr-t i{position:relative;flex:1;height:6px;border-radius:3px;background:rgb(11 11 12/.24)}
+.jr-t u{position:absolute;inset:0;border-radius:3px;background:var(--ink);transform-origin:0 50%}
+.jr-t b{position:absolute;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--ink)}
+.jr-t.no{visibility:hidden}
+#jr .jr-x{font-size:13px;font-weight:700;align-self:flex-start;display:flex;align-items:center;gap:8px;padding:3px 0}#jr3 .jr-x,#jr4 .jr-x{align-self:flex-end}
+#jr .jr-x:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#jr .jr-x.no{visibility:hidden}
+#jr #jr-o{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--ink);line-height:1}
+#jr #jr-o b{display:block;font-weight:900;letter-spacing:-.03em}#jr #jr-o span{display:block;font-weight:750;margin-top:.5em}
+#jr #jr-o .jr-k{height:26px;border-width:2px;font-size:14px;padding:0 9px}
+#jr #jr-u,#jr #jr-f{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;white-space:nowrap}
+#jr #jr-f{top:14px}#jr #jr-u{bottom:12px}#jr #jr-u.no{visibility:hidden}
+#jr #jr-f:hover,#jr #jr-u:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-height:640px){#jr .jr-b{height:62px;padding:9px 11px}.jr-c{gap:7px}}
+@media (max-width:900px){.jr-c{width:200px}#jr .jr-b{height:70px;font-size:13px}}
+/* `all:unset` above takes pointer-events with it, and the corner itself lets clicks through */
+#jr .jr-w,#jr .jr-x{pointer-events:auto}#jr .jr-w{align-self:flex-start}#jr3 .jr-w,#jr4 .jr-w{align-self:flex-end!important}
+#jr kbd{font-family:inherit}#jr #jr-o{align-content:center}.jr-t{gap:18px}
+/* the mixer: every sound has its line, the one you are on has the keys for it. The thick part is
+   where it is set, the thin line inside is how loud it is right now */
+.jr-t{width:min(100%,262px)}.jr-t .jr-k:not(.two){min-width:22px;height:22px;padding:0 4px}.jr-t.ton{gap:7px}.jr-t.ton i{margin:0 11px}
+.jr-t.vol{height:42px}.jr-s:not(.on) .vol{height:22px;opacity:.55}.jr-s:not(.on) .vol:hover{opacity:.85}.jr-s:not(.on) .jr-n{display:none!important}
+.jr-t.vol i{height:12px;border-radius:6px}.jr-t.vol u{border-radius:6px}
+.jr-t.vol i s{position:absolute;left:4px;right:4px;top:4px;height:4px;border-radius:2px;background:var(--c);transform-origin:0 50%;transform:scaleX(0)}
+.jr-t.vol b{width:10px;height:26px;margin:-13px -5px;border-radius:5px;box-shadow:0 0 0 3px var(--c)}
+.jr-s:not(.on) .vol b{height:18px;margin:-9px -5px}#jr .jr-n{pointer-events:auto}
+/* the way here, at the top of the full view */
+#st-min{display:flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:7px 12px;background:none;color:var(--t2);font:600 14px var(--fun);cursor:pointer}
+#st-min:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#st-min i{width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:5px solid currentColor}
+.jr-two{gap:5px}#jr .jr-r{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--c);display:grid;place-items:center;font:700 20px/1 system-ui;transition:transform .1s}#jr .jr-r:hover{transform:scale(1.1)}#jr .jr-r:active{transform:scale(.92)}
+.jr-g>span{display:flex;align-items:center;gap:5px;white-space:nowrap}.jr-g>span:last-child{font-size:12px}
+#jr-say{position:absolute;left:50%;bottom:42px;transform:translate(-50%,8px);margin:0;padding:9px 15px;border-radius:12px;background:var(--ink);color:var(--c);font-size:13px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}#jr-say.up{opacity:1;transform:translate(-50%,0)}
+.jr-s.mt{visibility:hidden}#jr .jr-w span{display:block;transform-origin:0 50%}
+/* leaving for the full view: everything but the disc and the names steps back */
+#jr.bye{pointer-events:none}#jr .vol,#jr .jr-c,#jr-o,#jr-f,#jr-u{transition:opacity .25s}#jr.bye .vol,#jr.bye .jr-c,#jr.bye #jr-o,#jr.bye #jr-f,#jr.bye #jr-u,#jr.bye sup,#jr.bye #jr-say{opacity:0}
+#jr kbd.two{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
+.jr-c,.jr-t{width:var(--w,262px)}.jr-c .jr-t{width:100%}
+@media (max-height:830px){#jr .jr-b{height:78px;gap:4px;padding:8px 9px 10px 11px}.jr-k.two{height:34px;width:32px;font-size:14px;padding:4px 0 5px}.jr-t.vol{height:34px}.jr-c{gap:7px}.jr-s{gap:8px}}
+#jr2 .vol,#jr4 .vol{margin-bottom:8px}
+.jr-g{position:absolute;top:50%;transform:translateY(-50%);width:var(--w,262px);display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+#jr-t{left:var(--m)}#jr-y{right:var(--m);align-items:flex-end}
+.jr-g div{display:flex;align-items:center;gap:12px}.jr-g b{font-size:clamp(34px,3.6vw,56px);line-height:.9;font-weight:900;letter-spacing:-.03em;min-width:2.05em;text-align:center;cursor:ew-resize;touch-action:none}
+#jr-y b{min-width:1.35em}#jr .jr-m{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;padding:2px 0}
+#jr .jr-g{transition:opacity .25s}#jr.bye .jr-g{opacity:0}
+@media (max-height:830px){.jr-g b{font-size:34px}.jr-g{gap:2px}}
