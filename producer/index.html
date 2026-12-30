@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>גד ברוך חינקיס, מפיק מוזיקלי</title>
-<meta name="claude:search" content="Homepage for music producer Gad Baruch Hinkis, in Hebrew with an English switch. The first screen has a black and white portrait of him in headphones, looking down at twelve record covers laid out like the pads of a beat machine in front of giant letters drawn by the sound, a player with clips from records he produced, and recommendations. Below: bio, services, history, discography and contact.">
+<meta name="claude:search" content="One-page site for music producer Gad Baruch Hinkis, in Hebrew with an English switch. A black and white portrait in headphones in front of giant letters drawn by the sound, a short bio, twelve record covers that play clips from records he produced, and buttons to request a beat or send a sketch.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="הפקה מוזיקלית, ביטים, כתיבת שירים וליווי ראפרים באולפן ועל הבמה. מהרעיון ועד המיקס הסופי.">
@@ -22,160 +22,96 @@ img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:start}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 html[lang=he] .en,html[lang=en] .he{display:none}
-section{padding:clamp(72px,10vw,150px) var(--x) 0}
-h2{font-size:clamp(34px,5vw,72px);line-height:1;letter-spacing:-.03em;margin-bottom:clamp(24px,3vw,44px)}
-small{font-size:14px}
 
-.top{height:100svh;min-height:720px;max-height:1100px;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:var(--x)}
-header{grid-column:1;display:flex;gap:22px;padding:8px var(--x) 0;padding-inline-end:0}
-header a,header button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-header a:hover,footer a:hover{text-decoration:underline}
-#lang{margin-inline-start:auto}
-.stage{grid-column:2;grid-row:1/-1;position:relative;overflow:clip;container-type:size}
-.stage>*{--p:min(33.4cqw,46cqh);--f:calc(100cqh - var(--p))}
-canvas{position:absolute;left:0;top:0;width:100%;height:var(--f)}
-.me{position:absolute;left:-13cqw;bottom:calc(var(--p) - var(--f)*.17);height:calc(var(--f)*1.02);aspect-ratio:1678/1516}
-.me *{position:absolute;inset:0;width:100%;height:100%}
+.page{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+html[lang=en] .page{direction:rtl}html[lang=en] .page>*{direction:ltr}
+.stage{position:sticky;top:0;height:100svh;overflow:clip;container-type:size}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.me{--h:min(80cqh,112cqw);position:absolute;left:calc(50cqw - var(--h)*.63);bottom:calc(var(--h)*-.14);height:var(--h);aspect-ratio:1678/1516}
+.me *{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .me i{background:var(--g);-webkit-mask:url(media/desk-shape.webp) 0 0/100% 100%;mask:url(media/desk-shape.webp) 0 0/100% 100%}
-html[lang=en] .top{direction:rtl}html[lang=en] .top>*{direction:ltr}html[lang=en] :is(header,.who,.box){padding-left:0;padding-right:var(--x)}
-.who{padding-inline-start:var(--x)}
-h1{font-size:clamp(38px,4.5vw,76px);line-height:.95;letter-spacing:-.04em}
-.who p{font-size:clamp(17px,1.45vw,22px);line-height:1.3;margin-top:10px;max-width:30em}
-.box{padding:clamp(12px,2.2vh,26px) 0 16px;padding-inline-start:var(--x);display:flex;flex-direction:column;gap:clamp(10px,2vh,22px);min-height:0}
 
-#picks{position:absolute;left:0;bottom:0;height:var(--p);aspect-ratio:3/1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px;background:var(--ink)}
-#picks button{position:relative;transition:transform .08s}
+.side{display:flex;flex-direction:column;gap:clamp(14px,2.5svh,30px);padding:8px var(--x) clamp(16px,3svh,36px)}
+header{display:flex;gap:22px}
+header a,header button,.end a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+header a:hover,.end a:hover{text-decoration:underline}
+#lang{margin-inline-start:auto}
+h1{font-size:clamp(40px,5.1vw,104px);line-height:.95;letter-spacing:-.04em;margin-inline-start:-.03em}
+.lead{font-size:clamp(18px,1.6vw,28px);line-height:1.3;font-weight:700;text-wrap:balance}
+.bio{font-size:clamp(16px,1.2vw,21px);line-height:1.45;max-width:44em;text-wrap:pretty}
+.who{display:contents}
+.play{margin-top:auto;display:flex;flex-direction:column;gap:clamp(12px,2svh,20px)}
+#picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#picks button{position:relative;aspect-ratio:1;transition:transform .08s}
 #picks button:active{transform:scale(.95)}
 #picks img{width:100%;height:100%;object-fit:cover}
 #picks [aria-current=true]::after{content:"";position:absolute;inset:0;border:5px solid var(--hot);pointer-events:none}
-.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;}
-.now b{display:block;font-size:20px;line-height:1.2}
-#play{width:56px;height:56px;border-radius:50%;background:var(--hot);display:grid;place-items:center}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:76px}
+.now b{display:block;font-size:20px;line-height:1.2}.now span{display:block;line-height:1.35;font-size:16px}
+#open{min-height:44px;display:inline-flex;align-items:center}
+#play{width:60px;height:60px;border-radius:50%;background:var(--hot);display:grid;place-items:center}
 #play svg{width:19px;fill:var(--ink)}
 #play .stop,#play[aria-pressed=true] .go{display:none}#play[aria-pressed=true] .stop{display:block}
 #play[aria-busy=true]{animation:b .7s infinite alternate}@keyframes b{to{opacity:.35}}
-#quotes{flex:1;min-height:0;display:flex;flex-direction:column;border-top:2px solid}
-figure.q{flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid;padding:5px 0;max-height:88px}
-.q .face{width:48px;height:48px;object-fit:cover;filter:grayscale(1)}
-.q span.face{border:2px dashed}
-.q blockquote{line-height:1.25;font-weight:700}
-.q.wait blockquote{font-weight:400}
-.q figcaption{line-height:1.25}
-.q.wait figcaption{font-weight:700}
-
-.bio p{font-size:clamp(21px,2.5vw,40px);line-height:1.3;text-wrap:pretty;max-width:32em}.bio p+p{margin-top:.8em}
-.pic{position:relative}.pic img{width:100%}.pic small{display:block;padding:6px 0;padding-inline-end:16px}
-.do{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--x);align-items:end}
-.do li{list-style:none;font-size:clamp(32px,5.6vw,88px);line-height:1.02;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
-.do ul{padding:0 0 clamp(16px,4vw,60px)}
-.do li small{display:block;font-weight:400;letter-spacing:0;font-size:clamp(17px,1.4vw,21px);line-height:1.4;margin:.4em 0 1.1em;max-width:32em}
-.slot{border:2px dashed;aspect-ratio:4/5;max-height:640px;width:100%;display:grid;place-items:center;text-align:center;padding:24px;margin-bottom:clamp(40px,6vw,90px)}
-.do+section{border-top:2px solid;padding-top:clamp(48px,6vw,90px)}
-
-.past{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:var(--x);align-items:start}
-.past dl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 16px}
-.past dt,.past dd{border-top:1px solid;padding:11px 0;font-size:clamp(17px,1.35vw,20px);line-height:1.4}.past dt{font-weight:700}.past dd b{display:block}
-
-
-#disc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
-.more bdi{display:inline-block}
-#disc img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}
-#disc b{display:block;font-size:21px;line-height:1.15}
-#disc a{display:inline-flex;min-height:44px;align-items:center}
-.more{margin-top:40px;max-width:60em}
-
-.send a.big{display:inline-block;font-size:clamp(46px,12.5vw,210px);line-height:.95;font-weight:700;letter-spacing:-.05em;text-decoration:none}
-.send a.big:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
-.send p{margin-top:20px;font-size:clamp(18px,1.7vw,24px)}
-footer{display:flex;flex-wrap:wrap;gap:0 28px;padding:clamp(48px,6vw,90px) var(--x) 28px}
-footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+#quote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;width:100%}
+#quote img{width:56px;height:56px;object-fit:cover;filter:grayscale(1)}
+#quote b{display:block;font-size:clamp(18px,1.5vw,24px);line-height:1.25}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ask a{display:grid;place-items:center;min-height:64px;padding:8px 12px;border:2px solid var(--ink);font-size:clamp(19px,1.7vw,28px);font-weight:700;text-decoration:none;text-align:center;line-height:1.1}
+.ask a.beat,.ask a:hover{background:var(--ink);color:var(--g)}
+.ask a.beat:hover{background:var(--g);color:var(--ink)}
+.end{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:-8px}
 
 @media(max-width:760px){
-.top{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
-header{padding-inline-end:var(--x);order:0}html[lang=en] :is(header,.who,.box){padding-left:var(--x)}.stage{order:1;height:47svh;min-height:340px}.me{left:-3cqw}
-.who{order:2;padding:12px var(--x) 0}.who p{margin-top:6px}.box{order:3;padding:12px var(--x) 0}
-#picks{gap:4px;padding:4px}#picks [aria-current=true]::after{border-width:4px}
-#quotes{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;border-bottom:1px solid}
-figure.q{flex:0 0 74%;scroll-snap-align:start;border:0;padding:12px 0;max-height:none}
-.do,.past{grid-template-columns:minmax(0,1fr)}.slot{aspect-ratio:4/3}
-#disc{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.page{display:flex;flex-direction:column}
+.stage{position:relative;height:42svh;min-height:300px;order:1;flex:none}
+.me{--h:104cqh}
+.side{display:contents}.side>*{margin-inline:var(--x)}
+header{order:0;margin-top:4px;gap:16px;font-size:15px}
+h1{order:2;margin-top:14px;font-size:clamp(34px,11.4vw,60px)}.lead{order:3;margin-top:6px}
+.play{order:4;margin-top:16px}#picks{grid-template-columns:repeat(4,minmax(0,1fr))}#picks [aria-current=true]::after{border-width:4px}
+#quote{order:5;margin-top:18px;width:auto}.ask{order:6;margin-top:18px}.bio{order:7;margin-top:22px;font-size:17px}.end{order:8;margin-block:14px 20px}
 }
+@media(min-width:761px) and (max-height:770px){.side{gap:9px;padding-bottom:6px}.play{gap:6px}.now{min-height:66px}.ask a{min-height:52px}.end{margin-top:-6px}}
+@media(min-width:761px) and (max-height:860px){.side:has(#quote:not([hidden])){gap:9px;padding-bottom:6px}.side:has(#quote:not([hidden])) .ask a{min-height:54px}}
 [hidden]{display:none!important}
-@media(min-width:761px){
-/* No quotes yet: the name takes their place. */
-.top:has(#quotes[hidden]) h1{font-size:min(9.4vw,21svh);line-height:.86}
-.top:has(#quotes[hidden]) h1 span{max-width:min-content}
-html[lang=he] .top:has(#quotes[hidden]) h1 .he,html[lang=en] .top:has(#quotes[hidden]) h1 .en{display:block}
-.top:has(#quotes[hidden]) .who p{font-size:clamp(19px,2vw,32px);margin-top:20px}
-.top:has(#quotes[hidden]) .box{justify-content:flex-end;padding-bottom:clamp(16px,3.2vw,48px)}
-.do:has(#studio[hidden]){grid-template-columns:minmax(0,1fr)}
-.do:has(#studio[hidden]) ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--x)}
-html[lang=he] .do:has(#studio[hidden]) ul.he,html[lang=en] .do:has(#studio[hidden]) ul.en{display:grid}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#play[aria-busy=true]{animation:none;opacity:.5}}
+@media(prefers-reduced-motion:reduce){#play[aria-busy=true]{animation:none;opacity:.5}}
 </style>
 </head>
 <body>
-<main>
-<section class="top" id="top">
+<main class="page">
+<div class="side">
   <header>
-    <a href="#work"><span class="he">דיסקוגרפיה</span><span class="en">Discography</span></a>
-    <a href="#send"><span class="he">קשר</span><span class="en">Contact</span></a>
+    <a href="../"><span dir="ltr">gadbaruch.com</span></a>
+    <a href="https://he.wikipedia.org/wiki/%D7%92%D7%93_%D7%91%D7%A8%D7%95%D7%9A_%D7%97%D7%99%D7%A0%D7%A7%D7%99%D7%A1"><span class="he">ויקיפדיה</span><span class="en">Wikipedia</span></a>
+    <a href="https://www.instagram.com/abagada_mcdaddy_g/">Instagram</a>
     <button id="lang" type="button"><span class="he" lang="en">EN</span><span class="en" lang="he">עב</span></button>
   </header>
-  <div class="stage"><canvas id="mark" role="img" aria-label="גד"></canvas><div class="me"><i></i><img src="media/desk.webp" alt="Gad Baruch Hinkis"></div><div id="picks"></div></div>
-  <div class="who">
-    <h1><span class="he">גד ברוך חינקיס</span><span class="en">Gad Baruch Hinkis</span></h1>
-    <p><span class="he">מפיק מוזיקלי. ביטים, כתיבה וליווי ראפרים, מהרעיון ועד המיקס הסופי.</span><span class="en">Music producer. Beats, songwriting and coaching for rappers, from the idea to the final mix.</span></p>
-  </div>
-  <div class="box">
-    <div>
-      <div class="now">
-        <button id="play" type="button" aria-pressed="false" aria-label="נגן"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1l15 9-15 9z"/></svg><svg class="stop" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2z"/></svg></button>
-        <div aria-live="polite"><b id="t1"></b><span id="t2"></span></div>
-      </div>
+  <h1><span class="he">גד ברוך חינקיס</span><span class="en">Gad Baruch Hinkis</span></h1>
+  <p class="lead"><span class="he">מפיק מוזיקלי. ביטים, כתיבה וליווי ראפרים, מהרעיון ועד המיקס הסופי.</span><span class="en">Music producer. Beats, songwriting and coaching for rappers, from the idea to the final mix.</span></p>
+  <p class="bio"><span class="he">מפיק מאז שנת 2000. התחיל בפרברים רפיוג׳יז, מלהקות ההיפ הופ החי הראשונות בארץ, והמשיך בלייבל High Fiber ובפי.אר. טרופרז, שנתנו במה ראשונה לפלד, לוקץ׳ ואורטגה. ב־2010 הקים בברלין את <bdi>Dirty Honkers</bdi>. עד היום: 15 אלבומים, יותר מ־300 הופעות, 15 מדינות.</span><span class="en">Producing since 2000. Started with Parvarim Refugeez, one of the first live hip-hop bands in Israel, then the High Fiber label and PR Troopers, which gave Peled, Lukach and Ortega their first stage. Formed Dirty Honkers in Berlin in 2010. 15 albums, 300+ shows, 15 countries.</span></p>
+  <div class="play">
+    <div id="picks"></div>
+    <div class="now">
+      <button id="play" type="button" aria-pressed="false" aria-label="נגן"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1l15 9-15 9z"/></svg><svg class="stop" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2z"/></svg></button>
+      <div aria-live="polite"><b id="t1"></b><span id="t2"></span><span id="t3"></span></div>
+      <a id="open" target="_blank" rel="noopener"></a>
     </div>
-    <div id="quotes"></div>
   </div>
-</section>
-
-<section class="bio">
-  <div class="he"><p>גד מפיק מוזיקה מאז שנת 2000. זה התחיל בפרברים רפיוג׳יז ממכבים־רעות, מלהקות ההיפ הופ החי הראשונות בארץ, והמשיך בלייבל High Fiber ובפי.אר. טרופרז, שנתנו במה ראשונה לפלד, לוקץ׳ ואורטגה.</p><p>ב־2010 קמה בברלין Dirty Honkers, שגד מפיק ושר בה. עד היום: 15 אלבומים ויותר מ־300 הופעות ב־15 מדינות. ב־2024 יצא ״קוקו״, אלבום סולו בעברית בשם אבגדה.</p></div>
-  <div class="en"><p>Gad has been producing music since 2000. It started with Parvarim Refugeez, one of the first live hip-hop bands in Israel, and went on to the High Fiber label and PR Troopers, which gave Peled, Lukach and Ortega their first stage.</p><p>Dirty Honkers formed in Berlin in 2010, with Gad producing and singing. So far: 15 albums and more than 300 shows in 15 countries. “Koukou”, a solo album in Hebrew under the name Abagada, came out in 2024.</p></div>
-</section>
-
-<section class="do" id="offer">
-  <ul class="he"><li>ביטים<small>מאפס, לפי הקול שלך.</small></li><li>כתיבת שירים<small>טקסט, לחן ומבנה, ביחד או מסקיצה קיימת.</small></li><li>ליווי ראפרים<small>פלואו, הגשה והקלטה באולפן, והכנה להופעה על הבמה.</small></li><li>הפקה מלאה<small>שיר או אלבום, מהרעיון הראשון ועד המיקס הסופי.</small></li></ul>
-  <ul class="en"><li>Beats<small>From scratch, built around your voice.</small></li><li>Songwriting<small>Lyrics, melody and structure, together or from an existing sketch.</small></li><li>Coaching rappers<small>Flow, delivery and recording in the studio, and getting ready for the stage.</small></li><li>Full production<small>A song or an album, from the first idea to the final mix.</small></li></ul>
-  <div class="slot" id="studio"><span class="he">תמונה מהאולפן, בעבודה עם אמן, בדרך</span><span class="en">Studio photo, working with an artist, to come</span></div>
-</section>
-
-<section class="past">
-  <div><h2><span class="he">היסטוריה</span><span class="en">History</span></h2><dl id="years"></dl></div>
-  <div class="pic"><img src="media/live.jpg" alt="Dirty Honkers, Ritter Butzke, Berlin" loading="lazy"><small dir="ltr">Dirty Honkers, Ritter Butzke, Berlin. Photo: Diego Castro</small></div>
-</section>
-
-<section id="work"><h2><span class="he">דיסקוגרפיה</span><span class="en">Discography</span></h2><div id="disc"></div>
-<p class="more"><span class="he">ועוד: </span><span class="en">Also: </span><bdi>Endof, The Lowest Fi (2008)</bdi>; <bdi>Dirty Honkers, Just a Taste (2012), Blue (2015), Green (2016)</bdi></p></section>
-
-<section id="send" class="send">
-  <a class="big" href="mailto:studio@gadbaruch.com?subject=%D7%A1%D7%A7%D7%99%D7%A6%D7%94"><span class="he">שלחו סקיצה</span><span class="en">Send a sketch</span></a>
-  <p><span class="he">גם הקלטה מהטלפון זה בסדר.</span><span class="en">A phone recording is fine.</span> <a href="mailto:studio@gadbaruch.com" dir="ltr">studio@gadbaruch.com</a></p>
-</section>
+  <button id="quote" type="button"></button>
+  <div class="ask">
+    <a class="he beat" href="mailto:studio@gadbaruch.com?subject=%D7%91%D7%A7%D7%A9%D7%94%20%D7%9C%D7%91%D7%99%D7%98&amp;body=%D7%95%D7%99%D7%99%D7%91%20/%20%D7%A1%D7%92%D7%A0%D7%95%D7%9F%3A%0D%0A%D7%A9%D7%99%D7%A8%20%D7%9C%D7%A8%D7%A4%D7%A8%D7%A0%D7%A1%20%28%D7%9C%D7%99%D7%A0%D7%A7%29%3A%0D%0ABPM%2C%20%D7%90%D7%9D%20%D7%99%D7%93%D7%95%D7%A2%3A%0D%0A%D7%9C%D7%9E%D7%94%20%D7%96%D7%94%20%D7%9E%D7%99%D7%95%D7%A2%D7%93%3A%0D%0A">בקשו ביט</a><a class="he" href="mailto:studio@gadbaruch.com?subject=%D7%A1%D7%A7%D7%99%D7%A6%D7%94">שלחו סקיצה</a>
+    <a class="en beat" href="mailto:studio@gadbaruch.com?subject=Beat%20request&amp;body=Vibe%20/%20style%3A%0D%0AReference%20song%20%28link%29%3A%0D%0ABPM%2C%20if%20you%20know%20it%3A%0D%0AWhat%20it%20is%20for%3A%0D%0A">Request a beat</a><a class="en" href="mailto:studio@gadbaruch.com?subject=Sketch">Send a sketch</a>
+  </div>
+  <div class="end"><a href="mailto:studio@gadbaruch.com" dir="ltr">studio@gadbaruch.com</a></div>
+</div>
+<div class="stage"><canvas id="mark" role="img" aria-label="גד"></canvas><div class="me"><i></i><img src="media/desk.webp" alt="Gad Baruch Hinkis"></div></div>
 </main>
-<footer>
-  <a href="../">gadbaruch.com</a>
-  <a href="../live/"><span class="he">הופעות</span><span class="en">Live</span></a>
-  <a href="../products/"><span class="he">כלים שבניתי</span><span class="en">Tools I built</span></a>
-  <a href="https://www.instagram.com/abagada_mcdaddy_g/">Instagram</a>
-  <a href="https://he.wikipedia.org/wiki/%D7%92%D7%93_%D7%91%D7%A8%D7%95%D7%9A_%D7%97%D7%99%D7%A0%D7%A7%D7%99%D7%A1"><span class="he">ויקיפדיה</span><span class="en">Wikipedia</span></a>
-</footer>
 
 <script>
 {
 /* ---------- Content. Edit here. ---------- */
-// DRAFT shows an empty slot for everyone who hasn't sent a quote. Set to false before going live and those slots disappear.
-const DRAFT = false;
+// With no quotes the quote line stays hidden. With several, a tap shows the next one.
 const QUOTES = [ // he / en: their real words only. photo: a file in media/
   {name:['יוסי פיין','Yossi Fine'], he:'', en:'', photo:''},
   {name:['פלד','Peled'], he:'', en:'', photo:''},
@@ -183,7 +119,7 @@ const QUOTES = [ // he / en: their real words only. photo: a file in media/
   {name:['רע מוכיח','Rea Mochiach'], he:'', en:'', photo:''},
   {name:['אודי קומרן','Udi Koomran'], he:'', en:'', photo:''},
 ];
-// key = cover media/<key>.jpg and clip media/<key>.mp3 (no song = not in the player)
+// key = cover media/<key>.jpg and clip media/<key>.mp3 
 const WORK = [
   {key:'peled', who:['פלד ואורטגה','Peled & Ortega'], song:'ממשיכים לבעוט', album:'ממשיכים לבעוט', year:2007, role:['הפקה, מיקס עם יוסי פיין','Production, mix with Yossi Fine'], url:'album/2C41ZtQssGeUPfRhOpQjcF'},
   {key:'tachles', who:['תכל׳ס','Tachles'], song:'יאללה', album:'לא נורא', year:2009, role:['הפקה, מיקס, כתיבה משותפת','Production, mix, co-writing'], url:'album/7aqghWxuez4oX6FONnS3I1'},
@@ -198,44 +134,30 @@ const WORK = [
   {key:'sftc', who:['SxFxTxC','SxFxTxC'], song:'Shmen for the Children', album:'God Bless SxFxTxC', year:2007, role:['חבר הלהקה','Band member'], url:'https://archive.org/details/birdsong020'},
   {key:'vndr', who:['Vndrshmukin','Vndrshmukin'], song:'Who Is Da Killa', album:'The Vndrshmüken Expiriense', year:2004, role:['הפקה, מאסטר: אודי קומרן','Production, mastered by Udi Koomran'], url:'album/0LTH3MhHKoGGlQam6k7GSo'},
 ];
-const YEARS = [
-  ['2000',['פרברים רפיוג׳יז','Parvarim Refugeez'],['היפ הופ בלהקה חיה, ממכבים־רעות','Hip-hop with a live band, from Maccabim-Re’ut']],
-  ['2003',['High Fiber','High Fiber'],['לייבל היפ הופ עצמאי, חמישה אלבומים','Independent hip-hop label, five albums']],
-  ['2004',['פי.אר. טרופרז','PR Troopers'],['עם נמרוד דוויק. במה ראשונה לפלד, לוקץ׳ ואורטגה','With Nimrod Dweck. A first stage for Peled, Lukach and Ortega']],
-  ['2007',['פלד ואורטגה','Peled & Ortega'],['הפקת ״ממשיכים לבעוט״, מיקס עם יוסי פיין','Produced their album, mixed with Yossi Fine']],
-  ['2009',['תכל׳ס','Tachles'],['הפקה, כתיבה ומיקס של ״לא נורא״','Production, co-writing and mix of their album']],
-  ['2010',['Dirty Honkers','Dirty Honkers'],['אלקטרו־סווינג מברלין. שלושה אלבומים והופעות בעולם','Electro-swing from Berlin. Three albums and touring']],
-  ['2024',['אבגדה, ״קוקו״','Abagada, “Koukou”'],['אלבום סולו: כתיבה, ביצוע, הפקה ומיקס','Solo album: written, performed, produced and mixed']],
-];
 
 const $ = s => document.querySelector(s), root = document.documentElement;
 const el = (tag, props={}, ...kids) => { const n=Object.assign(document.createElement(tag),props); n.append(...kids); return n };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const songs = WORK.filter(w=>w.song);
-let en = 0, cur = 0;
+let en = 0, cur = 0, said = 0;
 
 function render(){
   $('#picks').replaceChildren(...songs.map((w,i)=>{
     const b = el('button',{type:'button',onclick:()=>pick(i)}, el('img',{src:`media/${w.key}.jpg`,alt:''}));
     b.setAttribute('aria-label',`${w.who[en]}, ${w.song}`); b.setAttribute('aria-current',i===cur); return b;
   }));
-  $('#studio').hidden = !DRAFT;
-  const shown = QUOTES.filter(q=>q.he||DRAFT);
-  $('#quotes').hidden = !shown.length;
-  $('#quotes').replaceChildren(...shown.map(q=>{
-    const text = (en&&q.en)||q.he;
-    return el('figure',{className:'q'+(text?'':' wait')}, q.photo?el('img',{className:'face',src:'media/'+q.photo,alt:''}):el('span',{className:'face'}),
-      el('div',{}, ...(text?[el('blockquote',{textContent:text,dir:'auto'}),el('figcaption',{textContent:q.name[en]})]:[el('figcaption',{textContent:q.name[en]}),el('blockquote',{textContent:en?'Quote and photo to come':'ציטוט ותמונה בדרך'})])));
-  }));
-  $('#years').replaceChildren(...YEARS.flatMap(([y,a,b])=>[el('dt',{textContent:y}),el('dd',{},el('b',{textContent:a[en]}),b[en])]));
-  $('#disc').replaceChildren(...[...WORK].sort((a,b)=>b.year-a.year).map(w=>el('div',{},
-    el('img',{src:`media/${w.key}.jpg`,alt:w.album,loading:'lazy'}), el('b',{},el('bdi',{textContent:w.who[en]})), el('bdi',{textContent:w.album}), `, ${w.year}`, el('div',{textContent:w.role[en]}),
-    el('a',{href:w.url.startsWith('http')?w.url:'https://open.spotify.com/'+w.url,target:'_blank',rel:'noopener',textContent:w.url.startsWith('http')?(en?'Listen on Archive.org':'להאזנה ב־Archive.org'):(en?'Listen on Spotify':'להאזנה בספוטיפיי')}))));
+  const shown = QUOTES.filter(q=>q.he||q.en), q = shown[said%shown.length];
+  $('#quote').hidden = !q;
+  if(q) $('#quote').replaceChildren(q.photo?el('img',{src:'media/'+q.photo,alt:''}):'', el('span',{},el('b',{textContent:(en?q.en||q.he:q.he||q.en),dir:'auto'}),q.name[en]));
   title();
 }
 function title(note){
-  const w=songs[cur]; $('#t1').replaceChildren(el('bdi',{textContent:w.who[en]}),': ',el('bdi',{textContent:w.song}));
-  $('#t2').textContent = note||`${w.role[en]}, ${w.year}`;
+  const w=songs[cur], out=w.url.startsWith('http');
+  $('#t1').replaceChildren(el('bdi',{textContent:w.song}));
+  $('#t2').replaceChildren(el('bdi',{textContent:w.who[en]}),`, ${w.year}`);
+  $('#t3').textContent = note||w.role[en];
+  $('#open').href = out?w.url:'https://open.spotify.com/'+w.url;
+  $('#open').textContent = out?'Archive.org':en?'Spotify':'ספוטיפיי';
   [...$('#picks').children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
 }
 
@@ -261,6 +183,7 @@ async function start(){
 function stop(){ ticket++; halt(); ctx?.suspend(); ui(); if(calm) draw(0) }
 function pick(i){ if(i===cur&&playing) return stop(); cur=i; start() }
 function ui(busy=false){const p=$('#play'),on=playing||busy;p.setAttribute('aria-pressed',on);p.setAttribute('aria-busy',busy);p.setAttribute('aria-label',en?(on?'Stop':'Play'):(on?'עצור':'נגן'))}
+$('#quote').onclick=()=>{said++;render()};
 $('#play').onclick=()=>$('#play').getAttribute('aria-pressed')==='true'?stop():start();
 
 /* ---------- The letters, drawn by the wave ---------- */
