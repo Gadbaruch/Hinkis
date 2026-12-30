@@ -1,0 +1,28 @@
+/* TEN: the opening screen on a phone, the send card, and the card a sent set arrives on (ui/send.js) */
+#sn{position:fixed;inset:0;z-index:2147483100;background:#332F49;color:#F7F4FF;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-family:Inter,system-ui,-apple-system,sans-serif;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#sn[hidden]{display:none}
+.sn-in{box-sizing:border-box;min-height:100%;width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:14px;
+  padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 22px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 22px)}
+.sn-logo{font:900 34px/1 Anybody,'Arial Black',system-ui,sans-serif;letter-spacing:-.02em;color:#FF7A6B}
+#sn h1{position:relative;margin:4px 0 0;font:900 clamp(25px,7.2vw,38px)/1.02 Anybody,'Arial Black',system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+#sn p,#sn li{margin:0;font-size:16px;line-height:1.42;color:#D5D0EA}#sn b{color:#F7F4FF;font-weight:650}
+#sn ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}#sn li{padding-left:18px;position:relative}#sn li::before{content:'';position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:#5CF0B5}#sn li:nth-child(2)::before{background:#FFB547}#sn li:nth-child(3)::before{background:#F27BD8}
+#sn button{all:unset;box-sizing:border-box;min-height:54px;padding:12px 18px;border-radius:17px;text-align:center;font-size:17px;font-weight:700;cursor:pointer;background:#4A4468;touch-action:manipulation;transition:transform .1s}
+#sn button:active{transform:scale(.97)}#sn button:focus-visible{outline:3px solid #F7F4FF;outline-offset:3px}#sn .go{background:#5CF0B5;color:#14231D}#sn .q{background:none;color:#D5D0EA;min-height:46px}
+#sn .sn-s{text-align:center;font-size:14px;min-height:1.4em}#sn .sn-s:empty{display:none}
+/* the three pictures take turns, each coming a little closer */
+.sn-pics{position:relative;aspect-ratio:1360/850;border-radius:14px;overflow:hidden;background:#211E31;box-shadow:0 0 0 1px #5E5782,0 18px 44px #0006;flex:none}
+.sn-pics img{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:sn-turn 15s infinite}.sn-pics img:nth-child(2){animation-delay:5s}.sn-pics img:nth-child(3){animation-delay:10s}
+@keyframes sn-turn{0%{opacity:0;transform:scale(1)}4%,33%{opacity:1}38%,100%{opacity:0;transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.sn-pics img{animation:none}.sn-pics img:first-child{opacity:1}}
+/* a small phone: everything still fits without scrolling */
+@media (max-height:650px) and (orientation:portrait){.sn-in{gap:10px;padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}.sn-pics{height:23vh;align-self:center}.sn-logo{font-size:26px}#sn h1{font-size:24px}#sn p,#sn li{font-size:14.5px;line-height:1.32}#sn button{min-height:46px;padding:8px 16px}#sn .sn-s{font-size:13px}#sn .q{min-height:38px}}
+/* a phone on its side: the picture beside the words */
+@media (max-height:500px) and (orientation:landscape){.sn-in:has(.sn-pics){width:min(100%,900px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px 22px;align-content:center;align-items:center}.sn-in:has(.sn-pics)>*{grid-column:2}.sn-in>.sn-pics{grid-column:1;grid-row:1/9}.sn-in:has(.sn-pics) .sn-logo{display:none}#sn h1{font-size:23px}#sn p,#sn li{font-size:14px;line-height:1.3}#sn button{min-height:42px;padding:6px 14px;font-size:15px}#sn .sn-s{font-size:12.5px}#sn .q{min-height:34px}}
+/* with a mouse, the arrived card is a card */
+#sn.got{background:#1B1730cc;display:grid;place-items:center}#sn.got[hidden]{display:none}#sn.got .sn-in{min-height:0;width:min(calc(100% - 32px),440px);margin:0;padding:30px;border-radius:28px;background:#332F49;box-shadow:0 0 0 1px #5E5782,0 30px 90px #000a}#sn.got h1{font-size:34px}
+#sn-bar{position:fixed;z-index:2147483050;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 62px);display:flex;width:max-content;max-width:calc(100vw - 24px);border-radius:16px;background:#0B0B0C;color:#fff;font:700 14px/1.25 Inter,system-ui,sans-serif;box-shadow:0 10px 30px #0005}
+#sn-bar button{all:unset;padding:13px 6px 13px 16px;cursor:pointer}#sn-bar button:last-child{padding:13px 16px;font-size:18px}
+/* the way there, at the top of the touch view */
+#jr.t #jt #t-full{width:auto;flex:none;flex-direction:row;align-items:center;gap:7px;padding:0 13px;border-radius:24px;background:var(--ink);color:var(--c);font-size:13px;font-weight:800}
+#jt.phl #t-full span{display:none}

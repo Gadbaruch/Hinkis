@@ -17,6 +17,7 @@ window.JUNIOR={on:/[?&]ui=junior\b/.test(location.search)};
   document.documentElement.className+=' touch';
   document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
   document.head.insertAdjacentHTML('beforeend','<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TEN"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="ui/touch-icon.png"><link rel="stylesheet" href="ui/touch.css">');}}
+try{JUNIOR.had=!!localStorage['ten-v1'];}catch(_){}   // was anybody here before? asked before the first autosave
 if(JUNIOR.on){document.documentElement.className+=' jr-boot'; try{JUNIOR.first=!localStorage['ten-v1'];}catch(_){}}
 /* the old face (?ui=old) must never paint under the new one, not even for the frame before
    ui/studio.js arrives — the class goes on before the body exists */
@@ -1608,7 +1609,7 @@ const recPlayed=(pi,tBeat,midi,vel,durBeats)=>recPlayNote(pi,tBeat,sndOut(pi,mid
    shown on the `build` row, and that row also ASKS the server: it fetches the
    page with no-store, compares this string, and reloads past the cache if the
    answer is newer. */
-const BUILD='2026-12-30.1218';
+const BUILD='2026-12-30.1352';
 function checkUpdate(){
   const bare=location.href.split('?')[0].split('#')[0];
   flash('checking the server…');
@@ -32501,7 +32502,8 @@ setInterval(()=>{
 if(new URLSearchParams(location.search).get('ui')!=='old'){
   const add=(f,then)=>{const s=document.createElement('script'); s.src=f; if(then)s.onload=s.onerror=then; document.body.appendChild(s);};
   /* the minimal view first: while it is on, its key listener has to be the first on the page */
-  const faces=()=>add('ui/junior.js',()=>{if(JUNIOR.touch)add('ui/touch.js',()=>add('ui/studio.js')); else add('ui/studio.js');});
+  /* ui/send.js: a set sent from a phone is opened here, whatever "here" is */
+  const faces=()=>add('ui/junior.js',()=>add('ui/send.js',()=>{if(JUNIOR.touch)add('ui/touch.js',()=>add('ui/studio.js')); else add('ui/studio.js');}));
   if(JUNIOR.first)add('sets/junior.js',faces); else faces();
 }
 /* THE NEW FINISH, ON TRIAL (Gad, 2026-12-28): ?finish=1, or ?finish=more, puts lab/finish.js at the very

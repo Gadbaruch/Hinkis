@@ -29,7 +29,7 @@ const failed = new Set();
 STUDIO.each = (list, ...a) => { for (const f of list) { try { f(...a); } catch (e) { if (!failed.has(f)) { failed.add(f); console.error('studio part', e); } } } };
 /* nobody has played here yet: ui/tour.js offers itself. Asked now, before the first autosave */
 try { STUDIO.fresh = !localStorage['ten-v1'] || localStorage['ten-tour'] === 'offer'; if (STUDIO.fresh && !localStorage['ten-tour']) localStorage['ten-tour'] = 'offer'; } catch (_) {}
-if (window.JUNIOR && JUNIOR.on) STUDIO.fresh = false;      // opened in the minimal view: the tour of this one can wait
+if (window.TENSENT || window.JUNIOR && JUNIOR.on) STUDIO.fresh = false;      // opened in the minimal view: the tour of this one can wait
 document.body.classList.add('studio');
 
 const css = document.createElement('link');

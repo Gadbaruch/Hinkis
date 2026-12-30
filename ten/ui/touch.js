@@ -33,6 +33,7 @@ const T9 = el(`<div id="jt" data-tab="play">
   <header class="t-top">
     <button type="button" id="t-bpm" aria-label="Tempo"><b></b><span>Tempo</span></button>
     <button type="button" id="t-key" aria-label="Key"><b></b><span></span></button>
+    <button type="button" id="t-full" aria-label="The full version, on a computer"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M3.5 2.5h13v8.5h-13zM1 14h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full</span></button>
     <button type="button" id="t-un" aria-label="Undo"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L2.5 6.5 6 10M3 6.5h6.2a3.6 3.6 0 010 7.2H6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" id="t-more" aria-label="Sets and settings"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="11" r="2.2"/><circle cx="11" cy="11" r="2.2"/><circle cx="18" cy="11" r="2.2"/></g></svg></button>
   </header>
@@ -179,7 +180,7 @@ T9.addEventListener('click', e => {
   if (d.tab) { T9.dataset.tab = d.tab; letGo(); lay(); } else if (d.oct) K.tap(d.oct); else if (d.pre) document.getElementById(d.pre).click();
   else if (b.closest('.t-names')) K.go(+d.i);
   else if (d.a) ({ s: K.newSound, n: K.newNotes, x: () => K.empty(cur()), mute: () => msToggle(cur(), 'mute'), solo: () => msToggle(cur(), 'solo') })[d.a]();
-  else if (b.id === 't-bpm') show('bpm'); else if (b.id === 't-key') show('key'); else if (b.id === 't-more') show('more'); else if (b.id === 't-un') doUndo();
+  else if (b.id === 't-bpm') show('bpm'); else if (b.id === 't-key') show('key'); else if (b.id === 't-more') show('more'); else if (b.id === 't-full') TENSEND.more(); else if (b.id === 't-un') doUndo();
 });
 /* the tempo can be dragged where it stands, too */
 { let moved = false; const n = $('#t-bpm'); drag(n, 'x', () => 5, () => { moved = false; }, k => { moved = true; K.tempo(k); });
