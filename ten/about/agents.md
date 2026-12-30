@@ -2,6 +2,8 @@
 
 TEN is a music studio in the browser, at https://gadbaruch.com/ten/. This page is for AI agents that want to make or change music in it for a person. What TEN is and how a person plays it is in the [manual](https://gadbaruch.com/ten/about/manual.md).
 
+It is made by [Gad Baruch Hinkis](https://gadbaruch.com/). TEN is one piece of a larger body of work: music, apps and instruments, live shows, installations, games and ideas.
+
 There is no API key, no account and no server. There are two ways to work:
 
 | | Use it when | What the person gets |

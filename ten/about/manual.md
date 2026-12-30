@@ -2,7 +2,7 @@
 
 TEN is a music studio you play on a computer keyboard. It runs in the browser at https://gadbaruch.com/ten/. It is free, with no account and nothing to install. You play, it keeps what you played, and it loops while you add the next thing.
 
-The name is the number row: nine channels on the keys 1 to 9, and the master on 0. It is made by [Gad Baruch Hinkis](https://gadbaruch.com/), a musician, producer and instrument designer.
+The name is the number row: nine channels on the keys 1 to 9, and the master on 0. It is made by [Gad Baruch Hinkis](https://gadbaruch.com/), a musician, producer and instrument designer. TEN is one piece of a larger body of work: music, apps and instruments, live shows, installations, games and ideas.
 
 This page is also available as [plain markdown](manual.md). If you are an AI agent, or you want yours to use TEN, read [TEN for agents](agents.md).
 
