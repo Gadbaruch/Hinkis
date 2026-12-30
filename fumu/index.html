@@ -2,12 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FUMU — Plugins & Tools | Gad Baruch Hinkis</title>
-    <meta name="description" content="FUMU — studio instruments, MIDI tools, and music software for Ableton Live, VST, AU. WaveRider, SuperScaler, ChordMaster, LiveQuantizer." />
-    <link rel="stylesheet" href="../assets/css/styles.css?v=69" />
-    <script src="https://gumroad.com/js/gumroad.js"></script>
+    <title>FUMU: music tools that get you into flow</title>
+    <meta name="description" content="Playful, intuitive music tools for beginners and pros, made to get you from an idea to music faster. Infinite Crate, TEN, WaveRider, ChordMaster, SuperScaler and LiveQuantizer." />
+    <link rel="canonical" href="https://gadbaruch.com/fumu/" />
+    <meta property="og:title" content="FUMU: music tools that get you into flow" />
+    <meta property="og:description" content="Playful, intuitive music tools for beginners and pros, made to get you from an idea to music faster. Infinite Crate, TEN, WaveRider, ChordMaster, SuperScaler and LiveQuantizer." />
+    <meta property="og:image" content="https://gadbaruch.com/fumu/og.png" />
+    <meta property="og:url" content="https://gadbaruch.com/fumu/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="fumu.css?v=14" />
+    <link rel="stylesheet" href="site.css?v=14" />
     <!-- PostHog analytics -->
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ai Ri init Vi Yi Rr zi Gi Zi capture calculateEventProperties en register register_once register_for_session unregister unregister_for_session sn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync an identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rn Ki createPersonProfile setInternalOrTestUser nn $i hn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Xi debug Mr tn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -15,261 +22,74 @@
             api_host: 'https://eu.i.posthog.com',
             defaults: '2026-01-30',
             person_profiles: 'identified_only',
+            persistence: 'memory', // keeps nothing on the visitor's device: the privacy page promises this
+            disable_session_recording: true,
         })
     </script>
+    <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
   </head>
-  <body>
-
-    <div class="grain" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <div class="container nav">
-        <a class="brand" href="../"><span>GAD</span> BARUCH HINKIS</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
-        <nav class="nav-links" id="nav-links" aria-label="Primary">
-          <a class="nav-link" href="../products/">Products</a>
-          <a class="nav-link" href="../live/">Live</a>
-          <a class="nav-link" href="../producer/?lang=en">Music</a>
-          <a class="nav-link" href="../games/">Games</a>
-          <a class="nav-link" href="../ideas/">Ideas</a>
-          <a class="nav-link" href="../about/">About</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-
-      <!-- Hero -->
-      <section class="page-hero fumu-hero">
-        <div class="container">
-          <div class="page-eyebrow">
-            <span class="page-eyebrow-dot" aria-hidden="true"></span>
-            FUMU · Plugins &amp; Tools
-          </div>
-          <h1 class="page-hero-title fumu-hero-title">FUMU</h1>
-          <p class="fumu-hero-tag">Studio instruments &amp; MIDI tools for Ableton Live, VST, and AU</p>
-          <p class="page-hero-sub">Plugins built the way I actually compose — focused on flow, expression, and getting out of the way. Each one solves something real I kept hitting in my own sessions.</p>
-          <div class="fumu-hero-tags">
-            <span class="tag">Max for Live</span>
-            <span class="tag">VST · AU</span>
-            <span class="tag">Mac &amp; Windows</span>
-          </div>
-        </div>
+  <body data-ink="w">
+    <div aria-hidden="true"><div class="bg vio"></div><div class="bg yel"></div><div class="bg vio"></div><div class="bg cya"></div><div class="bg pur"></div><div class="bg yel"></div><div class="bg cya"></div></div>
+    <canvas data-pieces="logo-pieces.json" aria-hidden="true"></canvas>
+    <header class="bar"><a class="home" href="#start" data-go="0"><img src="logo.svg" alt="FUMU, back to the start" width="44" height="44"></a><nav class="tabs" aria-label="Tools"><a href="#infinite-crate">Infinite Crate</a><a href="#ten">TEN</a><a href="#waverider">WaveRider</a><a href="#chordmaster">ChordMaster</a><a href="#superscaler">SuperScaler</a><a href="#livequantizer">LiveQuantizer</a></nav><button id="hush" hidden><i aria-hidden="true"></i><span>Stop</span></button></header>
+    <main class="wrap">
+      <section class="scr" id="start" data-ink="w" aria-label="FUMU">
+        <h1>Find your flow faster</h1>
+        <p class="keep"><span>FUMU makes playful, intuitive tools for beginners and pros, so an idea turns into music while you’re still feeling it.</span> Tap the letters: whatever you play keeps looping.</p>
+        <div class="keys"><a class="btn" href="#infinite-crate" data-go="1">See the tools</a><button class="btn alt" id="undo" hidden>Undo</button><button class="btn alt" id="clear" hidden>Clear</button></div>
+        <div class="flat"><svg id="logo" viewBox="-488 -488 976 976" role="group" aria-label="FUMU logo. Each piece plays a sound, and your rhythm loops."><g transform="rotate(-8)"><circle r="475" fill="#08060D"/><path d="M242.8 -306.9L271.1 -297.9L299.5 -287.5L307.1 -266.6L313.9 -245.6L320.0 -224.6L325.4 -203.6L330.1 -182.6L334.3 -161.6L337.8 -140.5L340.8 -119.5L343.3 -98.4L345.2 -77.4L346.5 -56.3L347.4 -35.2L347.7 -14.1L347.6 7.0L346.9 28.2L345.7 49.3L344.0 70.5L341.8 91.6L339.1 112.8L335.8 134.0L332.0 155.2L327.6 176.4L325.4 187.1L323.8 196.6L322.8 204.8L322.6 211.7L323.1 217.3L324.3 221.6L326.3 224.6L329.1 226.3L332.7 226.7L337.1 225.8L341.9 223.7L346.6 220.7L351.2 216.8L355.7 212.0L360.0 206.3L364.2 199.7L368.1 192.3L371.9 183.9L375.3 174.7L378.4 164.6L383.2 145.4L387.4 126.2L391.0 107.0L394.0 87.8L396.4 68.6L398.3 49.4L399.6 30.3L400.4 11.1L400.6 -8.0L400.2 -27.1L399.3 -46.2L397.9 -65.4L395.8 -84.5L393.2 -103.6L390.0 -122.6L386.2 -141.7L381.8 -160.8L376.8 -179.8L371.0 -198.9L364.5 -217.9L357.3 -236.9L349.3 -256.0L340.5 -275.0L365.5 -261.8L390.4 -247.0L400.9 -229.6L410.4 -212.2L418.9 -194.8L426.6 -177.4L433.4 -160.1L439.4 -142.7L444.7 -125.3L449.2 -107.9L453.0 -90.5L456.2 -73.1L458.6 -55.8L460.4 -38.4L461.5 -21.0L462.0 -3.6L461.8 13.8L460.9 31.2L459.4 48.5L457.3 65.9L454.4 83.3L450.9 100.7L446.7 118.1L441.7 135.5L436.0 152.8L429.5 170.2L422.2 187.6L414.0 205.0L405.0 222.4L394.9 239.8L383.8 257.1L371.6 274.5L358.1 291.9L343.2 309.3L326.7 326.7L306.0 346.1L285.3 363.4L264.6 378.7L252.5 386.2L243.0 389.9L236.1 389.9L231.4 386.1L228.7 378.8L228.0 368.1L229.1 354.0L231.9 336.6L236.4 316.0L242.5 292.4L248.3 270.1L253.7 247.8L258.5 225.6L262.8 203.3L266.6 181.0L269.9 158.8L272.9 136.5L275.4 114.3L277.5 92.0L279.1 69.8L280.4 47.6L281.3 25.4L281.7 3.2L281.8 -19.0L281.4 -41.2L280.7 -63.4L279.5 -85.6L278.0 -107.7L276.0 -129.9L273.6 -152.0L270.7 -174.2L267.3 -196.3L263.5 -218.5L259.2 -240.6L254.3 -262.7L248.8 -284.8L242.8 -306.9Z" fill="#08060D" stroke="#08060D" stroke-width="24" stroke-linejoin="round"/><clipPath id="kd"><path d="M242.8 -306.9L271.1 -297.9L299.5 -287.5L307.1 -266.6L313.9 -245.6L320.0 -224.6L325.4 -203.6L330.1 -182.6L334.3 -161.6L337.8 -140.5L340.8 -119.5L343.3 -98.4L345.2 -77.4L346.5 -56.3L347.4 -35.2L347.7 -14.1L347.6 7.0L346.9 28.2L345.7 49.3L344.0 70.5L341.8 91.6L339.1 112.8L335.8 134.0L332.0 155.2L327.6 176.4L325.4 187.1L323.8 196.6L322.8 204.8L322.6 211.7L323.1 217.3L324.3 221.6L326.3 224.6L329.1 226.3L332.7 226.7L337.1 225.8L341.9 223.7L346.6 220.7L351.2 216.8L355.7 212.0L360.0 206.3L364.2 199.7L368.1 192.3L371.9 183.9L375.3 174.7L378.4 164.6L383.2 145.4L387.4 126.2L391.0 107.0L394.0 87.8L396.4 68.6L398.3 49.4L399.6 30.3L400.4 11.1L400.6 -8.0L400.2 -27.1L399.3 -46.2L397.9 -65.4L395.8 -84.5L393.2 -103.6L390.0 -122.6L386.2 -141.7L381.8 -160.8L376.8 -179.8L371.0 -198.9L364.5 -217.9L357.3 -236.9L349.3 -256.0L340.5 -275.0L365.5 -261.8L390.4 -247.0L400.9 -229.6L410.4 -212.2L418.9 -194.8L426.6 -177.4L433.4 -160.1L439.4 -142.7L444.7 -125.3L449.2 -107.9L453.0 -90.5L456.2 -73.1L458.6 -55.8L460.4 -38.4L461.5 -21.0L462.0 -3.6L461.8 13.8L460.9 31.2L459.4 48.5L457.3 65.9L454.4 83.3L450.9 100.7L446.7 118.1L441.7 135.5L436.0 152.8L429.5 170.2L422.2 187.6L414.0 205.0L405.0 222.4L394.9 239.8L383.8 257.1L371.6 274.5L358.1 291.9L343.2 309.3L326.7 326.7L306.0 346.1L285.3 363.4L264.6 378.7L252.5 386.2L243.0 389.9L236.1 389.9L231.4 386.1L228.7 378.8L228.0 368.1L229.1 354.0L231.9 336.6L236.4 316.0L242.5 292.4L248.3 270.1L253.7 247.8L258.5 225.6L262.8 203.3L266.6 181.0L269.9 158.8L272.9 136.5L275.4 114.3L277.5 92.0L279.1 69.8L280.4 47.6L281.3 25.4L281.7 3.2L281.8 -19.0L281.4 -41.2L280.7 -63.4L279.5 -85.6L278.0 -107.7L276.0 -129.9L273.6 -152.0L270.7 -174.2L267.3 -196.3L263.5 -218.5L259.2 -240.6L254.3 -262.7L248.8 -284.8L242.8 -306.9Z"/></clipPath><g clip-path="url(#kd)"><path class="pc c" data-part="lead" role="button" tabindex="0" aria-pressed="false" aria-label="Lead" d="M242.8 -306.9L271.1 -297.9L299.5 -287.5L307.1 -266.6L313.9 -245.6L320.0 -224.6L325.4 -203.6L330.1 -182.6L334.3 -161.6L337.8 -140.5L340.8 -119.5L343.3 -98.4L345.2 -77.4L346.5 -56.3L347.4 -35.2L347.7 -14.1L347.6 7.0L346.9 28.2L345.7 49.3L344.0 70.5L341.8 91.6L339.1 112.8L335.8 134.0L332.0 155.2L327.6 176.4L325.4 187.1L323.8 196.6L322.8 204.8L322.6 211.7L323.1 217.3L324.3 221.6L326.3 224.6L329.1 226.3L332.7 226.7L337.1 225.8L341.9 223.7L346.6 220.7L351.2 216.8L355.7 212.0L360.0 206.3L364.2 199.7L368.1 192.3L371.9 183.9L375.3 174.7L378.4 164.6L383.2 145.4L387.4 126.2L391.0 107.0L394.0 87.8L396.4 68.6L398.3 49.4L399.6 30.3L400.4 11.1L400.6 -8.0L400.2 -27.1L399.3 -46.2L397.9 -65.4L395.8 -84.5L393.2 -103.6L390.0 -122.6L386.2 -141.7L381.8 -160.8L376.8 -179.8L371.0 -198.9L364.5 -217.9L357.3 -236.9L349.3 -256.0L340.5 -275.0L365.5 -261.8L390.4 -247.0L400.9 -229.6L410.4 -212.2L418.9 -194.8L426.6 -177.4L433.4 -160.1L439.4 -142.7L444.7 -125.3L449.2 -107.9L453.0 -90.5L456.2 -73.1L458.6 -55.8L460.4 -38.4L461.5 -21.0L462.0 -3.6L461.8 13.8L460.9 31.2L459.4 48.5L457.3 65.9L454.4 83.3L450.9 100.7L446.7 118.1L441.7 135.5L436.0 152.8L429.5 170.2L422.2 187.6L414.0 205.0L405.0 222.4L394.9 239.8L383.8 257.1L371.6 274.5L358.1 291.9L343.2 309.3L326.7 326.7L306.0 346.1L285.3 363.4L264.6 378.7L252.5 386.2L243.0 389.9L236.1 389.9L231.4 386.1L228.7 378.8L228.0 368.1L229.1 354.0L231.9 336.6L236.4 316.0L242.5 292.4L248.3 270.1L253.7 247.8L258.5 225.6L262.8 203.3L266.6 181.0L269.9 158.8L272.9 136.5L275.4 114.3L277.5 92.0L279.1 69.8L280.4 47.6L281.3 25.4L281.7 3.2L281.8 -19.0L281.4 -41.2L280.7 -63.4L279.5 -85.6L278.0 -107.7L276.0 -129.9L273.6 -152.0L270.7 -174.2L267.3 -196.3L263.5 -218.5L259.2 -240.6L254.3 -262.7L248.8 -284.8L242.8 -306.9Z"/><path class="pc y" data-part="clap" role="button" tabindex="0" aria-pressed="false" aria-label="Claps" d="M275.9 56.9L302.5 50.0L329.0 43.3L355.6 36.7L382.2 30.4L408.7 24.3L435.3 18.5L461.8 13.1L461.0 30.5L459.5 47.9L457.4 65.3L454.5 82.8L451.0 100.2L446.8 117.6L441.8 135.0L436.1 152.5L429.6 169.9L422.3 187.3L414.2 204.7L405.1 222.1L395.0 239.6L383.9 257.0L371.7 274.4L358.2 291.8L343.2 309.3L326.7 326.7L308.0 344.3L289.3 360.2L270.7 374.4L252.0 387.2L233.3 398.7L214.7 409.1L196.0 418.4L206.1 395.8L215.1 373.2L223.3 350.6L230.7 328.0L237.4 305.4L243.5 282.8L248.9 260.2L253.9 237.6L258.2 215.0L262.1 192.4L265.5 169.9L268.5 147.3L271.0 124.7L273.0 102.1L274.7 79.5L275.9 56.9Z"/><path class="ln" d="M276.2 50.2L302.7 43.5L329.3 36.9L355.8 30.5L382.4 24.4L408.9 18.5L435.4 13.0L461.9 7.8L461.6 18.3L435.1 24.0L408.5 30.0L381.9 36.4L355.3 42.9L328.7 49.7L302.1 56.6L275.6 63.6L276.2 50.2Z"/></g><path d="M-173.6 -278.8L-143.0 -283.1L-112.4 -286.5L-116.3 -262.8L-120.0 -239.1L-123.6 -215.4L-126.9 -191.8L-130.2 -168.2L-133.2 -144.6L-136.1 -121.0L-138.8 -97.5L-141.3 -73.9L-143.7 -50.5L-145.9 -27.0L-147.8 -3.6L-149.6 19.8L-151.2 43.1L-152.5 66.5L-153.7 89.8L-154.6 113.0L-155.2 136.2L-155.6 159.4L-155.7 182.6L-155.5 205.7L-155.0 217.9L-153.8 228.8L-152.2 238.5L-150.1 247.0L-147.5 254.3L-144.4 260.4L-140.9 265.3L-137.0 268.9L-132.6 271.3L-127.8 272.4L-123.7 272.2L-120.1 270.6L-116.9 267.7L-114.2 263.4L-111.9 257.8L-110.0 250.8L-108.6 242.4L-107.5 232.8L-106.9 221.7L-106.6 209.3L-106.2 185.4L-105.6 161.5L-104.7 137.5L-103.7 113.5L-102.5 89.5L-101.1 65.5L-99.6 41.4L-97.9 17.3L-96.1 -6.8L-94.1 -30.9L-92.1 -55.1L-89.9 -79.2L-87.6 -103.4L-85.2 -127.6L-82.6 -151.8L-80.0 -176.1L-77.3 -200.3L-74.5 -224.6L-71.7 -248.8L-68.7 -273.1L-65.7 -297.5L-35.3 -298.8L-4.9 -299.4L-5.8 -274.5L-6.8 -249.5L-7.7 -224.6L-8.7 -199.7L-9.6 -174.8L-10.6 -149.9L-11.5 -125.0L-12.5 -100.1L-13.4 -75.2L-14.4 -50.3L-15.3 -25.3L-16.2 -0.4L-17.1 24.5L-17.9 49.4L-18.7 74.3L-19.5 99.2L-20.2 124.0L-20.9 148.9L-21.6 173.8L-22.2 198.7L-22.7 223.6L-23.2 248.5L-23.6 273.4L-23.9 298.2L-24.1 323.1L-24.9 349.4L-26.9 372.8L-30.2 393.4L-34.5 411.2L-39.8 426.0L-46.2 437.8L-53.7 446.6L-62.4 452.4L-72.3 455.0L-83.6 454.4L-103.9 450.2L-124.1 445.0L-143.5 437.7L-161.6 427.4L-178.9 414.3L-195.2 398.9L-210.4 381.4L-224.4 362.0L-236.6 340.7L-246.8 317.5L-254.3 292.3L-258.7 264.9L-260.3 243.8L-261.2 222.5L-261.5 201.1L-261.3 179.5L-260.4 157.8L-259.1 135.9L-257.3 113.8L-255.1 91.7L-252.4 69.4L-249.3 46.9L-245.9 24.4L-242.1 1.7L-237.9 -21.1L-233.5 -44.0L-228.7 -67.0L-223.6 -90.2L-218.3 -113.4L-212.6 -136.7L-206.7 -160.2L-200.6 -183.7L-194.2 -207.4L-187.6 -231.1L-180.7 -254.9L-173.6 -278.8Z" fill="#08060D" stroke="#08060D" stroke-width="24" stroke-linejoin="round"/><clipPath id="kb"><path d="M-173.6 -278.8L-143.0 -283.1L-112.4 -286.5L-116.3 -262.8L-120.0 -239.1L-123.6 -215.4L-126.9 -191.8L-130.2 -168.2L-133.2 -144.6L-136.1 -121.0L-138.8 -97.5L-141.3 -73.9L-143.7 -50.5L-145.9 -27.0L-147.8 -3.6L-149.6 19.8L-151.2 43.1L-152.5 66.5L-153.7 89.8L-154.6 113.0L-155.2 136.2L-155.6 159.4L-155.7 182.6L-155.5 205.7L-155.0 217.9L-153.8 228.8L-152.2 238.5L-150.1 247.0L-147.5 254.3L-144.4 260.4L-140.9 265.3L-137.0 268.9L-132.6 271.3L-127.8 272.4L-123.7 272.2L-120.1 270.6L-116.9 267.7L-114.2 263.4L-111.9 257.8L-110.0 250.8L-108.6 242.4L-107.5 232.8L-106.9 221.7L-106.6 209.3L-106.2 185.4L-105.6 161.5L-104.7 137.5L-103.7 113.5L-102.5 89.5L-101.1 65.5L-99.6 41.4L-97.9 17.3L-96.1 -6.8L-94.1 -30.9L-92.1 -55.1L-89.9 -79.2L-87.6 -103.4L-85.2 -127.6L-82.6 -151.8L-80.0 -176.1L-77.3 -200.3L-74.5 -224.6L-71.7 -248.8L-68.7 -273.1L-65.7 -297.5L-35.3 -298.8L-4.9 -299.4L-5.8 -274.5L-6.8 -249.5L-7.7 -224.6L-8.7 -199.7L-9.6 -174.8L-10.6 -149.9L-11.5 -125.0L-12.5 -100.1L-13.4 -75.2L-14.4 -50.3L-15.3 -25.3L-16.2 -0.4L-17.1 24.5L-17.9 49.4L-18.7 74.3L-19.5 99.2L-20.2 124.0L-20.9 148.9L-21.6 173.8L-22.2 198.7L-22.7 223.6L-23.2 248.5L-23.6 273.4L-23.9 298.2L-24.1 323.1L-24.9 349.4L-26.9 372.8L-30.2 393.4L-34.5 411.2L-39.8 426.0L-46.2 437.8L-53.7 446.6L-62.4 452.4L-72.3 455.0L-83.6 454.4L-103.9 450.2L-124.1 445.0L-143.5 437.7L-161.6 427.4L-178.9 414.3L-195.2 398.9L-210.4 381.4L-224.4 362.0L-236.6 340.7L-246.8 317.5L-254.3 292.3L-258.7 264.9L-260.3 243.8L-261.2 222.5L-261.5 201.1L-261.3 179.5L-260.4 157.8L-259.1 135.9L-257.3 113.8L-255.1 91.7L-252.4 69.4L-249.3 46.9L-245.9 24.4L-242.1 1.7L-237.9 -21.1L-233.5 -44.0L-228.7 -67.0L-223.6 -90.2L-218.3 -113.4L-212.6 -136.7L-206.7 -160.2L-200.6 -183.7L-194.2 -207.4L-187.6 -231.1L-180.7 -254.9L-173.6 -278.8Z"/></clipPath><g clip-path="url(#kb)"><path class="pc c" data-part="bass" role="button" tabindex="0" aria-pressed="false" aria-label="Bass" d="M-173.6 -278.8L-143.0 -283.1L-112.4 -286.5L-116.3 -262.8L-120.0 -239.1L-123.6 -215.4L-126.9 -191.8L-130.2 -168.2L-133.2 -144.6L-136.1 -121.0L-138.8 -97.5L-141.3 -73.9L-143.7 -50.5L-145.9 -27.0L-147.8 -3.6L-149.6 19.8L-151.2 43.1L-152.5 66.5L-153.7 89.8L-154.6 113.0L-155.2 136.2L-155.6 159.4L-155.7 182.6L-155.5 205.7L-155.0 217.9L-153.8 228.8L-152.2 238.5L-150.1 247.0L-147.5 254.3L-144.4 260.4L-140.9 265.3L-137.0 268.9L-132.6 271.3L-127.8 272.4L-123.7 272.2L-120.1 270.6L-116.9 267.7L-114.2 263.4L-111.9 257.8L-110.0 250.8L-108.6 242.4L-107.5 232.8L-106.9 221.7L-106.6 209.3L-106.2 185.4L-105.6 161.5L-104.7 137.5L-103.7 113.5L-102.5 89.5L-101.1 65.5L-99.6 41.4L-97.9 17.3L-96.1 -6.8L-94.1 -30.9L-92.1 -55.1L-89.9 -79.2L-87.6 -103.4L-85.2 -127.6L-82.6 -151.8L-80.0 -176.1L-77.3 -200.3L-74.5 -224.6L-71.7 -248.8L-68.7 -273.1L-65.7 -297.5L-35.3 -298.8L-4.9 -299.4L-5.8 -274.5L-6.8 -249.5L-7.7 -224.6L-8.7 -199.7L-9.6 -174.8L-10.6 -149.9L-11.5 -125.0L-12.5 -100.1L-13.4 -75.2L-14.4 -50.3L-15.3 -25.3L-16.2 -0.4L-17.1 24.5L-17.9 49.4L-18.7 74.3L-19.5 99.2L-20.2 124.0L-20.9 148.9L-21.6 173.8L-22.2 198.7L-22.7 223.6L-23.2 248.5L-23.6 273.4L-23.9 298.2L-24.1 323.1L-24.9 349.4L-26.9 372.8L-30.2 393.4L-34.5 411.2L-39.8 426.0L-46.2 437.8L-53.7 446.6L-62.4 452.4L-72.3 455.0L-83.6 454.4L-103.9 450.2L-124.1 445.0L-143.5 437.7L-161.6 427.4L-178.9 414.3L-195.2 398.9L-210.4 381.4L-224.4 362.0L-236.6 340.7L-246.8 317.5L-254.3 292.3L-258.7 264.9L-260.3 243.8L-261.2 222.5L-261.5 201.1L-261.3 179.5L-260.4 157.8L-259.1 135.9L-257.3 113.8L-255.1 91.7L-252.4 69.4L-249.3 46.9L-245.9 24.4L-242.1 1.7L-237.9 -21.1L-233.5 -44.0L-228.7 -67.0L-223.6 -90.2L-218.3 -113.4L-212.6 -136.7L-206.7 -160.2L-200.6 -183.7L-194.2 -207.4L-187.6 -231.1L-180.7 -254.9L-173.6 -278.8Z"/><path class="pc p" data-part="perc" role="button" tabindex="0" aria-pressed="false" aria-label="Percussion" d="M-306.7 179.8L-284.0 178.8L-261.2 177.1L-238.1 174.8L-214.9 172.0L-191.6 168.7L-168.1 165.0L-144.4 160.8L-120.6 156.3L-96.7 151.5L-72.7 146.3L-48.6 140.9L-24.3 135.2L0.0 129.4L0.0 154.9L0.0 180.5L0.0 206.1L0.0 231.7L0.0 257.3L0.0 282.9L0.0 308.5L0.0 334.1L0.0 359.6L0.0 385.2L0.0 410.8L0.0 436.4L0.0 462.0L-17.6 461.7L-35.2 460.7L-52.8 459.0L-70.4 456.6L-88.0 453.6L-105.5 449.8L-123.1 445.3L-140.7 440.0L-158.3 434.0L-175.9 427.2L-193.5 419.5L-211.1 411.0L-228.7 401.4L-240.6 379.3L-251.4 357.1L-261.1 335.0L-269.9 312.8L-277.8 290.6L-285.0 268.5L-291.4 246.3L-297.1 224.2L-302.2 202.0L-306.7 179.8Z"/><path class="ln" d="M-307.9 173.4L-285.1 172.2L-262.1 170.4L-239.0 168.0L-215.6 165.1L-192.2 161.7L-168.6 157.8L-144.8 153.6L-121.0 149.0L-97.0 144.1L-72.9 139.0L-48.7 133.5L-24.4 127.8L0.0 122.0L0.0 136.8L-24.3 142.6L-48.4 148.3L-72.5 153.7L-96.5 158.8L-120.3 163.6L-144.0 168.0L-167.5 172.1L-190.9 175.7L-214.2 179.0L-237.3 181.7L-260.2 183.8L-282.9 185.4L-305.5 186.3L-307.9 173.4Z"/></g><path d="M9.8 -308.6L34.2 -308.1L58.6 -307.0L83.1 -305.4L88.9 -281.0L94.6 -256.6L100.3 -232.2L106.0 -207.9L111.6 -183.7L117.1 -159.5L122.5 -135.3L127.8 -111.2L132.9 -87.2L137.9 -63.2L141.8 -86.5L145.5 -109.8L148.8 -133.0L151.9 -156.1L154.7 -179.1L157.1 -202.0L159.2 -224.8L160.8 -247.5L162.0 -270.1L162.7 -292.6L162.9 -315.0L185.8 -310.6L208.6 -305.7L231.5 -300.0L237.0 -277.5L241.9 -255.0L246.3 -232.5L250.1 -209.9L253.6 -187.4L256.5 -164.9L259.0 -142.3L261.1 -119.8L262.8 -97.2L264.1 -74.7L265.0 -52.1L265.6 -29.5L265.7 -7.0L265.4 15.6L264.8 38.2L263.8 60.8L262.4 83.4L260.6 106.0L258.5 128.6L255.9 151.2L252.9 173.9L249.5 196.5L245.6 219.1L241.3 241.8L236.4 264.4L231.1 287.1L225.2 309.7L218.7 332.4L211.6 355.1L203.8 377.7L195.1 400.4L185.6 423.1L176.2 415.3L165.7 406.5L154.0 396.9L141.3 386.5L146.2 362.9L150.6 339.3L154.6 315.7L158.2 292.1L161.4 268.5L164.2 244.9L166.8 221.3L169.0 197.7L170.9 174.0L172.6 150.4L173.9 126.8L175.0 103.2L167.8 126.9L160.5 150.7L153.0 174.6L145.4 198.6L137.8 222.8L130.0 247.0L122.2 271.2L118.2 247.4L113.8 223.3L108.9 199.2L103.7 175.0L98.2 150.6L92.4 126.2L90.7 150.9L88.8 175.6L86.7 200.4L84.6 225.1L82.3 249.9L79.9 274.7L77.3 299.4L74.6 324.2L71.8 349.0L68.7 373.9L65.6 398.7L45.9 415.2L27.0 431.3L9.1 446.9L-7.8 461.9L-7.7 437.9L-7.5 413.8L-7.2 389.7L-6.9 365.6L-6.5 341.6L-6.1 317.5L-5.6 293.4L-5.1 269.3L-4.5 245.3L-3.9 221.2L-3.3 197.1L-2.7 173.0L-2.0 148.9L-1.4 124.9L-0.7 100.8L0.0 76.7L0.7 52.6L1.4 28.5L2.1 4.4L2.8 -19.6L3.5 -43.7L4.1 -67.8L4.8 -91.9L5.5 -116.0L6.1 -140.0L6.7 -164.1L7.3 -188.2L7.9 -212.3L8.4 -236.3L8.9 -260.4L9.4 -284.5L9.8 -308.6Z" fill="#08060D" stroke="#08060D" stroke-width="24" stroke-linejoin="round"/><clipPath id="kc"><path d="M9.8 -308.6L34.2 -308.1L58.6 -307.0L83.1 -305.4L88.9 -281.0L94.6 -256.6L100.3 -232.2L106.0 -207.9L111.6 -183.7L117.1 -159.5L122.5 -135.3L127.8 -111.2L132.9 -87.2L137.9 -63.2L141.8 -86.5L145.5 -109.8L148.8 -133.0L151.9 -156.1L154.7 -179.1L157.1 -202.0L159.2 -224.8L160.8 -247.5L162.0 -270.1L162.7 -292.6L162.9 -315.0L185.8 -310.6L208.6 -305.7L231.5 -300.0L237.0 -277.5L241.9 -255.0L246.3 -232.5L250.1 -209.9L253.6 -187.4L256.5 -164.9L259.0 -142.3L261.1 -119.8L262.8 -97.2L264.1 -74.7L265.0 -52.1L265.6 -29.5L265.7 -7.0L265.4 15.6L264.8 38.2L263.8 60.8L262.4 83.4L260.6 106.0L258.5 128.6L255.9 151.2L252.9 173.9L249.5 196.5L245.6 219.1L241.3 241.8L236.4 264.4L231.1 287.1L225.2 309.7L218.7 332.4L211.6 355.1L203.8 377.7L195.1 400.4L185.6 423.1L176.2 415.3L165.7 406.5L154.0 396.9L141.3 386.5L146.2 362.9L150.6 339.3L154.6 315.7L158.2 292.1L161.4 268.5L164.2 244.9L166.8 221.3L169.0 197.7L170.9 174.0L172.6 150.4L173.9 126.8L175.0 103.2L167.8 126.9L160.5 150.7L153.0 174.6L145.4 198.6L137.8 222.8L130.0 247.0L122.2 271.2L118.2 247.4L113.8 223.3L108.9 199.2L103.7 175.0L98.2 150.6L92.4 126.2L90.7 150.9L88.8 175.6L86.7 200.4L84.6 225.1L82.3 249.9L79.9 274.7L77.3 299.4L74.6 324.2L71.8 349.0L68.7 373.9L65.6 398.7L45.9 415.2L27.0 431.3L9.1 446.9L-7.8 461.9L-7.7 437.9L-7.5 413.8L-7.2 389.7L-6.9 365.6L-6.5 341.6L-6.1 317.5L-5.6 293.4L-5.1 269.3L-4.5 245.3L-3.9 221.2L-3.3 197.1L-2.7 173.0L-2.0 148.9L-1.4 124.9L-0.7 100.8L0.0 76.7L0.7 52.6L1.4 28.5L2.1 4.4L2.8 -19.6L3.5 -43.7L4.1 -67.8L4.8 -91.9L5.5 -116.0L6.1 -140.0L6.7 -164.1L7.3 -188.2L7.9 -212.3L8.4 -236.3L8.9 -260.4L9.4 -284.5L9.8 -308.6Z"/></clipPath><g clip-path="url(#kc)"><path class="pc p" data-part="chords" role="button" tabindex="0" aria-pressed="false" aria-label="Chords" d="M9.8 -308.6L34.2 -308.1L58.6 -307.0L83.1 -305.4L88.9 -281.0L94.6 -256.6L100.3 -232.2L106.0 -207.9L111.6 -183.7L117.1 -159.5L122.5 -135.3L127.8 -111.2L132.9 -87.2L137.9 -63.2L141.8 -86.5L145.5 -109.8L148.8 -133.0L151.9 -156.1L154.7 -179.1L157.1 -202.0L159.2 -224.8L160.8 -247.5L162.0 -270.1L162.7 -292.6L162.9 -315.0L185.8 -310.6L208.6 -305.7L231.5 -300.0L237.0 -277.5L241.9 -255.0L246.3 -232.5L250.1 -209.9L253.6 -187.4L256.5 -164.9L259.0 -142.3L261.1 -119.8L262.8 -97.2L264.1 -74.7L265.0 -52.1L265.6 -29.5L265.7 -7.0L265.4 15.6L264.8 38.2L263.8 60.8L262.4 83.4L260.6 106.0L258.5 128.6L255.9 151.2L252.9 173.9L249.5 196.5L245.6 219.1L241.3 241.8L236.4 264.4L231.1 287.1L225.2 309.7L218.7 332.4L211.6 355.1L203.8 377.7L195.1 400.4L185.6 423.1L176.2 415.3L165.7 406.5L154.0 396.9L141.3 386.5L146.2 362.9L150.6 339.3L154.6 315.7L158.2 292.1L161.4 268.5L164.2 244.9L166.8 221.3L169.0 197.7L170.9 174.0L172.6 150.4L173.9 126.8L175.0 103.2L167.8 126.9L160.5 150.7L153.0 174.6L145.4 198.6L137.8 222.8L130.0 247.0L122.2 271.2L118.2 247.4L113.8 223.3L108.9 199.2L103.7 175.0L98.2 150.6L92.4 126.2L90.7 150.9L88.8 175.6L86.7 200.4L84.6 225.1L82.3 249.9L79.9 274.7L77.3 299.4L74.6 324.2L71.8 349.0L68.7 373.9L65.6 398.7L45.9 415.2L27.0 431.3L9.1 446.9L-7.8 461.9L-7.7 437.9L-7.5 413.8L-7.2 389.7L-6.9 365.6L-6.5 341.6L-6.1 317.5L-5.6 293.4L-5.1 269.3L-4.5 245.3L-3.9 221.2L-3.3 197.1L-2.7 173.0L-2.0 148.9L-1.4 124.9L-0.7 100.8L0.0 76.7L0.7 52.6L1.4 28.5L2.1 4.4L2.8 -19.6L3.5 -43.7L4.1 -67.8L4.8 -91.9L5.5 -116.0L6.1 -140.0L6.7 -164.1L7.3 -188.2L7.9 -212.3L8.4 -236.3L8.9 -260.4L9.4 -284.5L9.8 -308.6Z"/><path class="pc c" data-part="arp" role="button" tabindex="0" aria-pressed="false" aria-label="Arpeggio" d="M-18.1 133.7L5.2 128.1L28.6 122.2L52.1 116.3L75.6 110.2L99.3 104.0L122.9 97.7L146.7 91.3L170.4 85.0L194.3 78.6L218.1 72.2L242.0 65.8L265.9 59.5L289.9 53.3L288.6 75.8L286.9 98.3L284.8 120.8L282.2 143.4L279.1 165.9L275.5 188.4L271.5 210.9L266.9 233.5L261.7 256.0L256.0 278.5L249.6 301.0L242.5 323.5L234.7 346.1L226.0 368.6L216.4 391.1L205.8 413.6L187.6 422.2L169.3 429.9L151.1 436.6L132.9 442.5L114.6 447.6L96.4 451.8L78.1 455.3L59.9 458.1L41.7 460.1L23.4 461.4L5.2 462.0L-13.1 461.8L-13.7 436.6L-14.4 411.3L-14.9 386.1L-15.4 360.9L-15.9 335.6L-16.3 310.4L-16.6 285.2L-17.0 259.9L-17.2 234.7L-17.5 209.5L-17.7 184.2L-17.9 159.0L-18.1 133.7Z"/><path class="ln" d="M-18.1 126.4L5.2 120.7L28.7 114.9L52.2 108.9L75.8 102.8L99.4 96.7L123.1 90.4L146.9 84.1L170.7 77.8L194.5 71.5L218.4 65.2L242.3 59.0L266.2 52.8L290.1 46.7L289.5 59.9L265.6 66.3L241.7 72.7L217.8 79.2L194.0 85.6L170.2 92.1L146.4 98.5L122.7 104.9L99.1 111.3L75.5 117.5L52.0 123.6L28.6 129.6L5.2 135.5L-18.0 141.1L-18.1 126.4Z"/></g><path d="M-326.7 -326.7L-307.5 -344.8L-288.2 -361.0L-269.0 -375.6L-249.8 -388.6L-230.6 -400.3L-211.4 -410.8L-192.2 -420.1L-172.9 -428.4L-153.7 -435.7L-134.5 -442.0L-115.3 -447.4L-96.1 -451.9L-76.9 -455.6L-57.6 -458.4L-38.4 -460.4L-19.2 -461.6L0.0 -462.0L19.2 -461.6L38.4 -460.4L57.6 -458.4L76.9 -455.6L96.1 -451.9L115.3 -447.4L134.5 -442.0L153.7 -435.7L172.9 -428.4L192.2 -420.1L211.4 -410.8L230.6 -400.3L249.8 -388.6L269.0 -375.6L288.2 -361.0L307.5 -344.8L326.7 -326.7L345.2 -307.1L361.7 -287.5L376.4 -267.9L357.6 -279.5L338.7 -289.7L319.6 -298.5L300.4 -306.2L281.0 -312.9L261.5 -318.6L241.9 -323.5L222.1 -327.5L202.2 -330.8L182.1 -333.5L162.0 -335.4L141.7 -336.7L121.3 -337.4L100.7 -337.6L80.1 -337.2L59.3 -336.3L38.4 -334.9L17.4 -332.9L-3.7 -330.6L-25.0 -327.7L-46.3 -324.4L-67.8 -320.6L-89.3 -316.4L-111.0 -311.8L-132.8 -306.7L-154.6 -301.2L-176.6 -295.2L-198.7 -288.8L-220.9 -282.0L-243.1 -274.6L-265.5 -266.8L-287.9 -258.5L-294.8 -233.2L-300.9 -207.9L-306.2 -182.7L-310.7 -157.4L-281.1 -161.9L-251.5 -165.9L-221.9 -169.4L-228.2 -146.6L-234.1 -123.8L-239.8 -101.2L-245.2 -78.7L-250.2 -56.3L-279.7 -55.1L-309.1 -53.7L-310.3 -31.7L-310.9 -9.8L-311.2 12.1L-311.0 34.0L-310.3 55.8L-309.2 77.7L-307.6 99.6L-305.5 121.4L-302.9 143.2L-299.9 165.1L-296.3 186.9L-292.1 208.7L-287.4 230.5L-282.1 252.2L-276.1 274.0L-269.5 295.8L-262.1 317.5L-253.9 339.2L-244.8 361.0L-234.7 382.7L-223.5 404.4L-240.7 394.4L-257.9 383.3L-275.1 371.2L-292.3 357.8L-309.5 343.0L-326.7 326.7L-344.8 307.5L-361.0 288.2L-375.6 269.0L-388.6 249.8L-400.3 230.6L-410.8 211.4L-420.1 192.2L-428.4 172.9L-435.7 153.7L-442.0 134.5L-447.4 115.3L-451.9 96.1L-455.6 76.9L-458.4 57.6L-460.4 38.4L-461.6 19.2L-462.0 0.0L-461.6 -19.2L-460.4 -38.4L-458.4 -57.6L-455.6 -76.9L-451.9 -96.1L-447.4 -115.3L-442.0 -134.5L-435.7 -153.7L-428.4 -172.9L-420.1 -192.2L-410.8 -211.4L-400.3 -230.6L-388.6 -249.8L-375.6 -269.0L-361.0 -288.2L-344.8 -307.5L-326.7 -326.7Z" fill="#08060D" stroke="#08060D" stroke-width="24" stroke-linejoin="round"/><clipPath id="ka"><path d="M-326.7 -326.7L-307.5 -344.8L-288.2 -361.0L-269.0 -375.6L-249.8 -388.6L-230.6 -400.3L-211.4 -410.8L-192.2 -420.1L-172.9 -428.4L-153.7 -435.7L-134.5 -442.0L-115.3 -447.4L-96.1 -451.9L-76.9 -455.6L-57.6 -458.4L-38.4 -460.4L-19.2 -461.6L0.0 -462.0L19.2 -461.6L38.4 -460.4L57.6 -458.4L76.9 -455.6L96.1 -451.9L115.3 -447.4L134.5 -442.0L153.7 -435.7L172.9 -428.4L192.2 -420.1L211.4 -410.8L230.6 -400.3L249.8 -388.6L269.0 -375.6L288.2 -361.0L307.5 -344.8L326.7 -326.7L345.2 -307.1L361.7 -287.5L376.4 -267.9L357.6 -279.5L338.7 -289.7L319.6 -298.5L300.4 -306.2L281.0 -312.9L261.5 -318.6L241.9 -323.5L222.1 -327.5L202.2 -330.8L182.1 -333.5L162.0 -335.4L141.7 -336.7L121.3 -337.4L100.7 -337.6L80.1 -337.2L59.3 -336.3L38.4 -334.9L17.4 -332.9L-3.7 -330.6L-25.0 -327.7L-46.3 -324.4L-67.8 -320.6L-89.3 -316.4L-111.0 -311.8L-132.8 -306.7L-154.6 -301.2L-176.6 -295.2L-198.7 -288.8L-220.9 -282.0L-243.1 -274.6L-265.5 -266.8L-287.9 -258.5L-294.8 -233.2L-300.9 -207.9L-306.2 -182.7L-310.7 -157.4L-281.1 -161.9L-251.5 -165.9L-221.9 -169.4L-228.2 -146.6L-234.1 -123.8L-239.8 -101.2L-245.2 -78.7L-250.2 -56.3L-279.7 -55.1L-309.1 -53.7L-310.3 -31.7L-310.9 -9.8L-311.2 12.1L-311.0 34.0L-310.3 55.8L-309.2 77.7L-307.6 99.6L-305.5 121.4L-302.9 143.2L-299.9 165.1L-296.3 186.9L-292.1 208.7L-287.4 230.5L-282.1 252.2L-276.1 274.0L-269.5 295.8L-262.1 317.5L-253.9 339.2L-244.8 361.0L-234.7 382.7L-223.5 404.4L-240.7 394.4L-257.9 383.3L-275.1 371.2L-292.3 357.8L-309.5 343.0L-326.7 326.7L-344.8 307.5L-361.0 288.2L-375.6 269.0L-388.6 249.8L-400.3 230.6L-410.8 211.4L-420.1 192.2L-428.4 172.9L-435.7 153.7L-442.0 134.5L-447.4 115.3L-451.9 96.1L-455.6 76.9L-458.4 57.6L-460.4 38.4L-461.6 19.2L-462.0 0.0L-461.6 -19.2L-460.4 -38.4L-458.4 -57.6L-455.6 -76.9L-451.9 -96.1L-447.4 -115.3L-442.0 -134.5L-435.7 -153.7L-428.4 -172.9L-420.1 -192.2L-410.8 -211.4L-400.3 -230.6L-388.6 -249.8L-375.6 -269.0L-361.0 -288.2L-344.8 -307.5L-326.7 -326.7Z"/></clipPath><g clip-path="url(#ka)"><path class="pc y" data-part="drums" role="button" tabindex="0" aria-pressed="false" aria-label="Drums" d="M-326.7 -326.7L-307.5 -344.8L-288.2 -361.0L-269.0 -375.6L-249.8 -388.6L-230.6 -400.3L-211.4 -410.8L-192.2 -420.1L-172.9 -428.4L-153.7 -435.7L-134.5 -442.0L-115.3 -447.4L-96.1 -451.9L-76.9 -455.6L-57.6 -458.4L-38.4 -460.4L-19.2 -461.6L0.0 -462.0L19.2 -461.6L38.4 -460.4L57.6 -458.4L76.9 -455.6L96.1 -451.9L115.3 -447.4L134.5 -442.0L153.7 -435.7L172.9 -428.4L192.2 -420.1L211.4 -410.8L230.6 -400.3L249.8 -388.6L269.0 -375.6L288.2 -361.0L307.5 -344.8L326.7 -326.7L345.2 -307.1L361.7 -287.5L376.4 -267.9L357.6 -279.5L338.7 -289.7L319.6 -298.5L300.4 -306.2L281.0 -312.9L261.5 -318.6L241.9 -323.5L222.1 -327.5L202.2 -330.8L182.1 -333.5L162.0 -335.4L141.7 -336.7L121.3 -337.4L100.7 -337.6L80.1 -337.2L59.3 -336.3L38.4 -334.9L17.4 -332.9L-3.7 -330.6L-25.0 -327.7L-46.3 -324.4L-67.8 -320.6L-89.3 -316.4L-111.0 -311.8L-132.8 -306.7L-154.6 -301.2L-176.6 -295.2L-198.7 -288.8L-220.9 -282.0L-243.1 -274.6L-265.5 -266.8L-287.9 -258.5L-294.8 -233.2L-300.9 -207.9L-306.2 -182.7L-310.7 -157.4L-281.1 -161.9L-251.5 -165.9L-221.9 -169.4L-228.2 -146.6L-234.1 -123.8L-239.8 -101.2L-245.2 -78.7L-250.2 -56.3L-279.7 -55.1L-309.1 -53.7L-310.3 -31.7L-310.9 -9.8L-311.2 12.1L-311.0 34.0L-310.3 55.8L-309.2 77.7L-307.6 99.6L-305.5 121.4L-302.9 143.2L-299.9 165.1L-296.3 186.9L-292.1 208.7L-287.4 230.5L-282.1 252.2L-276.1 274.0L-269.5 295.8L-262.1 317.5L-253.9 339.2L-244.8 361.0L-234.7 382.7L-223.5 404.4L-240.7 394.4L-257.9 383.3L-275.1 371.2L-292.3 357.8L-309.5 343.0L-326.7 326.7L-344.8 307.5L-361.0 288.2L-375.6 269.0L-388.6 249.8L-400.3 230.6L-410.8 211.4L-420.1 192.2L-428.4 172.9L-435.7 153.7L-442.0 134.5L-447.4 115.3L-451.9 96.1L-455.6 76.9L-458.4 57.6L-460.4 38.4L-461.6 19.2L-462.0 0.0L-461.6 -19.2L-460.4 -38.4L-458.4 -57.6L-455.6 -76.9L-451.9 -96.1L-447.4 -115.3L-442.0 -134.5L-435.7 -153.7L-428.4 -172.9L-420.1 -192.2L-410.8 -211.4L-400.3 -230.6L-388.6 -249.8L-375.6 -269.0L-361.0 -288.2L-344.8 -307.5L-326.7 -326.7Z"/><path class="pc p" data-part="hats" role="button" tabindex="0" aria-pressed="false" aria-label="Hi-hats" d="M-429.6 169.9L-406.9 174.3L-384.0 177.4L-360.8 179.3L-337.4 180.1L-313.7 180.0L-289.9 179.1L-285.7 202.1L-280.8 225.0L-275.4 248.0L-269.3 270.9L-262.5 293.9L-255.0 316.8L-246.6 339.8L-237.4 362.7L-227.1 385.7L-215.6 408.6L-234.1 398.3L-252.6 386.8L-271.1 374.1L-289.7 359.9L-308.2 344.2L-326.7 326.7L-343.2 309.3L-358.2 291.8L-371.7 274.4L-383.9 257.0L-395.0 239.6L-405.1 222.1L-414.2 204.7L-422.3 187.3L-429.6 169.9Z"/><path class="ln" d="M-431.7 164.6L-408.8 168.8L-385.7 171.6L-362.3 173.3L-338.7 173.9L-315.0 173.7L-291.0 172.6L-288.8 185.7L-312.4 186.4L-335.9 186.3L-359.2 185.2L-382.2 183.1L-405.0 179.8L-427.5 175.1L-431.7 164.6Z"/><path class="pc p" data-part="mix" role="button" tabindex="0" aria-pressed="false" aria-label="Shuffle the tune" d="M228.7 -401.4L248.3 -389.6L267.9 -376.4L287.5 -361.7L307.1 -345.2L326.7 -326.7L344.3 -308.0L360.2 -289.3L374.4 -270.7L387.2 -252.0L398.7 -233.3L409.1 -214.7L418.4 -196.0L395.8 -206.0L373.3 -215.1L350.8 -223.2L328.3 -230.6L305.7 -237.3L283.2 -243.4L260.7 -248.8L238.1 -253.8L215.6 -258.1L193.1 -262.0L170.6 -265.4L148.0 -268.4L125.5 -270.9L140.1 -287.0L153.9 -302.6L167.0 -317.6L179.2 -332.0L190.5 -345.7L200.7 -358.7L209.8 -370.8L217.5 -382.0L223.9 -392.3L228.7 -401.4Z"/><path class="ln" d="M224.1 -404.0L234.6 -398.0L230.0 -389.2L223.9 -379.3L216.3 -368.4L207.4 -356.6L197.3 -343.9L186.2 -330.5L174.2 -316.3L161.2 -301.5L147.5 -286.0L133.0 -270.1L119.7 -271.5L134.3 -287.7L148.3 -303.5L161.4 -318.6L173.8 -333.2L185.2 -347.1L195.5 -360.2L204.7 -372.6L212.6 -384.0L219.2 -394.5L224.1 -404.0Z"/></g><circle r="472" fill="none" stroke="#08060D" stroke-width="26" pointer-events="none"/></g></svg></div>
       </section>
-
-      <!-- Plugin list -->
-      <section class="section fumu-listing">
-        <div class="container">
-
-          <!-- Not a plugin: a standalone Mac app. It sits at the top because it
-               is the newest thing here, and the platform line says plainly what
-               it is so nobody expects it to load in a DAW. -->
-          <article class="fumu-row" id="infinite-crate">
-            <div class="fumu-row-art">
-              <!-- pixelated, because it is pixel art: the card scales this well
-                   past 1024 on a wide screen and smoothing turns Digby to mush. -->
-              <img src="../assets/images/infinite-crate-icon.png" alt="Infinite Crate"
-                   style="image-rendering:pixelated" onerror="this.style.display='none'">
-            </div>
-            <div class="fumu-row-copy">
-              <div class="fumu-row-meta">
-                <h2>Infinite Crate</h2>
-                <span class="fumu-row-price">Free &middot; Beta</span>
-              </div>
-              <div class="fumu-row-platform">Standalone app &middot; macOS, Apple Silicon &middot; Sample generation</div>
-              <p>Type what you want to hear &mdash; a dusty &rsquo;70s soul break at
-                94 BPM, a kalimba loop in F minor, a drone from a future that never
-                arrived &mdash; and get an original sample back about ten seconds
-                later. Or drop in a loop you already have and it works from that
-                audio instead of your description. It all runs on your own machine:
-                no account, no upload, no subscription.</p>
-              <ul class="fumu-row-features">
-                <li>Runs entirely offline on your Mac &mdash; nothing is ever uploaded</li>
-                <li>Ask in plain words, or drop in a sample and it takes the feel and the tone</li>
-                <li>Loops come out in bars, seamless, at your tempo and in your key</li>
-                <li>Drag straight into Ableton or any DAW</li>
-                <li>Unsigned beta &mdash; the download page shows how to open it the first time</li>
-              </ul>
-              <div class="fumu-row-actions">
-                <a class="btn btn-primary" href="../infinite-crate/">Get the test build</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="fumu-row" id="waverider">
-            <div class="fumu-row-art">
-              <img src="https://public-files.gumroad.com/79h3crp112cssyshn5fyinspxqky" alt="WaveRider" onerror="this.style.display='none'">
-            </div>
-            <div class="fumu-row-copy">
-              <div class="fumu-row-meta">
-                <h2>WaveRider</h2>
-                <span class="fumu-row-price">Free</span>
-              </div>
-              <div class="fumu-row-platform">VST · AU · Mac &amp; Windows · Hybrid Synth</div>
-              <p>WaveRider is a hybrid granular/wavetable synthesizer — wild bold sound, ultra-lightweight CPU. Load any sample and transform it into roaring leads, deep bass lines, evolving pads, and crunchy futuristic textures. A new synthesis method that blends granular and wavetable approaches with a distinct, modern, expressive character.</p>
-              <ul class="fumu-row-features">
-                <li>Wavedriving engine — unique granular + wavetable hybrid synthesis</li>
-                <li>Drag-and-drop any sample to transform it instantly</li>
-                <li>4 LFOs + 4 envelopes with fully assignable modulation</li>
-                <li>Unison and stereo spread (pan, position, size, pitch)</li>
-                <li>Fast randomization for quick sound discovery</li>
-                <li>Mac (AU + VST3, Intel &amp; Apple Silicon) · Windows (VST3 64-bit)</li>
-              </ul>
-              <div class="fumu-row-actions">
-                <a class="btn btn-primary" href="https://3586583270490.gumroad.com/l/WaveRider" target="_blank" rel="noopener noreferrer">Download free</a>
-                <a class="btn btn-secondary" href="https://3586583270490.gumroad.com/l/WaveRider" target="_blank" rel="noopener noreferrer">Gumroad page</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="fumu-row" id="superscaler">
-            <div class="fumu-row-art">
-              <img src="https://public-files.gumroad.com/250hfdmn5b6gymnyg6ugp7h76bj9" alt="SuperScaler" onerror="this.style.display='none'">
-            </div>
-            <div class="fumu-row-copy">
-              <div class="fumu-row-meta">
-                <h2>SuperScaler</h2>
-                <span class="fumu-row-price">Free</span>
-              </div>
-              <div class="fumu-row-platform">Max for Live · Ableton Live · MIDI</div>
-              <p>SuperScaler separates harmonic intent from note entry. A Parent device captures chords or note sets; Child devices on other tracks follow that harmonic framework live. One Parent controls unlimited Child instances — multiple MIDI tracks respond as one instrument while keeping rhythmic independence. Great for improvising over changing harmony, generative setups, and live harmonic performance.</p>
-              <ul class="fumu-row-features">
-                <li>Parent/Child architecture: one Parent, unlimited Children across tracks</li>
-                <li>Real-time chord progression steering without rewriting MIDI</li>
-                <li>Works with chords, single notes, or full manual input</li>
-                <li>Keeps rhythmic independence across all tracks</li>
-                <li>Part of the FUMU MIDI Tools Bundle</li>
-              </ul>
-              <div class="fumu-row-actions">
-                <a class="btn btn-primary" href="https://3586583270490.gumroad.com/l/SuperScaler" target="_blank" rel="noopener noreferrer">Download free</a>
-                <a class="btn btn-secondary" href="https://3586583270490.gumroad.com/l/SuperScaler" target="_blank" rel="noopener noreferrer">Gumroad page</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="fumu-row" id="chordmaster">
-            <div class="fumu-row-art">
-              <img src="https://public-files.gumroad.com/idrzf01t78fk2k2mn5ordqfuq4qf" alt="ChordMaster" onerror="this.style.display='none'">
-            </div>
-            <div class="fumu-row-copy">
-              <div class="fumu-row-meta">
-                <h2>ChordMaster</h2>
-                <span class="fumu-row-price">Free</span>
-              </div>
-              <div class="fumu-row-platform">Max for Live · Ableton Live · MIDI</div>
-              <p>ChordMaster turns your keyboard into a custom harmonic instrument inside Ableton Live. Each key recalls a stored chord, and musical layout presets (Default, Fifths, Tonnetz) map harmonic relationships spatially so progressions feel natural to discover. Designed to make harmony easier to explore — nearby chords feel naturally complementary, enabling progressions that flow and feel alive.</p>
-              <ul class="fumu-row-features">
-                <li>One key = one stored chord — instant playable chord map</li>
-                <li>Musical layout presets: Default, Fifths, Tonnetz</li>
-                <li>Per-chord editing: root, triad type, 7th, 9/11/13 extensions, inversions</li>
-                <li>Randomize chord and randomize all for fast harmonic exploration</li>
-                <li>Strum and humanize timing controls</li>
-                <li>Pairs naturally with SuperScaler for multi-track harmonic control</li>
-              </ul>
-              <div class="fumu-row-actions">
-                <a class="btn btn-primary" href="https://3586583270490.gumroad.com/l/ChordMaster" target="_blank" rel="noopener noreferrer">Download free</a>
-                <a class="btn btn-secondary" href="https://3586583270490.gumroad.com/l/ChordMaster" target="_blank" rel="noopener noreferrer">Gumroad page</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="fumu-row" id="livequantizer">
-            <div class="fumu-row-art">
-              <img src="https://public-files.gumroad.com/u0kj4ei411jr3vge78uu90yyg965" alt="LiveQuantizer" onerror="this.style.display='none'">
-            </div>
-            <div class="fumu-row-copy">
-              <div class="fumu-row-meta">
-                <h2>LiveQuantizer</h2>
-                <span class="fumu-row-price">Free</span>
-              </div>
-              <div class="fumu-row-platform">Max for Live · Ableton Live · MIDI</div>
-              <p>LiveQuantizer brings real-time MIDI quantization to Ableton Live while preserving your human feel. Instead of forcing everything onto a rigid grid, it listens to each note and makes a musical decision in real time — snapping, swinging, tolerating, or passing through. Useful whether you want to play live and sound tight, or stay in compositional flow without constant editor interruptions.</p>
-              <ul class="fumu-row-features">
-                <li>Real-time quantization — no post-processing, works while you play</li>
-                <li>Tolerance — slightly-off notes treated as intended, keeping groove natural</li>
-                <li>Roll Threshold — preserves flams, grace notes, quick trails</li>
-                <li>Re-Humanize — adds subtle timing variation back after quantization</li>
-                <li>Custom polyrhythmic subdivisions — divide bar into any number of steps</li>
-                <li>Part of the FUMU MIDI Tools Bundle</li>
-              </ul>
-              <div class="fumu-row-actions">
-                <a class="btn btn-primary" href="https://3586583270490.gumroad.com/l/LiveQuantizer" target="_blank" rel="noopener noreferrer">Download free</a>
-                <a class="btn btn-secondary" href="https://3586583270490.gumroad.com/l/LiveQuantizer" target="_blank" rel="noopener noreferrer">Gumroad page</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="fumu-row" id="bundle" style="border-top: 3px solid var(--ink); margin-top: 2.5rem; padding-top: 2.5rem;">
-            <div class="fumu-row-art" style="background: linear-gradient(135deg, var(--yellow), var(--magenta)); display:flex; align-items:center; justify-content:center; padding: 2rem;">
-              <div style="font-family: var(--font-display); color: var(--ink); text-align:center; line-height: 1;">
-                <div style="font-size: 1rem; letter-spacing: .2em; margin-bottom: .6rem;">FUMU</div>
-                <div style="font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: .04em;">MIDI Tools</div>
-                <div style="font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: .04em;">Bundle</div>
-              </div>
-            </div>
-            <div class="fumu-row-copy">
-              <div class="fumu-row-meta">
-                <h2>FUMU MIDI Tools Bundle</h2>
-                <span class="fumu-row-price">Bundle</span>
-              </div>
-              <div class="fumu-row-platform">Max for Live · Ableton Live · All three MIDI tools</div>
-              <p>Get all three FUMU MIDI tools — SuperScaler, ChordMaster, and LiveQuantizer — together in one bundle and save. A complete real-time harmonic and rhythmic toolkit for Ableton Live: shape chord progressions across tracks, play harmony from any keyboard, and quantize live without losing your feel. Designed to work together as one creative system.</p>
-              <ul class="fumu-row-features">
-                <li><strong>SuperScaler</strong> — real-time harmonic steering across unlimited tracks</li>
-                <li><strong>ChordMaster</strong> — playable chord-per-key with musical layouts</li>
-                <li><strong>LiveQuantizer</strong> — feel-preserving real-time MIDI quantization</li>
-                <li>Save vs. buying individually</li>
-                <li>All future updates included</li>
-              </ul>
-              <div class="fumu-row-actions">
-                <a class="btn btn-primary" href="https://3586583270490.gumroad.com/l/FUMU-Midi-tools" target="_blank" rel="noopener noreferrer">Download the bundle</a>
-                <a class="btn btn-secondary" href="https://3586583270490.gumroad.com/l/FUMU-Midi-tools" target="_blank" rel="noopener noreferrer">Gumroad page</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
+      <section class="scr" id="infinite-crate" data-ink="k" aria-label="Infinite Crate" data-shot="media/infinite-crate.webp" data-ratio="1.1161">
+        <h2>Infinite Crate</h2>
+        <p class="big">Describe a sound, get a new sample in about ten seconds.</p>
+        <p>It runs on your own Mac, so nothing gets uploaded. Opening it the first time takes one extra step, shown under See more.</p>
+        <p class="fit">Free beta for Macs with Apple Silicon</p>
+        <div class="keys"><a class="btn" href="https://github.com/Gadbaruch/Hinkis/releases/download/infinite-crate-v0.1/InfiniteCrate.zip">Download</a><a class="btn alt more" href="../infinite-crate/">See more</a></div>
+        <img class="flat shot" src="media/infinite-crate.webp" width="1500" height="1344" loading="lazy" alt="Infinite Crate on screen">
       </section>
-
-      <!-- CTA -->
-      <section class="home-cta-band">
-        <div class="container home-cta-inner">
-          <h2>Questions, custom builds, bundle deals?</h2>
-          <p>Get in touch — happy to talk plugins, workflows, or one-off builds.</p>
-          <a class="btn btn-primary" href="mailto:gbhinkis@gmail.com">gbhinkis@gmail.com</a>
-        </div>
+      <section class="scr" id="ten" data-ink="w" aria-label="TEN" data-shot="media/ten.webp" data-ratio="1.7995" data-video="media/ten.mp4">
+        <h2>TEN</h2>
+        <p class="big">Your computer keyboard is a music studio.</p>
+        <p>Loop it, jam on it, play it live. It runs in your browser, with nothing to install.</p>
+        <p class="fit">Free, on a computer with a keyboard</p>
+        <div class="keys"><a class="btn" href="../ten/">Open TEN</a><a class="btn alt more" href="ten/">See more</a></div>
+        <img class="flat shot" src="media/ten.webp" width="1400" height="778" loading="lazy" alt="TEN on screen">
       </section>
-
+      <section class="scr" id="waverider" data-ink="k" aria-label="WaveRider" data-shot="media/waverider-a.webp" data-ratio="1.5672">
+        <h2>WaveRider</h2>
+        <p class="big">A synth that turns any sample into something wild.</p>
+        <p>Drop in a sound and push it into roaring leads, deep basses or slow, shifting pads.</p>
+        <p class="fit">From €10, for Mac (AU and VST3)</p>
+        <div class="keys"><a class="btn" href="https://3586583270490.gumroad.com/l/WaveRider" target="_blank" rel="noopener">Get WaveRider</a><a class="btn alt more" href="waverider/">See more</a></div>
+        <img class="flat shot" src="media/waverider-a.webp" width="1818" height="1160" loading="lazy" alt="WaveRider on screen">
+      </section>
+      <section class="scr" id="chordmaster" data-ink="w" aria-label="ChordMaster" data-shot="media/chordmaster.webp" data-ratio="2.0113" data-video="media/chordmaster.mp4">
+        <h2>ChordMaster</h2>
+        <p class="big">Every key plays a whole chord.</p>
+        <p>Neighbouring keys sound good together, so you can find a progression by feel.</p>
+        <p class="fit">Free for Ableton Live with Max for Live</p>
+        <div class="keys"><a class="btn" href="https://3586583270490.gumroad.com/l/ChordMaster" target="_blank" rel="noopener">Download</a><a class="btn alt more" href="chordmaster/">See more</a></div>
+        <img class="flat shot" src="media/chordmaster.webp" width="1070" height="532" loading="lazy" alt="ChordMaster on screen">
+      </section>
+      <section class="scr" id="superscaler" data-ink="k" aria-label="SuperScaler" data-shot="media/superscaler.webp" data-ratio="1.0081" data-video="media/superscaler.mp4">
+        <h2>SuperScaler</h2>
+        <p class="big">Change one chord and every track follows.</p>
+        <p>Play the harmony on one track. Your bass and melody move to fit it live.</p>
+        <p class="fit">Free for Ableton Live with Max for Live</p>
+        <div class="keys"><a class="btn" href="https://3586583270490.gumroad.com/l/SuperScaler" target="_blank" rel="noopener">Download</a><a class="btn alt more" href="superscaler/">See more</a></div>
+        <img class="flat shot" src="media/superscaler.webp" width="746" height="740" loading="lazy" alt="SuperScaler on screen">
+      </section>
+      <section class="scr" id="livequantizer" data-ink="k" aria-label="LiveQuantizer" data-shot="media/livequantizer.webp" data-ratio="0.7188" data-video="media/livequantizer.mp4">
+        <h2>LiveQuantizer</h2>
+        <p class="big">Tightens your timing while you play.</p>
+        <p>It catches the notes that land late and leaves the ones you meant.</p>
+        <p class="fit">Free for Ableton Live with Max for Live</p>
+        <div class="keys"><a class="btn" href="https://3586583270490.gumroad.com/l/LiveQuantizer" target="_blank" rel="noopener">Download</a><a class="btn alt more" href="livequantizer/">See more</a></div>
+        <img class="flat shot" src="media/livequantizer.webp" width="450" height="626" loading="lazy" alt="LiveQuantizer on screen">
+      </section>
     </main>
-
-    <footer class="site-footer site-footer-min">
-      <div class="container footer-inner">
-        <span class="brand-name">Gad Baruch Hinkis</span>
-        <div class="footer-copy">© 2026</div>
-      </div>
-    </footer>
-
-    <script src="../assets/js/main.js?v=69"></script>
-      <script>
-      (function() {
-        var btn = document.getElementById('nav-toggle');
-        var nav = document.getElementById('nav-links');
-        if (!btn || !nav) return;
-        btn.addEventListener('click', function() {
-          var open = nav.classList.toggle('open');
-          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        });
-        document.addEventListener('click', function(e) {
-          if (!nav.classList.contains('open')) return;
-          if (nav.contains(e.target) || btn.contains(e.target)) return;
-          nav.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-          btn.setAttribute('aria-label', 'Open menu');
-        });
-      })();
-    </script>
+    <footer class="low"><a href="../">Gad Baruch Hinkis</a><span><a href="privacy/">Privacy</a><a href="terms/">Terms</a></span></footer>
+    <script src="fumu.js?v=14"></script>
+    <script type="module" src="site.js?v=14"></script>
   </body>
 </html>
