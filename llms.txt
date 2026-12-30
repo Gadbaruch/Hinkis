@@ -1,6 +1,8 @@
 # gadbaruch.com
 
-> The website of Gad Baruch Hinkis. This file covers TEN only for now. The rest of the site is being rebuilt and is not described here yet.
+> The website of Gad Baruch Hinkis, who makes music and the tools to make it with. TEN is one piece of a larger body of work: music, apps and instruments, live shows, installations, games and ideas.
+
+Only TEN is described in detail here for now. The rest of the site is being rebuilt and will be added when it is ready. Until then, start at https://gadbaruch.com/.
 
 ## TEN
 
