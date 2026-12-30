@@ -181,6 +181,20 @@ export function findLag(rec, at, sig, max) {
   return best > 1e-3 && best / Math.sqrt(sum / max) > 6 ? lag : null;
 }
 
+// True when the sound card had to wait for the computer: the audio clock fell behind the real one, or there were holes.
+export function starved(a, b) { const w = b.w - a.w; return w > 1 && Math.max(w - (b.c - a.c), b.u - a.u) > w * .03; }
+// Does the mic hear the beat from the speakers? The beat then shows up in the take at the same small delay again and again.
+export function bleed(take, beat) {
+  const Q = 4, N = 6000, M = 720, W = N * Q, loud = Float32Array.from(voice(take).rms).sort().at(-1 - voice(take).rms.length * .05 | 0) || 0, L = []; let seen = 0;
+  const thin = (d, at, n) => { const o = new Float32Array(n); let last = 0; for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < Q; k++) s += d[at + i * Q + k] || 0; o[i] = s - last; last = s; } o[0] = 0; return o; };
+  for (let j = 0; j < 8; j++) {
+    const at = Math.round((take.data.length - W) * (j + .5) / 8), p = take.start + at; if (at < 0 || p < M * Q || p + W + M * Q > beat.length) continue;
+    const x = thin(take.data, at, N), y = thin(beat, p - M * Q, N + 2 * M); let ex = 0, ey = 0, raw = 0; for (let i = 0; i < N; i++) { ex += x[i] ** 2; ey += y[i] ** 2; raw += take.data[at + i * Q] ** 2; } if (ey < 1e-4 || Math.sqrt(raw / N) < loud * .08) continue; seen++;
+    let best = 0, lag = 0; for (let l = 0; l < 2 * M; l++) { let s = 0; for (let i = 0; i < N; i++) s += x[i] * y[l + i]; s = Math.abs(s) / Math.sqrt(ex * ey || 1); if (s > best) { best = s; lag = l; } ey += y[l + N] ** 2 - y[l] ** 2; } if (best > .25) L.push(lag);
+  }
+  return L.some(l => { const n = L.filter(x => Math.abs(x - l) <= 4).length; return n >= 3 && n >= seen * .4; });
+}
+
 // ---- making parts longer or shorter ----
 // The original beat never changes. A map lists which stretches of it play, in order: [{from, to}].
 export const mapLen = m => m.reduce((a, s) => a + s.to - s.from, 0);

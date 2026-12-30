@@ -1,6 +1,6 @@
 // The whole song, left to right, one color per part. Click a part to work on it. Its tools sit right above it.
 import { S, $, barN, pos, setPunch, seek, resizePart, locked, recording, members, save, ui, mark, say } from './main.js';
-import { piecesOf } from './edit.js'; import { focusPart, buildPage, view, columns } from './page.js';
+import { piecesOf } from './edit.js'; import { focusPart, buildPage, view, bars as beatBars } from './page.js';
 let P = [], cur = null, cutting = null; const PCT = p => p / S.len * 100 + '%'; export const bars = p => Math.max(1, Math.round((p.b - p.a) / barN()));
 // Until parts are named, the song is shown in blocks of 8 bars.
 export function parts() {
@@ -21,7 +21,7 @@ export function buildTimeline() {
 }
 export function drawTimeline() {
   if (!S.beatPk || !S.beat) return; const c = $('tlC'), r = devicePixelRatio, w = $('track').clientWidth, h = $('track').clientHeight, H = h; if (!w) return; c.width = w * r; c.height = h * r; const g = c.getContext('2d'), css = getComputedStyle(document.body), K = n => css.getPropertyValue('--' + n), X = p => p / S.len * w; g.scale(r, r);
-  for (const q of P) { g.fillStyle = q === cur ? K('ink') : K('fg'); columns(g, S.beatPk.a, 0, 0, S.len, w, q.a, Math.min(q.b, S.len), H / 2 + 3, H - 58, q === cur ? 1 : .55); }
+  for (const q of P) { g.fillStyle = q === cur ? K('ink') : `color-mix(in srgb, ${K('s' + tint(q.name))} ${K('mix')}, ${K('fg')})`; beatBars(g, S.beatPk, 0, S.len, w, q.a + 5 * S.len / w, Math.min(q.b, S.len) - 8 * S.len / w, H / 2 + 5, H - 52, q === cur ? .9 : .8); }
   // One mark per track in every part: filled where something is recorded, so you see what is still missing.
   const R = [...new Set(S.chs.map(c => c.group || c.id))].map(id => S.groups.find(g => g.id === id) || S.chs.find(c => c.id === id)), P2 = R.map(o => (o.width != null ? members(o) : [o]).flatMap(x => piecesOf(x.arr)));
   for (const q of P) { const x0 = X(q.a) + 11, room = X(q.b) - X(q.a) - 26, step = Math.min(24, room / R.length); if (step < 7) continue; R.forEach((o, i) => { const full = P2[i].some(([a, b]) => b > q.a + 2400 && a < q.b - 2400); g.beginPath(); g.roundRect(x0 + i * step, H - 15, step - 4, 7, 3.5); g.fillStyle = q === cur ? K('ink') : full ? K('c' + o.color) : K('fg'); g.globalAlpha = full ? 1 : .2; g.fill(); }); } g.globalAlpha = 1; drawView();

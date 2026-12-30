@@ -1,5 +1,5 @@
-import { SR, placeIn, placeOut, insert, cutPart, render, lanes, wav24, zip, chirp, findLag, voice, voicedAt, pieces, piecesOf, pauseBefore, pauseAfter, placeInPause, usePart, moveJoin, pans, mapLen, mapSlice, mapInsert, mapRemove, buildBeat, retime } from './edit.js';
-import { makeRack, strip, vocalBuffer, peaks } from './audio.js';
+import { SR, placeIn, placeOut, insert, cutPart, render, lanes, wav24, zip, chirp, findLag, voice, voicedAt, pieces, piecesOf, pauseBefore, pauseAfter, placeInPause, usePart, moveJoin, pans, mapLen, mapSlice, mapInsert, mapRemove, buildBeat, retime, starved, bleed } from './edit.js';
+import { makeRack, strip, vocalBuffer, peaks, beatPeaks, glide } from './audio.js';
 import { store } from './store.js';
 import { detect } from './tempo.js';
 import { initPage, buildPage, buildRows, focusPart, need, follow, lines, lyricsText, owner } from './page.js';
@@ -45,7 +45,7 @@ export function mark() { S.hist.push({ ...snapAll(), known: new Set(S.chs.flatMa
 export const home = () => { if (!S.t) S.cursor = S.win ? Math.max(0, S.punch - 2400) : S.punch <= startOf(S.punch) || S.punch <= S.bar1 ? startOf(S.punch) : S.punch; };
 // Swaps in new recordings and keeps storage in step.
 function swapTakes(c, takes, arr) { const id = S.id, was = new Set(c.takes), now = new Set(takes.map(t => t.id)); saving = saving.then(async () => { for (const t of takes) if (!was.has(t)) await store.putTake({ song: id, ch: c.id, id: t.id, n: t.n, start: t.start, data: t.data, checked: t.checked, ...(t.tid ? { tid: t.tid } : {}) }); for (const t of was) if (!now.has(t.id)) await store.removeTake(id, t.id); }).catch(saveFail); c.takes = takes; c.arr = arr; c._buf = null; }
-function applyMap() { S.beat = beatFrom(S.src, S.map); S.len = S.beat.length; S.beatPk = peaks(S.beat.getChannelData(0)); }
+function applyMap() { S.beat = beatFrom(S.src, S.map); S.len = S.beat.length; S.beatPk = beatPeaks(S.beat.getChannelData(0)); }
 function beatFrom(src, map) { if (!map) return src; const n = src.numberOfChannels, b = S.ctx.createBuffer(n, mapLen(map), SR); for (let i = 0; i < n; i++) b.copyToChannel(buildBeat(src.getChannelData(i), map), i); return b; }
 function settle() { S.range = S.win = null; $('next').hidden = true; S.punch = Math.max(0, Math.min(S.len, S.punch)); save(); buildTimeline(); home(); buildPage(); heads(); ui(); }
 // Takes recorded after the change being undone are kept.
@@ -78,8 +78,8 @@ function saveFail(e) { $('saved').textContent = 'Not saved'; say(e?.name === 'Qu
 // ---- audio ----
 export async function openCtx() {
   if (S.ctx) return; const c = S.ctx = new AudioContext({ sampleRate: SR, latencyHint: 0 });
-  await c.audioWorklet.addModule('capture.js'); master = c.createGain(); master.connect(c.destination); beatG = c.createGain(); beatG.connect(master);
-  rack = await makeRack(c, master);
+  await c.audioWorklet.addModule('capture.js'); master = c.createGain(); beatG = c.createGain(); beatG.connect(master);
+  rack = await makeRack(c, master); const lim = new AudioWorkletNode(c, 'limit', { outputChannelCount: [2] }); master.connect(lim).connect(c.destination);
   node = new AudioWorkletNode(c, 'capture'); node.port.onmessage = e => onChunk(e.data); const z = c.createGain(); z.gain.value = 0; node.connect(z).connect(c.destination);
   if (SIM !== null) { const d = c.createDelay(1); d.delayTime.value = Math.round(+SIM / 1000 * SR) / SR; master.connect(d).connect(node); }
 }
@@ -99,12 +99,12 @@ export function hearing() { if (!stream || S.syncing) return false; const r = re
 let heard = false; function monitor() { const h = hearing(); if (rack && h !== heard) rack.monitor(heard = h); }
 const lat = () => S.rtl ?? Math.round((S.ctx.baseLatency + (S.ctx.outputLatency || 0)) * SR + 480);
 export function levels() {
-  if (!rack) return; beatG.gain.value = S.beatMute ? 0 : S.beatVol; rack.set(S.fx, S.bpm); const only = S.chs.some(c => (c.group ? grp(c.group) : c).solo);
+  if (!rack) return; glide(S.ctx, beatG.gain, S.beatMute ? 0 : S.beatVol); rack.set(S.fx, S.bpm); const only = S.chs.some(c => (c.group ? grp(c.group) : c).solo);
   for (const c of S.chs) { if (!c._s) continue; const g = c.group && grp(c.group), P = g ? pans(members(g).length, g.width)[members(g).indexOf(c)] : 0; c._s.set(P, c.mute || g?.mute || only && !(g || c).solo ? 0 : c.vol * (g ? g.vol : 1)); }
 }
 const bufOf = c => c._buf ||= { ...vocalBuffer(S.ctx, c.arr, S.len) };
 export const pk = o => o._pk ||= peaks(o.data);
-function startAt(buf, at, from, f0, dest) { const s = S.ctx.createBufferSource(), d = from - at; s.buffer = buf; s.connect(dest); if (d < 0) s.start((f0 - d) / SR); else if (d < buf.length) s.start(f0 / SR, d / SR); return s; }
+function startAt(buf, at, from, f0, dest) { const s = S.ctx.createBufferSource(), d = from - at; const e = S.ctx.createGain(); s.buffer = buf; s.fade = e.gain; s.connect(e).connect(dest); if (d < 0) s.start((f0 - d) / SR); else if (d < buf.length) s.start(f0 / SR, d / SR); return s; }
 // Four clicks right before recording starts, on the beat.
 function countIn(p) {
   const bt = beatN(), at = Math.round(p - 4 * bt), b = S.ctx.createBuffer(1, Math.ceil(4 * bt), SR), d = b.getChannelData(0);
@@ -121,6 +121,7 @@ function play(from, rec, aud, until) {
   const t = S.t = { from, f0, gates: new Map(), audition: aud?.t, until, loop: q && q.b > from && q.b - q.a > SR * .9 ? [q.a, q.b] : null };
   if (aud) { const b = c.createBuffer(1, aud.t.data.length, SR); b.copyToChannel(aud.t.data, 0); t.nodes = [startAt(S.beat, 0, from, f0, beatG), startAt(b, aud.t.start, from, f0, rack.vox)]; } else t.nodes = pass(t, from, f0);
   if (rec && from < rec.in && !$('click').checked) { const k = countIn(rec.in); if (k) t.nodes.push(startAt(k.b, k.at, from, f0, master)); }
+  if (from > 0) for (const n of t.nodes) { n.fade.setValueAtTime(0, f0 / SR); n.fade.linearRampToValueAtTime(1, f0 / SR + .002); }
   levels(); S.cap = { t, chunks: [], rec: rec || null }; caps.add(S.cap); if (rec) gate(rec); ui(); if (aud) heads();
 }
 // Starts everything at once from one spot. In a loop each round is cut to the sample and handed over without a gap.
@@ -137,7 +138,8 @@ function turn() {
   t.nodes = t.next.nodes; t.from = a; t.f0 = t.next.f0; t.next = null; if (r) { S.cap = { t, chunks: cap.chunks.slice(-150), rec: { auto: true, ch: r.ch, in: a, out: null, cont: false, win: null, again: true } }; caps.add(S.cap); }
 }
 export function toggleLoop() { if (locked()) return; S.loop = !S.loop; localStorage.setItem('loop', S.loop ? '1' : '0'); if (S.t && !S.t.audition && S.t.until == null) play(pos()); ui(); }
-function halt() { if (!S.t) return; const a = S.t.audition; [...S.t.nodes, ...(S.t.next?.nodes || [])].forEach(n => { try { n.stop(); } catch {} n.disconnect(); }); S.t.gates.forEach(g => g.disconnect()); S.t = null; if (S.cap && !S.cap.rec) caps.delete(S.cap); S.cap = null; if (a) heads(); }
+function halt() { if (!S.t) return; const a = S.t.audition; // A few milliseconds of fade, so stopping never clicks.
+  const at = S.ctx.currentTime, N = [...S.t.nodes, ...(S.t.next?.nodes || [])], G = [...S.t.gates.values()]; for (const n of N) { n.fade.setTargetAtTime(0, at, .004); try { n.stop(at + .03); } catch {} } setTimeout(() => { for (const n of [...N, ...G]) n.disconnect(); }, 120); S.t = null; if (S.cap && !S.cap.rec) caps.delete(S.cap); S.cap = null; if (a) heads(); }
 const timeOf = p => Math.max(S.ctx.currentTime, (p - S.t.from + S.t.f0) / SR);
 function gate(r) {
   const g = S.t.gates.get(r.ch)?.gain; if (g) { const a = timeOf(r.in - 240); g.setValueAtTime(1, a); g.linearRampToValueAtTime(0, a + .005); if (r.out != null) ungate(r.ch, r.out); }
@@ -198,7 +200,7 @@ function finish(cap) {
   const end = r.round ? r.stop : Math.min(S.len, r.out != null && r.win?.out ? placeInPause(take, r.win.out, false) : placeOut(take, { start, stop: r.stop, out: r.out, manual: !r.auto, bar: barN(), bar1: S.bar1, arr: c.arr }));
   commit(c, insert(c.arr, { start, end, take }));
   const inside = C.filter(k => { const p = songAt(cap, k.f); return p >= start && p < end; }), w = [];
-  if (inside.some(k => k.pk >= .99)) w.push('it clipped, so turn the mic down'); if (!voice(take).rms.some(x => x > .002)) w.push('it is almost silent, so check the mic'); else if (inside.some(k => k.bad)) w.push('some audio may be missing, so listen back');
+  if (r.slow) w.push('the computer was too busy and the sound broke up, so close other apps and record it again'); if (SIM === null && bleed(take, S.beat.getChannelData(0))) w.push('the mic is picking up the beat, so use headphones'); if (inside.some(k => k.pk >= .99)) w.push('it clipped, so turn the mic down'); if (!voice(take).rms.some(x => x > .002)) w.push('it is almost silent, so check the mic'); else if (inside.some(k => k.bad)) w.push('some audio may be missing, so listen back');
   if (!r.round && !S.range) S.win = null;
   home(); const nx = nextVoice(c); $('next').hidden = !nx || recording();
   say(`Take ${take.n} kept on ${c.name}.` + (w.length ? ' Note: ' + w.join('; ') + '.' : ''), w.length > 0); if (r.round && !w.length) end1(); ui(); heads();
@@ -252,7 +254,7 @@ export async function openSong(id) {
   if (m.lyrics && !m.lyr) { const L = lines().filter(l => !l.pickup); m.lyrics.split('\n').filter(t => t.trim()).forEach((t, i) => { const l = L[Math.min(i, L.length - 1)]; S.lyr.push({ p: l.a, text: t }); }); save(); }
   shown(); if (back) say('Your last recording was interrupted. It has been recovered.'); return true;
 }
-function shown() { if (!LINK) localStorage.setItem('song', S.id); S.beatPk = peaks(S.beat.getChannelData(0)); showSong(); buildTimeline(); home(); buildPage(); heads(); ui(); focusPart(S.punch); $('saved').textContent = 'Saved'; say(''); }
+function shown() { if (!LINK) localStorage.setItem('song', S.id); S.beatPk = beatPeaks(S.beat.getChannelData(0)); showSong(); buildTimeline(); home(); buildPage(); heads(); ui(); focusPart(S.punch); $('saved').textContent = 'Saved'; say(''); }
 export async function closeSong() { stop(); await flush(); startScreen(); }
 export async function deleteSong(m) { if (!await ask(`Delete ${m.name}?`, 'The beat and every recording in it will be deleted from this computer for good.', 'Delete')) return; if (m.id === S.id) { stop(); clearTimeout(saveT); saveT = null; await saving; S.id = null; S.beat = null; S.chs = []; S.groups = []; } await store.remove(m.id); }
 export const ask = (t, p, y) => new Promise(r => { $('askT').textContent = t; $('askP').textContent = p; $('askY').textContent = y; const d = $('askD'); let ok = false; $('askY').onclick = () => { ok = true; d.close(); }; $('askN').onclick = () => d.close(); d.onclose = () => r(ok); d.showModal(); });
@@ -276,6 +278,12 @@ async function files() {
   return F;
 }
 async function exportZip() { stop(); $('export').disabled = true; say('Preparing'); try { const n = safe(S.name); download(zip((await files()).map(([f, d]) => [`${n}/${f}`, d])), 'application/zip', n + '.zip'); say('Exported. Every dry file starts at 0:00 of the beat.'); } catch (e) { say('Export failed: ' + e.message, true); } ui(); }
+
+// ---- when the computer cannot keep up ----
+let beatAt = null; setInterval(() => {
+  const c = S.ctx, now = S.t && c?.state === 'running' ? { t: S.t, w: performance.now() / 1000, c: c.currentTime, u: c.playbackStats?.underrunDuration || 0 } : null, was = beatAt; beatAt = now;
+  if (SIM !== null || !now || was?.t !== now.t || !starved(was, now)) return; for (const k of caps) if (k.rec) k.rec.slow = true; if (!recording()) say('This computer is too busy, so the sound is breaking up. Close other apps, then play again.', true);
+}, 1500);
 
 // ---- interface ----
 export function ui() { monitor(); shellUi(); timelineUi(); need(); }
