@@ -1,5 +1,5 @@
 // one screen: scrolling turns the wheel of products
-import { createScene } from './scene.js?v=14';
+import { createScene } from './scene.js?v=15';
 const $$ = s => [...document.querySelectorAll(s)], canvas = document.querySelector('canvas');
 const scr = $$('.scr'), bgs = $$('.bg'), nav = $$('.tabs a'), N = scr.length;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -75,7 +75,7 @@ function frame(t) {
 requestAnimationFrame(frame);
 
 try {
-  view = await createScene(canvas, { piecesUrl: canvas.dataset.pieces, shots: scr.map(s => s.dataset.shot && { src: s.dataset.shot, video: s.dataset.video, ratio: +s.dataset.ratio }), onPiece: p => window.FUMU.tap(p), onSlip: () => window.FUMU.undo(), awake: () => window.FUMU.awake(), onOpen: i => { location.href = scr[i].querySelector('.more').href; } });
+  view = await createScene(canvas, { piecesUrl: canvas.dataset.pieces, shots: scr.map(s => s.dataset.shot && { src: s.dataset.shot, video: s.dataset.video, ratio: +s.dataset.ratio }), onPiece: p => window.FUMU.tap(p), onSlip: () => window.FUMU.undo(), awake: () => window.FUMU.awake(), onOpen: i => { location.href = scr[i].querySelector('.go').href; } });
   document.body.classList.add('gl');
   addEventListener('fumu:hit', e => view.hit(e.detail));
   addEventListener('fumu:live', e => view.live(e.detail));
