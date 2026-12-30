@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adam Stone and the Clay Name</title>
+<meta name="claude:search" content="A playable point-and-click adventure game in 1990s VGA pixel-art style. An English restorer of antiquities follows the Golem of Prague from a rainy London flat to the Jewish Quarter in November 1989. Walk with the keyboard or mouse, talk, use items and solve restoration puzzles: clean a papyrus letter, rebuild a clay seal, restore a Hebrew date, open a lettered door. A notebook separates real Jewish history and legend from the invented story. Cold War spy mood, Jewish folklore, LucasArts-like.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A pixel-art point-and-click adventure. London and Prague, November 1989: a quiet restorer, a dead father, and a door that isn’t there.">
+<link rel="canonical" href="https://gadbaruch.com/games/adam-stone/">
+<script src="move.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Jacquard+24&family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="game">
+  <h1 class="sr">Adam Stone and the Clay Name</h1>
+  <div id="stage">
+    <canvas id="cv" width="384" height="216"></canvas>
+    <div id="spots"></div>
+    <div id="label"></div>
+    <div id="say" aria-live="polite"></div>
+    <div id="toast" role="status"></div>
+    <div id="card"></div>
+    <div id="title">
+      <div class="logo"><span>Adam Stone</span><small>and the Clay Name</small></div>
+      <div><div class="menu"><button id="bCont" hidden>Continue</button><button id="bNew">New game</button><button id="bChap" hidden>Chapters</button></div>
+      <p class="beta">Beta: chapters one to ten</p>
+      <p class="keys">Arrows or WASD to walk, Shift to run, E to use. Or click.</p></div>
+    </div>
+  </div>
+  <div id="strip">
+    <div id="bag" aria-label="Satchel"></div>
+    <ul id="list" aria-label="Things out of place"></ul>
+    <div id="choices"></div>
+    <div id="hint"></div>
+    <p id="watch"><span id="watchText"></span> <button id="watchOff"></button></p>
+    <div id="tools">
+      <button id="bNotes">Field notes</button>
+      <button id="bSay">Feedback</button>
+      <button id="bGoal">What now?</button>
+      <button id="bMute" aria-pressed="false">Sound on</button>
+    </div>
+  </div>
+  <dialog id="notes" aria-labelledby="nh"><header><h2 id="nh">Field notes</h2><div><button id="bChap2">Chapters</button> <button id="bClose">Close</button></div></header><div id="noteList"></div></dialog>
+  <dialog id="chap" aria-labelledby="ch"><header><h2 id="ch">Chapters</h2><button id="bChapClose">Close</button></header><p>Go back to any chapter you have reached. Your furthest place is kept.</p><div id="chapList"></div></dialog>
+  <dialog id="fb" aria-labelledby="fh"><header><h2 id="fh">Feedback</h2><button id="fbClose">Close</button></header><div class="in">
+    <div class="kinds"><button data-k="stuck">I’m stuck</button><button data-k="confused">I’m confused</button><button data-k="broken">Something broke</button><button data-k="like">I like this</button></div>
+    <label for="fbText">What happened? One line is plenty.</label><textarea id="fbText" rows="4" maxlength="2000"></textarea>
+    <p>It’s sent with your place in the game, so there’s no need to explain where you are. Please leave out names and addresses.</p>
+    <div class="go"><button id="fbSend">Send</button><span id="fbNote" role="status"></span></div></div></dialog>
+</main>
+<script src="art.js"></script>
+<script src="rooms.js"></script>
+<script src="sound.js"></script>
+<script src="engine.js"></script>
+<script src="puzzles.js"></script>
+<script src="archive.js"></script>
+<script src="story.js"></script>
+<script src="village.js"></script>
+<script src="cells.js"></script>
+<script src="lila.js"></script>
+<script src="more.js"></script>
+<script src="alive.js"></script>
+<script src="chapters.js"></script>
+<script src="track.js"></script>
+</body>
+</html>
