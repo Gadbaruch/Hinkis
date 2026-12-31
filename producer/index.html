@@ -32,9 +32,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .me *{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .me i{background:var(--g);-webkit-mask:url(media/desk-shape.webp) 0 0/100% 100%;mask:url(media/desk-shape.webp) 0 0/100% 100%}
 
-/* The gold record */
-.gold{position:absolute;z-index:1;right:2cqw;top:9cqh;width:clamp(112px,25cqw,210px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;text-decoration:none;line-height:1.15;white-space:nowrap;font-size:clamp(13px,2.6cqw,21px);transform:rotate(-9deg);transition:transform .2s;background:repeating-radial-gradient(circle,rgba(90,55,0,.16) 0 1px,transparent 1px 5px),conic-gradient(from 20deg,#f7d560,#d9a21b,#ffe99a,#dca51f,#f7d560,#c98f12,#ffe99a,#d9a21b,#f7d560)}
-.gold b{display:block;font-size:1.22em;line-height:1.05}.gold:hover{transform:rotate(0) scale(1.05)}
+/* The gold record: a small disc and one line */
+.gold{display:flex;align-items:center;gap:10px;font-size:clamp(16px,1.2vw,21px);line-height:1.3;text-underline-offset:.25em}
+.gold::before{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0 2px,#8a5d00 2px 3px,transparent 3px),repeating-radial-gradient(circle,rgba(90,55,0,.2) 0 1px,transparent 1px 3px),conic-gradient(from 20deg,#f7d560,#d9a21b,#ffe99a,#dca51f,#f7d560,#c98f12,#ffe99a,#d9a21b,#f7d560)}
 
 .side{display:flex;flex-direction:column;gap:clamp(14px,2.5svh,30px);padding:8px var(--x) clamp(16px,3svh,36px)}
 header{display:flex;gap:22px}
@@ -76,7 +76,7 @@ h1{font-size:clamp(40px,5.1vw,104px);line-height:.95;letter-spacing:-.04em;margi
 .me{--h:104cqh}
 .side{display:contents}.side>*{margin-inline:var(--x)}
 header{order:0;margin-top:4px;gap:12px;font-size:15px}header>*{flex:none}header a.mark{position:static;font-size:20px}
-h1{order:2;margin-top:14px;font-size:clamp(34px,11.4vw,60px)}.lead{order:3;margin-top:6px}
+h1{order:2;margin-top:14px;font-size:clamp(34px,11.4vw,60px)}.lead{order:3;margin-top:6px}.gold{order:3;margin-top:10px}
 .play{order:4;margin-top:16px}#picks{grid-template-columns:repeat(4,minmax(0,1fr))}#picks [aria-current=true]::after{border-width:4px}
 #quote{order:5;margin-top:18px;width:auto}.ask{order:6;margin-top:18px}.bio{order:7;margin-top:22px;font-size:17px}.end{order:8;margin-block:14px 20px}
 }
@@ -99,7 +99,8 @@ header .ico{display:inline-flex;align-items:center;justify-content:center;min-wi
   </header>
   <h1><span class="he">גד ברוך חינקיס</span><span class="en">Gad Baruch Hinkis</span></h1>
   <p class="lead"><span class="he">מפיק מוזיקלי. ביטים, כתיבה וליווי ראפרים, מהרעיון ועד המיקס הסופי.</span><span class="en">Music producer. Beats, songwriting and coaching for rappers, from the idea to the final mix.</span></p>
-  <p class="bio"><span class="he">מפיק מאז שנת 2000. התחיל בפרברים רפיוג׳יז, מלהקות ההיפ הופ החי הראשונות בארץ, והמשיך בלייבל High Fiber ובפי.אר. טרופרז, שנתנו במה ראשונה לפלד, לוקץ׳ ואורטגה. התארח באלבום הזהב של הדג נחש, ומיקסס את פלד ואורטגה בניו יורק עם יוסי פיין. עשה מוזיקה ללו בגה ושר בתזמורת הג׳אם של רע מוכיח. ב־2010 הקים בברלין את <bdi>Dirty Honkers</bdi>. עד היום: 15 אלבומים, יותר מ־300 הופעות, 15 מדינות.</span><span class="en">Producing since 2000. Started with Parvarim Refugeez, one of the first live hip-hop bands in Israel, then the High Fiber label and PR Troopers, which gave Peled, Lukach and Ortega their first stage. Guested on Hadag Nahash’s gold album, and mixed Peled &amp; Ortega in New York with Yossi Fine. Made music for Lou Bega and sang in Rea Mochiach’s jam orchestra. Formed Dirty Honkers in Berlin in 2010. 15 albums, 300+ shows, 15 countries.</span></p>
+  <a class="gold" href="https://open.spotify.com/track/6tOije1ORxxxSFvTtKAano" target="_blank" rel="noopener"><span class="he">אלבום זהב: אורח ב״בעזרת הג׳אם״ של הדג נחש</span><span class="en">Gold album: guest on Hadag Nahash’s Be’ezrat Ha’Jam</span></a>
+  <p class="bio"><span class="he">מפיק מאז שנת 2000. התחיל בפרברים רפיוג׳יז, מלהקות ההיפ הופ החי הראשונות בארץ, והמשיך בלייבל High Fiber ובפי.אר. טרופרז, שנתנו במה ראשונה לפלד, לוקץ׳ ואורטגה. מיקסס את פלד ואורטגה בניו יורק עם יוסי פיין, עשה מוזיקה ללו בגה ושר בתזמורת הג׳אם של רע מוכיח. ב־2010 הקים בברלין את <bdi>Dirty Honkers</bdi>. עד היום: 15 אלבומים, יותר מ־300 הופעות, 15 מדינות.</span><span class="en">Producing since 2000. Started with Parvarim Refugeez, one of the first live hip-hop bands in Israel, then the High Fiber label and PR Troopers, which gave Peled, Lukach and Ortega their first stage. Mixed Peled &amp; Ortega in New York with Yossi Fine, made music for Lou Bega and sang in Rea Mochiach’s jam orchestra. Formed Dirty Honkers in Berlin in 2010. 15 albums, 300+ shows, 15 countries.</span></p>
   <div class="play">
     <div id="picks"></div>
     <div class="now">
@@ -115,7 +116,7 @@ header .ico{display:inline-flex;align-items:center;justify-content:center;min-wi
   </div>
   <div class="end"><a href="mailto:studio@gadbaruch.com" dir="ltr">studio@gadbaruch.com</a></div>
 </div>
-<div class="stage"><canvas id="mark" role="img" aria-label="גד"></canvas><div class="me"><i></i><img src="media/desk.webp" alt="Gad Baruch Hinkis"></div><a class="gold" href="https://open.spotify.com/track/6tOije1ORxxxSFvTtKAano" target="_blank" rel="noopener"><span class="he"><b>אלבום זהב</b>עם הדג נחש</span><span class="en"><b>Gold album</b>with Hadag<br>Nahash</span></a></div>
+<div class="stage"><canvas id="mark" role="img" aria-label="גד"></canvas><div class="me"><i></i><img src="media/desk.webp" alt="Gad Baruch Hinkis"></div></div>
 </main>
 
 <script>
