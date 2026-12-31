@@ -67,7 +67,7 @@ window.FUMU_DATA = {
       embedLabel: "YouTube / Instagram demo slot",
       links: [
         { label: "Instagram", url: "https://www.instagram.com/jambl_beats/" },
-        { label: "Website", url: "https://jambel.app/" },
+        { label: "Website", url: "https://www.jambl.app/" },
       ],
       homeLinks: [
         { label: "iOS", url: "https://apps.apple.com/us/app/jambl-dj-band-beat-maker/id1125826534" },
@@ -376,7 +376,7 @@ window.FUMU_DATA = {
         "Mini landing page for Jambl with project overview, socials, and a path to the standalone experience.",
       links: [
         { label: "Instagram", url: "https://www.instagram.com/jambl_beats/" },
-        { label: "Standalone", url: "https://jambel.app/" },
+        { label: "Standalone", url: "https://www.jambl.app/" },
       ],
     },
     {

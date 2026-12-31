@@ -1,0 +1,89 @@
+/* ═══════════════════════════════════════════════════════════
+   INNER PAGES — the calm half of the landing page: black on white,
+   big titles, a line between rows. The projects bring the colour.
+   Loaded after styles.css. The home page has its own home.css.
+═══════════════════════════════════════════════════════════ */
+.page { --pad: clamp(1.25rem, 5vw, 5rem); background: #fff; }
+.page .site-header { background: #fff; border-bottom: 0; }
+.page .brand, .page .nav-link { border-right: 0; border-left: 0; }
+.page .nav-link { color: var(--ink); }
+.page .nav-link:hover { background: var(--yellow); }
+.page .nav-toggle { border: 0; align-self: center; }
+.page .nav-link.active { font: 500 .72rem/1 var(--font-mono); letter-spacing: .12em; }
+.page a:focus-visible, .page button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.page .site-footer .container { width: 100%; padding: 0 1.25rem; }
+
+/* ── Top of the page ───────────────────────────────────────
+   One flat colour, the landing page's stretching letters (stretch.js) and a
+   pile of real things. Another page picks its own colour with --top. */
+.page-top { --top: var(--yellow); position: relative; overflow: hidden; background: var(--top); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); height: clamp(400px, 34vw, 600px); }
+.page-say { display: flex; flex-direction: column; min-height: 0; padding: clamp(1.4rem, 2.4vw, 2.6rem) 0 clamp(1.4rem, 2.4vw, 2.6rem) var(--pad); }
+.page-top h1 { margin: 0; font: 400 clamp(3.4rem, 8vw, 8.5rem)/.9 var(--font-display); }
+.page-top h1.type-source { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page-top p { margin: clamp(1rem, 1.6vw, 1.7rem) 0 0; max-width: 40ch; font-weight: 500; font-size: clamp(1.25rem, 1.75vw, 1.9rem); line-height: 1.35; }
+.type { flex: 1; min-height: 0; display: grid; overflow-anchor: none; }
+.type-row { display: grid; min-width: 0; min-height: 0; }
+.type-cell { display: block; min-width: 0; min-height: 0; overflow: hidden; padding: clamp(2px, .3vw, 5px); }
+.type-row:first-child .type-cell:first-child, .type-row:last-child .type-cell:first-child { padding-left: 0; }
+.type svg { display: block; width: 100%; height: 100%; }
+.type text { fill: currentColor; }
+
+.pile { position: relative; container-type: size; }
+.pile a { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: rotate(var(--r)); transition: transform .45s cubic-bezier(.2, 1.6, .4, 1); animation: fan .8s cubic-bezier(.2, 1.35, .4, 1) backwards; }
+.pile img { display: block; width: 100%; height: auto; }
+.pile a:hover { transform: rotate(calc(var(--r) * .3)) scale(1.1); z-index: 5; }
+@keyframes fan { from { left: 34%; top: 60%; transform: rotate(0) scale(.5); opacity: 0; } }
+.p-ten           { --x: -3%;  --y: 5%;   --w: 50%; --r: -11deg; }
+.p-waverider     { --x: 53%;  --y: 1%;   --w: 48%; --r: 9deg;   animation-delay: .04s !important; }
+.p-crate         { --x: 66%;  --y: 40%;  --w: 34%; --r: 12deg;  animation-delay: .08s !important; }
+.p-livequantizer { --x: -2%;  --y: 40%;  --w: 19%; --r: -14deg; animation-delay: .12s !important; }
+.p-chordmaster   { --x: 4%;   --y: 60%;  --w: 44%; --r: -7deg;  animation-delay: .16s !important; }
+.p-patchworld    { --x: 15%;  --y: 6%;   --w: 70%; --r: -4deg;  animation-delay: .2s !important; }
+.p-jambl         { --x: 25%;  --y: 25%;  --w: 61%; --r: 3deg;   animation-delay: .34s !important; }
+/* Held to the bottom edge, so the arm always runs off the page */
+.pile .p-jambl { top: auto; bottom: -5cqw; }
+.p-choptube      { --x: 73%;  --y: 62%;  --w: 27%; --r: 5deg;   animation-delay: .4s !important; }
+.p-fumu          { --x: 12%;  --y: 62%;  --w: 25%; --r: -6deg;  animation-delay: .46s !important; }
+
+/* ── Rows ────────────────────────────────────────────────── */
+.row + .row { border-top: 2px solid var(--ink); }
+.row { padding: clamp(1.6rem, 3vw, 3rem) var(--pad); scroll-margin-top: 62px; }
+.row-main { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 54fr); gap: 1.4rem 4%; align-items: center; }
+.row h2 { margin: 0; font: 400 clamp(4rem, 8vw, 10rem)/.88 var(--font-display); }
+.row-sub { margin: .5rem 0 0; font-size: clamp(1.15rem, 1.5vw, 1.6rem); line-height: 1.3; }
+.row-what { margin: 1.2rem 0 0; font-weight: 700; font-size: clamp(1.5rem, 2.15vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+.row-text { margin: .8rem 0 0; font-size: clamp(1.2rem, 1.5vw, 1.65rem); line-height: 1.4; }
+.row-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin: 1.5rem 0 0; }
+.row-pic { display: block; }
+.row-pic img { display: block; width: 100%; height: auto; }
+.page .btn { border: 0; min-height: 0; padding: 1.05rem 1.9rem; font-size: clamp(1.2rem, 1.5vw, 1.6rem); line-height: 1.2; background: var(--ink); color: #fff; }
+.page .btn:hover { transform: none; background: var(--yellow); color: var(--ink); }
+.link { font-weight: 700; font-size: clamp(1.2rem, 1.5vw, 1.6rem); padding: .4rem 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.link:hover { text-decoration-thickness: 5px; }
+
+/* ── A family of small things inside one row (FUMU) ──────── */
+.tiles { list-style: none; margin: clamp(1.6rem, 2.6vw, 2.6rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem 14px; }
+.tile a { display: block; height: 100%; }
+.tile-pic { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ink); }
+.tile-pic img, .tile-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile-pic.whole img, .tile-pic.whole video { inset: 7%; width: 86%; height: 86%; object-fit: contain; }
+.tile-pic video { opacity: 0; }
+.tile.is-live .tile-pic video { opacity: 1; }
+.tile-logo .tile-pic { background: #3A0A86; }
+.tile h3 { margin: .6rem 0 0; font: 700 clamp(1.2rem, 1.6vw, 1.7rem)/1.2 var(--font-body); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tile a:hover h3 { text-decoration-thickness: 5px; }
+.tile p { margin: .3rem 0 0; font-size: clamp(1.05rem, 1.25vw, 1.35rem); line-height: 1.35; }
+.tile .tile-sub { font-size: clamp(1rem, 1.15vw, 1.25rem); }
+
+@media (max-width: 900px) {
+  .page-top, .row-main { grid-template-columns: minmax(0, 1fr); }
+  .page-top { height: auto; gap: 0; }
+  .page-say { padding: 1.4rem var(--pad) 0; }
+  .type { flex: none; height: clamp(150px, 42vw, 330px); }
+  .pile { height: 66vw; margin: 0 var(--pad); }
+  .row-pic { order: -1; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.row-wide .row-main { align-items: start; }
+.row-wide .row-what { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .pile a { animation: none; transition: none; } }

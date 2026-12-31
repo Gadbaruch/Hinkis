@@ -122,6 +122,10 @@ html, body { overflow-x: hidden; max-width: 100%; }
   align-items: stretch;
   position: relative;
 }
+/* The name sits at the left edge and the menu at the right edge, on any width */
+.site-header .nav { width: 100%; padding-left: 1.25rem; }
+@media (min-width: 821px) { .site-header .nav-link:last-child { padding-right: 1.25rem; } }
+@media (max-width: 820px) { .site-header .nav { padding-right: 1.25rem; } }
 
 /* ── Hamburger menu (mobile) ─────────────────────────────── */
 .nav-toggle {
