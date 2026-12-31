@@ -56,19 +56,13 @@
   summary{cursor:pointer;padding:16px 18px;font-size:17px}
   summary:hover{color:var(--gold)}
   .in{padding:4px 18px 22px}
-  .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-  .steps>li{counter-increment:s;display:flex;flex-direction:column}
-  .steps>li::before{content:counter(s);width:32px;height:32px;line-height:32px;text-align:center;background:var(--gold);color:var(--ink);font-weight:700;margin:0 0 10px}
-  .steps b.h{display:block;color:#fff}
-  .steps .txt{font-size:14px;margin:0 0 12px}
-  .stepart{display:block;width:100%;margin:auto 0 0;border:2px solid #000}
   .warn{color:var(--gold)}
   code{display:block;background:#1b1218;color:var(--teal);border:2px solid #000;padding:12px;font-size:13px;overflow-x:auto}
   code.inline{display:inline;border:0;background:none;padding:0}
   .grid{columns:3;column-gap:32px}.grp{break-inside:avoid;margin:0 0 24px}
   .grp h3{font-size:16px;color:var(--gold);margin:0 0 6px}.grp ul{margin:0;padding:0 0 0 16px}.grp li{font-size:14px;margin:0 0 6px}.grp li::marker{color:var(--teal)}
   footer{color:var(--soft);font-size:13px;padding:0 24px 40px;max-width:1036px;margin:0 auto}
-  @media(max-width:860px){.first{grid-template-columns:minmax(0,600px);gap:26px;min-height:0;padding:20px 18px 36px}.film{justify-self:start;max-width:none}.steps,.recs{grid-template-columns:1fr}.grid{columns:1}}
+  @media(max-width:860px){.first{grid-template-columns:minmax(0,600px);gap:26px;min-height:0;padding:20px 18px 36px}.film{justify-self:start;max-width:none}.recs{grid-template-columns:1fr}.grid{columns:1}}
   @media(max-width:559px){.first{padding:0 0 32px}.film{border-width:0 0 3px;box-shadow:none;aspect-ratio:auto}.film video{height:auto;aspect-ratio:1}.film button{position:static;display:block;width:100%;min-height:52px;border-width:3px 0 0;box-shadow:none;background:var(--paper)}.side{padding:0 18px}.side .home{margin:0 0 10px}main{padding:0 18px 28px}h1{font-size:27px}}
   @media(max-width:359px){h1{font-size:23px}}
 </style>
@@ -86,7 +80,6 @@
     <a class="get" href="https://github.com/Gadbaruch/Hinkis/releases/download/infinite-crate-v0.1/InfiniteCrate.zip">Download free</a>
     <ul class="facts"><li>No subscription</li><li>No sign-up</li><li>No credits</li><li>Works offline</li></ul>
     <p class="need"><b>Apple Silicon Mac</b>, macOS 13 or later, 8 GB of free space. The first time you open it, it fetches 6.9 GB. After that it works offline.</p>
-    <!-- INSTALL --><p class="need">Your Mac will refuse it the first time. <a href="#install">Here’s the one-time fix</a>.</p><!-- /INSTALL -->
   </div>
 </div>
 <main>
@@ -117,97 +110,6 @@
     </ul>
   </section>
   <section class="folds">
-    <!-- INSTALL: delete this block the day the app is signed -->
-    <details id="install"><summary>Opening it the first time</summary><div class="in">
-      <p>Apple hasn’t checked this beta yet, so your Mac refuses it once. Three steps, one time only.</p>
-      <ol class="steps">
-        <li><div class="txt"><b class="h">Drag it into Applications</b>
-          Unzip, then drag <b>Infinite&nbsp;Crate</b> in.</div>
-          <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a1t">
-  <title id="a1t">The app icon being dragged into the Applications folder</title>
-  <rect width="320" height="150" fill="#241a22"/>
-  <!-- the app icon: Digby's head, same as the one on the tab -->
-  <rect x="26" y="34" width="72" height="72" fill="#2b2027"/>
-  <rect x="58" y="40" width="8" height="8" fill="#f2577d"/>
-  <rect x="60" y="46" width="4" height="6" fill="#8e97a3"/>
-  <rect x="38" y="52" width="48" height="34" fill="#c3ccd6"/>
-  <rect x="34" y="58" width="6" height="18" fill="#f2577d"/>
-  <rect x="84" y="58" width="6" height="18" fill="#f2577d"/>
-  <rect x="44" y="58" width="36" height="16" fill="#1b2730"/>
-  <rect x="50" y="62" width="8" height="8" fill="#5ec8c0"/>
-  <rect x="66" y="62" width="8" height="8" fill="#5ec8c0"/>
-  <rect x="46" y="78" width="32" height="4" fill="#8e97a3"/>
-  <rect x="38" y="86" width="48" height="20" fill="#e8e0cc"/>
-  <text x="62" y="128" fill="#9c8468" font-size="11" text-anchor="middle">Infinite Crate</text>
-  <!-- the drag -->
-  <rect x="112" y="68" width="44" height="6" fill="#f0c04a"/>
-  <path d="M156 62 L174 71 L156 80 Z" fill="#f0c04a"/>
-  <!-- Applications -->
-  <rect x="192" y="40" width="40" height="8" fill="#8a5a34"/>
-  <rect x="192" y="46" width="104" height="60" fill="#8a5a34"/>
-  <rect x="200" y="54" width="88" height="44" fill="#6e4526"/>
-  <text x="244" y="88" fill="#f0c04a" font-size="30" text-anchor="middle">A</text>
-  <text x="244" y="128" fill="#9c8468" font-size="11" text-anchor="middle">Applications</text>
-</svg>
-        <li><div class="txt"><b class="h">Open it and let it be refused</b>
-          Click <b>Done</b>. <span class="warn">Not Move&nbsp;to&nbsp;Trash</span>
-          &mdash; that deletes it.</div>
-          <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a2t">
-  <title id="a2t">The macOS panel refusing to open the app, with Done to the right of Move to Trash</title>
-  <rect width="320" height="150" fill="#241a22"/>
-  <rect x="54" y="14" width="212" height="122" fill="#e8e0cc"/>
-  <rect x="54" y="14" width="212" height="4" fill="#bdb49c"/>
-  <!-- the stop glyph -->
-  <rect x="148" y="28" width="24" height="24" fill="#d2443f"/>
-  <rect x="158" y="33" width="4" height="11" fill="#e8e0cc"/>
-  <rect x="158" y="46" width="4" height="4" fill="#e8e0cc"/>
-  <!-- the words it says, as bars -->
-  <rect x="76" y="64" width="168" height="6" fill="#9c8468"/>
-  <rect x="76" y="76" width="134" height="6" fill="#bdb49c"/>
-  <rect x="76" y="86" width="150" height="6" fill="#bdb49c"/>
-  <!-- the two buttons -->
-  <rect x="70" y="104" width="94" height="22" fill="#cdc3ad"/>
-  <text x="117" y="119" fill="#7d7466" font-size="10" text-anchor="middle">Move to Trash</text>
-  <!-- struck through, not decorated: a bare marker beside it reads as a plus -->
-  <path d="M74 106 L160 124 M160 106 L74 124" stroke="#d2443f" stroke-width="3"
-        fill="none" opacity=".95"/>
-  <rect x="186" y="100" width="68" height="30" fill="#f0c04a"/>
-  <rect x="190" y="104" width="60" height="22" fill="#ffc93c"/>
-  <text x="220" y="120" fill="#241a22" font-size="12" text-anchor="middle">Done</text>
-</svg>
-        <li><div class="txt"><b class="h">Let it through</b>
-          <b>System Settings &rarr; Privacy &amp; Security</b>, scroll to
-          <b>Security</b>, click <b>Open&nbsp;Anyway</b>, confirm once more.</div>
-          <svg class="stepart" viewBox="0 0 320 150" role="img" aria-labelledby="a3t">
-  <title id="a3t">System Settings, Privacy and Security, showing the Open Anyway button</title>
-  <rect width="320" height="150" fill="#241a22"/>
-  <rect x="16" y="12" width="288" height="126" fill="#3a2c33"/>
-  <rect x="16" y="12" width="288" height="14" fill="#4a3340"/>
-  <!-- sidebar -->
-  <rect x="16" y="26" width="80" height="112" fill="#2b2027"/>
-  <rect x="26" y="38" width="48" height="5" fill="#6b5a62"/>
-  <rect x="26" y="50" width="56" height="5" fill="#6b5a62"/>
-  <rect x="22" y="60" width="68" height="14" fill="#4a3340"/>
-  <rect x="26" y="64" width="60" height="5" fill="#f0c04a"/>
-  <rect x="26" y="82" width="44" height="5" fill="#6b5a62"/>
-  <!-- the Security block -->
-  <text x="108" y="44" fill="#9c8468" font-size="11">Security</text>
-  <rect x="108" y="54" width="182" height="60" fill="#4a3340"/>
-  <rect x="118" y="64" width="112" height="5" fill="#cfc4ab"/>
-  <rect x="118" y="74" width="84" height="5" fill="#8c7b84"/>
-  <!-- the button sits in the row, where macOS puts it; the arrow stops short
-       of it so it cannot sit on top of the first letter -->
-  <path d="M120 86 L136 94 L120 102 Z" fill="#f0c04a"/>
-  <rect x="144" y="84" width="134" height="22" fill="#f0c04a"/>
-  <text x="211" y="99" fill="#241a22" font-size="12" text-anchor="middle">Open Anyway</text>
-</svg>
-
-        </li>
-      </ol>
-      <p>Or do steps 2 and 3 with one line in Terminal:</p>
-      <code>xattr -dr com.apple.quarantine "/Applications/Infinite Crate.app"</code>
-    </div></details>
-    <!-- /INSTALL -->
     <details id="features"><summary>Everything it does</summary><div class="in"><div class="grid">
       <div class="grp"><h3>Choosing a sound</h3><ul>
         <li>34 instruments, from drums, Rhodes and sitar to contact mics and shortwave</li>
@@ -293,7 +195,6 @@
   paint();
   const unfold = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
   addEventListener('hashchange', unfold); unfold();
-  document.querySelectorAll('a[href="#install"]').forEach(a => a.addEventListener('click', () => setTimeout(unfold)));
 })();
 </script>
 </body>
