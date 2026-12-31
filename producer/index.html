@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="הפקה מוזיקלית, ביטים, כתיבת שירים וליווי ראפרים באולפן ועל הבמה. מהרעיון ועד המיקס הסופי.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4a1c' d='M0 0h32v32H0z'/%3E%3Cpath d='M6 8h20M22 8v18' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&text=GADBRUCHINKS%20&display=swap">
 <style>
 @font-face{font-family:ML;src:url(fonts/miriam-libre-hebrew-400-normal.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA;font-display:swap}
 @font-face{font-family:ML;src:url(fonts/miriam-libre-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2013-2026;font-display:swap}
@@ -35,6 +36,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 header{display:flex;gap:22px}
 header a,header button,.end a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 header a:hover,.end a:hover{text-decoration:underline}
+/* The site's name mark, top left as on every other page */
+header a.mark{position:absolute;z-index:2;left:20px;top:9px;font:26.4px/1.2 'Bebas Neue',sans-serif;letter-spacing:.04em;white-space:nowrap}
+header a.mark:hover{text-decoration:none}.mark span{background:var(--ink);color:#ffe500;padding:.18em .1em .1em}
 #lang{margin-inline-start:auto}
 h1{font-size:clamp(40px,5.1vw,104px);line-height:.95;letter-spacing:-.04em;margin-inline-start:-.03em}
 .lead{font-size:clamp(18px,1.6vw,28px);line-height:1.3;font-weight:700;text-wrap:balance}
@@ -67,13 +71,14 @@ h1{font-size:clamp(40px,5.1vw,104px);line-height:.95;letter-spacing:-.04em;margi
 .stage{position:relative;height:42svh;min-height:300px;order:1;flex:none}
 .me{--h:104cqh}
 .side{display:contents}.side>*{margin-inline:var(--x)}
-header{order:0;margin-top:4px;gap:16px;font-size:15px}
+header{order:0;margin-top:4px;gap:12px;font-size:15px}header>*{flex:none}header a.mark{position:static;font-size:20px}
 h1{order:2;margin-top:14px;font-size:clamp(34px,11.4vw,60px)}.lead{order:3;margin-top:6px}
 .play{order:4;margin-top:16px}#picks{grid-template-columns:repeat(4,minmax(0,1fr))}#picks [aria-current=true]::after{border-width:4px}
 #quote{order:5;margin-top:18px;width:auto}.ask{order:6;margin-top:18px}.bio{order:7;margin-top:22px;font-size:17px}.end{order:8;margin-block:14px 20px}
 }
 @media(min-width:761px) and (max-height:770px){.side{gap:9px;padding-bottom:6px}.play{gap:6px}.now{min-height:66px}.ask a{min-height:52px}.end{margin-top:-6px}}
 @media(min-width:761px) and (max-height:860px){.side:has(#quote:not([hidden])){gap:9px;padding-bottom:6px}.side:has(#quote:not([hidden])) .ask a{min-height:54px}}
+@media(max-width:400px){header{gap:10px;font-size:13.5px}header a.mark{font-size:18px}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#play[aria-busy=true]{animation:none;opacity:.5}}
 </style>
@@ -82,7 +87,7 @@ h1{order:2;margin-top:14px;font-size:clamp(34px,11.4vw,60px)}.lead{order:3;margi
 <main class="page">
 <div class="side">
   <header>
-    <a href="../"><span dir="ltr">gadbaruch.com</span></a>
+    <a class="mark" href="../" dir="ltr" aria-label="Gad Baruch Hinkis, home"><span>GAD</span>&nbsp;BARUCH HINKIS</a>
     <a href="https://he.wikipedia.org/wiki/%D7%92%D7%93_%D7%91%D7%A8%D7%95%D7%9A_%D7%97%D7%99%D7%A0%D7%A7%D7%99%D7%A1"><span class="he">ויקיפדיה</span><span class="en">Wikipedia</span></a>
     <a href="https://www.instagram.com/gad_baruch_hinkis/">Instagram</a>
     <button id="lang" type="button"><span class="he" lang="en">EN</span><span class="en" lang="he">עב</span></button>
@@ -196,7 +201,7 @@ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||
 function draw(t){
   if(!W) return;
   g.clearRect(0,0,W,H);
-  const lw=1.5+Math.min(W*.14,H*.22), top=lw/2+30, x0=14, sx=(W-x0-14-lw*.2)/150, sy=(H-top+6)/100;
+  const lw=1.5+Math.min(W*.14,H*.22), top=lw/2+(innerWidth>760?66:30), x0=14, sx=(W-x0-14-lw*.2)/150, sy=(H-top+6)/100;
   if(playing) an.getFloatTimeDomainData(wave);
   g.lineWidth=lw; g.strokeStyle='#0b0b0b'; g.lineJoin='miter'; g.miterLimit=3;
   let k=0;

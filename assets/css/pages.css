@@ -106,14 +106,57 @@
 .page-live .btn:hover { background: var(--top); }
 .book .btn:hover { background: #fff; }
 
+/* ── Music ───────────────────────────────────────────────── */
+.page-music { --top: var(--magenta); }
+.page-music .btn:hover { background: var(--top); }
+.m-vndr { --x: 2%; --y: 2%; --w: 27%; --r: -9deg; }
+.m-tachles { --x: 24%; --y: -4%; --w: 29%; --r: 6deg; }
+.m-sftc { --x: 48%; --y: -3%; --w: 28%; --r: -5deg; }
+.m-hoodska { --x: 72%; --y: 1%; --w: 28%; --r: 8deg; }
+.m-parvarim { --x: -3%; --y: 27%; --w: 30%; --r: 5deg; }
+.m-peled { --x: 73%; --y: 29%; --w: 30%; --r: -6deg; }
+.m-ginger { --x: 4%; --y: 54%; --w: 33%; --r: -8deg; }
+.m-superskrunk { --x: 66%; --y: 54%; --w: 33%; --r: 9deg; }
+.m-abagada { --x: 24%; --y: 22%; --w: 33%; --r: -4deg; }
+.m-lamp { --x: 37%; --y: 38%; --w: 38%; --r: 4deg; }
+.row-producer { padding-bottom: 0; }
+.row-producer .row-main > div { padding-bottom: clamp(1.6rem, 3vw, 3rem); }
+/* The picture runs off the left edge of the page, so the cut shoulder does too.
+   The head sits under the roof of the dalet and beside its leg, so both letters read. */
+.row-producer .row-main { grid-template-columns: minmax(0, 54fr) minmax(0, 42fr); }
+.producer-pic { position: relative; order: -1; align-self: end; margin-left: calc(var(--pad) * -1); aspect-ratio: 1.45; overflow: hidden; }
+.producer-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.producer-pic img { position: absolute; left: -1%; bottom: -3%; width: 62%; transform-origin: 40% 100%; transition: transform .3s; }
+.producer-pic:hover img { transform: scale(1.03); }
+.records { list-style: none; margin: clamp(1.2rem, 2vw, 2rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem 14px; overflow-x: clip; }
+.record { scroll-margin-top: 80px; }
+/* The timeline: a big year, a dot, and one line running through the row */
+.page .record-year { position: relative; margin: 0 0 1.5rem; padding-bottom: .9rem; font: 400 clamp(2.8rem, 4.6vw, 5.6rem)/.9 var(--font-display); }
+.record-year::before { content: ""; position: absolute; left: 0; bottom: 0; width: calc(100% + 14px); height: 4px; background: var(--ink); }
+.record-year::after { content: ""; position: absolute; left: 0; bottom: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--top); }
+.record-play { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: var(--ink); cursor: pointer; overflow: hidden; }
+.record-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.record-play i { position: absolute; left: 12px; bottom: 12px; width: 54px; height: 54px; border-radius: 50%; background: var(--top); }
+.record-play i::before { content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 22px; background: var(--ink); clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
+.record-play:hover i { background: var(--yellow); }
+.record-play[aria-pressed=true] i::before { clip-path: none; height: 20px; }
+.record-play::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--top); transform: scaleX(var(--at, 0)); transform-origin: 0 50%; }
+.record-play[aria-pressed=true] { outline: 6px solid var(--top); outline-offset: -6px; }
+.record-play[aria-pressed=true] img { opacity: .85; }
+.record h3 { margin: .7rem 0 0; font: 700 clamp(1.2rem, 1.6vw, 1.7rem)/1.2 var(--font-body); }
+.record p { margin: .25rem 0 0; font-size: clamp(1.05rem, 1.25vw, 1.35rem); line-height: 1.35; }
+.record-link { font-weight: 700; display: inline-block; padding: .25rem 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
 @media (max-width: 900px) {
+  .records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shop { grid-template-columns: minmax(0, 1fr); }
-  .page-top, .row-main { grid-template-columns: minmax(0, 1fr); }
+  .page-top, .row-main, .row-producer .row-main { grid-template-columns: minmax(0, 1fr); }
   .page-top { height: auto; gap: 0; }
   .page-say { padding: 1.4rem var(--pad) 0; }
   .type { flex: none; height: clamp(150px, 42vw, 330px); }
+  .pile { height: 66vw; margin: 4vw var(--pad) 0; }
   .page-live .pile { height: 72vw; }
-  .pile { height: 66vw; margin: 0 var(--pad); }
+  .page-music .pile { height: 72vw; margin-top: 8vw; }
   .row-pic { order: -1; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
