@@ -28,7 +28,6 @@
             <a class="nav-link nav-live${activeKey === 'live' ? ' active' : ''}" href="${basePath}/live/">Live</a>
             <a class="nav-link nav-music${activeKey === 'music' ? ' active' : ''}" href="${basePath}/music/">Music</a>
             <a class="nav-link nav-games${activeKey === 'games' ? ' active' : ''}" href="${basePath}/games/">Games</a>
-            <a class="nav-link nav-ideas${activeKey === 'ideas' ? ' active' : ''}" href="${basePath}/ideas/">Ideas</a>
             <a class="nav-link nav-about${activeKey === 'about' ? ' active' : ''}" href="${basePath}/about/">About</a>
           </nav>
         </div>
