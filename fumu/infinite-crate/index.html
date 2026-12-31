@@ -65,6 +65,7 @@
   @media(max-width:860px){.first{grid-template-columns:minmax(0,600px);gap:26px;min-height:0;padding:20px 18px 36px}.film{justify-self:start;max-width:none}.recs{grid-template-columns:1fr}.grid{columns:1}}
   @media(max-width:559px){.first{padding:0 0 32px}.film{border-width:0 0 3px;box-shadow:none;aspect-ratio:auto}.film video{height:auto;aspect-ratio:1}.film button{position:static;display:block;width:100%;min-height:52px;border-width:3px 0 0;box-shadow:none;background:var(--paper)}.side{padding:0 18px}.side .home{margin:0 0 10px}main{padding:0 18px 28px}h1{font-size:27px}}
   @media(max-width:359px){h1{font-size:23px}}
+  .insta{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;vertical-align:middle;text-decoration:none}
 </style>
 </head>
 <body>
@@ -167,7 +168,7 @@
   </div></details>
   </section>
 </main>
-<footer>Powered by Stability AI. Infinite Crate is made by FUMU, not by Stability AI. <a href="https://www.instagram.com/future.music.tools/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></footer>
+<footer>Powered by Stability AI. Infinite Crate is made by FUMU, not by Stability AI. <a class="insta" href="https://www.instagram.com/future.music.tools/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><use href="../../assets/icons/social.svg?v=2#instagram"/></svg></a> <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></footer>
 <script>
 (() => {
   const v = document.getElementById('v'), film = document.getElementById('film'), b = document.getElementById('snd');
