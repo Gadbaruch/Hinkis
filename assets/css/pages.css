@@ -7,9 +7,9 @@
 .page .site-header { background: #fff; border-bottom: 0; }
 .page .brand, .page .nav-link { border-right: 0; border-left: 0; }
 .page .nav-link { color: var(--ink); }
-.page .nav-link:hover { background: var(--yellow); }
+.page .nav-link:hover, .page .nav-link.active { background: var(--tab); color: var(--tab-ink, var(--ink)); }
 .page .nav-toggle { border: 0; align-self: center; }
-.page .nav-link.active { background: var(--top); font: 500 .72rem/1 var(--font-mono); letter-spacing: .12em; }
+.page .nav-link.active { font: 500 .72rem/1 var(--font-mono); letter-spacing: .12em; }
 .page a:focus-visible, .page button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .page .site-footer .container { width: 100%; padding: 0 1.25rem; }
 
@@ -107,8 +107,9 @@
 .book .btn:hover { background: #fff; }
 
 /* ── Music ───────────────────────────────────────────────── */
-.page-music { --top: var(--magenta); }
-.page-music .btn:hover { background: var(--top); }
+.page-music { --top: var(--music); }
+.page-music .page-top { color: #fff; }
+.page-music .btn:hover { background: var(--top); color: #fff; }
 .m-vndr { --x: 2%; --y: 2%; --w: 27%; --r: -9deg; }
 .m-tachles { --x: 24%; --y: -4%; --w: 29%; --r: 6deg; }
 .m-sftc { --x: 48%; --y: -3%; --w: 28%; --r: -5deg; }
@@ -137,8 +138,8 @@
 .record-play { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: var(--ink); cursor: pointer; overflow: hidden; }
 .record-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .record-play i { position: absolute; left: 12px; bottom: 12px; width: 54px; height: 54px; border-radius: 50%; background: var(--top); }
-.record-play i::before { content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 22px; background: var(--ink); clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
-.record-play:hover i { background: var(--yellow); }
+.record-play i::before { content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 22px; background: #fff; clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
+.record-play:hover i { background: var(--ink); }
 .record-play[aria-pressed=true] i::before { clip-path: none; height: 20px; }
 .record-play::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--top); transform: scaleX(var(--at, 0)); transform-origin: 0 50%; }
 .record-play[aria-pressed=true] { outline: 6px solid var(--top); outline-offset: -6px; }

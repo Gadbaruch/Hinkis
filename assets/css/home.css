@@ -8,7 +8,7 @@
 .home .nav-toggle { border: 0; align-self: center; }
 .home .brand { border-right: 0; }
 .home .nav-link { border-left: 0; color: var(--ink); }
-.home .nav-link:hover { background: var(--yellow); }
+.home .nav-link:hover { background: var(--tab); color: var(--tab-ink, var(--ink)); }
 .home a:focus-visible, .home button:focus-visible, .home [tabindex]:focus-visible {
   outline: 4px solid var(--ink); outline-offset: 3px;
 }
