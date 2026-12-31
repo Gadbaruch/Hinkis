@@ -29,6 +29,8 @@
 .type text { fill: currentColor; }
 
 .pile { position: relative; container-type: size; }
+/* Air above the pile, so the tab runs straight into the colour of the page */
+.page-apps .pile, .page-music .pile { margin-top: clamp(26px, 2.6vw, 46px); }
 .pile a { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: rotate(var(--r)); transition: transform .45s cubic-bezier(.2, 1.6, .4, 1); animation: fan .8s cubic-bezier(.2, 1.35, .4, 1) backwards; }
 .pile img { display: block; width: 100%; height: auto; }
 .pile a:hover { transform: rotate(calc(var(--r) * .3)) scale(1.1); z-index: 5; }
@@ -110,16 +112,16 @@
 .page-music { --top: var(--music); }
 .page-music .page-top { color: #fff; }
 .page-music .btn:hover { background: var(--top); color: #fff; }
-.m-vndr { --x: 2%; --y: 2%; --w: 27%; --r: -9deg; }
-.m-tachles { --x: 24%; --y: -4%; --w: 29%; --r: 6deg; }
-.m-sftc { --x: 48%; --y: -3%; --w: 28%; --r: -5deg; }
-.m-hoodska { --x: 72%; --y: 1%; --w: 28%; --r: 8deg; }
-.m-parvarim { --x: -3%; --y: 27%; --w: 30%; --r: 5deg; }
-.m-peled { --x: 73%; --y: 29%; --w: 30%; --r: -6deg; }
-.m-ginger { --x: 4%; --y: 54%; --w: 33%; --r: -8deg; }
-.m-superskrunk { --x: 66%; --y: 54%; --w: 33%; --r: 9deg; }
-.m-abagada { --x: 24%; --y: 22%; --w: 33%; --r: -4deg; }
-.m-lamp { --x: 37%; --y: 38%; --w: 38%; --r: 4deg; }
+.m-vndr { --x: 3%; --y: 2%; --w: 25%; --r: -8deg; }
+.m-tachles { --x: 25%; --y: 0%; --w: 26%; --r: 6deg; }
+.m-sftc { --x: 48%; --y: 1%; --w: 25%; --r: -5deg; }
+.m-hoodska { --x: 71%; --y: 3%; --w: 26%; --r: 7deg; }
+.m-parvarim { --x: -3%; --y: 28%; --w: 28%; --r: 5deg; }
+.m-peled { --x: 73%; --y: 31%; --w: 28%; --r: -6deg; }
+.m-ginger { --x: 5%; --y: 54%; --w: 31%; --r: -8deg; }
+.m-superskrunk { --x: 66%; --y: 55%; --w: 31%; --r: 9deg; }
+.m-abagada { --x: 25%; --y: 26%; --w: 31%; --r: -4deg; }
+.m-lamp { --x: 37%; --y: 38%; --w: 36%; --r: 4deg; }
 .row-producer { padding-bottom: 0; }
 .row-producer .row-main > div { padding-bottom: clamp(1.6rem, 3vw, 3rem); }
 /* The picture runs off the left edge of the page, so the cut shoulder does too.
@@ -155,7 +157,7 @@
   .page-top { height: auto; gap: 0; }
   .page-say { padding: 1.4rem var(--pad) 0; }
   .type { flex: none; height: clamp(150px, 42vw, 330px); }
-  .pile { height: 66vw; margin: 4vw var(--pad) 0; }
+  .pile, .page-apps .pile { height: 66vw; margin: 4vw var(--pad) 0; }
   .page-live .pile { height: 72vw; }
   .page-music .pile { height: 72vw; margin-top: 8vw; }
   .row-pic { order: -1; }
