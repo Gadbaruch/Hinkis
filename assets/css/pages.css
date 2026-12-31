@@ -3,20 +3,20 @@
    big titles, a line between rows. The projects bring the colour.
    Loaded after styles.css. The home page has its own home.css.
 ═══════════════════════════════════════════════════════════ */
-.page { --pad: clamp(1.25rem, 5vw, 5rem); background: #fff; }
+.page { --top: var(--yellow); --pad: clamp(1.25rem, 5vw, 5rem); background: #fff; }
 .page .site-header { background: #fff; border-bottom: 0; }
 .page .brand, .page .nav-link { border-right: 0; border-left: 0; }
 .page .nav-link { color: var(--ink); }
 .page .nav-link:hover { background: var(--yellow); }
 .page .nav-toggle { border: 0; align-self: center; }
-.page .nav-link.active { font: 500 .72rem/1 var(--font-mono); letter-spacing: .12em; }
+.page .nav-link.active { background: var(--top); font: 500 .72rem/1 var(--font-mono); letter-spacing: .12em; }
 .page a:focus-visible, .page button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .page .site-footer .container { width: 100%; padding: 0 1.25rem; }
 
 /* ── Top of the page ───────────────────────────────────────
    One flat colour, the landing page's stretching letters (stretch.js) and a
-   pile of real things. Another page picks its own colour with --top. */
-.page-top { --top: var(--yellow); position: relative; overflow: hidden; background: var(--top); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); height: clamp(400px, 34vw, 600px); }
+   pile of real things. Another page picks its own colour with --top on the body. */
+.page-top { position: relative; overflow: hidden; background: var(--top); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); height: clamp(400px, 34vw, 600px); }
 .page-say { display: flex; flex-direction: column; min-height: 0; padding: clamp(1.4rem, 2.4vw, 2.6rem) 0 clamp(1.4rem, 2.4vw, 2.6rem) var(--pad); }
 .page-top h1 { margin: 0; font: 400 clamp(3.4rem, 8vw, 8.5rem)/.9 var(--font-display); }
 .page-top h1.type-source { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -75,11 +75,44 @@
 .tile p { margin: .3rem 0 0; font-size: clamp(1.05rem, 1.25vw, 1.35rem); line-height: 1.35; }
 .tile .tile-sub { font-size: clamp(1rem, 1.15vw, 1.25rem); }
 
+/* ── Live ────────────────────────────────────────────────── */
+.page-live { --top: var(--aqua); }
+.pile a:nth-child(2) { animation-delay: .07s; } .pile a:nth-child(3) { animation-delay: .14s; }
+.pile a:nth-child(4) { animation-delay: .21s; } .pile a:nth-child(5) { animation-delay: .28s; }
+.pile a:nth-child(6) { animation-delay: .35s; } .pile a:nth-child(n+7) { animation-delay: .42s; }
+/* Everyone stands on the bottom edge */
+.page-live .pile a { top: auto; bottom: var(--b); transform-origin: 50% 100%; }
+.l-sax { --x: -2%; --b: -6%; --w: 29%; --r: -7deg; }
+.l-singer { --x: 17%; --b: 20%; --w: 42%; --r: -2deg; }
+.l-vr { --x: 36%; --b: 44%; --w: 46%; --r: -3deg; }
+.l-patchy { --x: 45%; --b: 10%; --w: 21%; --r: -4deg; }
+.l-voice { --x: 62%; --b: -9%; --w: 37%; --r: 2deg; }
+.l-ears { --x: 52%; --b: -10%; --w: 19%; --r: -4deg; }
+.l-polyjam { --x: 4%; --b: 0%; --w: 55%; --r: 0deg; }
+
+.shops { list-style: none; margin: clamp(1.6rem, 2.6vw, 2.6rem) 0 0; padding: 0; }
+.shop { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 54fr); gap: .8rem 4%; padding: clamp(1.3rem, 2vw, 2rem) 0; border-top: 2px solid var(--ink); }
+.shop:last-child { padding-bottom: 0; }
+.shop h3 { margin: 0; font: 400 clamp(2.2rem, 3.4vw, 4rem)/.95 var(--font-display); text-wrap: balance; }
+.shop-what { margin: 0; font-size: clamp(1.2rem, 1.6vw, 1.75rem); line-height: 1.35; }
+.shop details { margin-top: .9rem; font-size: clamp(1.05rem, 1.25vw, 1.35rem); line-height: 1.5; }
+.shop summary { cursor: pointer; font-weight: 700; }
+.shop details p { margin: .7rem 0 0; max-width: 68ch; }
+.shop .row-links { margin-top: .8rem; }
+
+.book { background: var(--top); padding: clamp(2rem, 4vw, 4rem) var(--pad); }
+.book h2 { margin: 0; font: 400 clamp(4rem, 8vw, 10rem)/.88 var(--font-display); }
+.book p { margin: 1rem 0 0; font-weight: 500; font-size: clamp(1.25rem, 1.75vw, 1.9rem); line-height: 1.35; }
+.page-live .btn:hover { background: var(--top); }
+.book .btn:hover { background: #fff; }
+
 @media (max-width: 900px) {
+  .shop { grid-template-columns: minmax(0, 1fr); }
   .page-top, .row-main { grid-template-columns: minmax(0, 1fr); }
   .page-top { height: auto; gap: 0; }
   .page-say { padding: 1.4rem var(--pad) 0; }
   .type { flex: none; height: clamp(150px, 42vw, 330px); }
+  .page-live .pile { height: 72vw; }
   .pile { height: 66vw; margin: 0 var(--pad); }
   .row-pic { order: -1; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
