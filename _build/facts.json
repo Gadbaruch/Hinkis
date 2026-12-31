@@ -1,0 +1,347 @@
+{
+ "person": {
+  "name": "Gad Baruch Hinkis",
+  "hebrew": "גד ברוך חינקיס",
+  "job": "Music producer, product lead and live performer",
+  "short": "Gad Baruch Hinkis is a music producer, app and instrument maker and live performer. A producer since 2000, co-founder of PatchWorld and Polyjam, head of Jambl, and the maker of the music tools at FUMU.",
+  "long": [
+   "Gad Baruch Hinkis (גד ברוך חינקיס) has made records since 2000, starting with Parvarim Refugeez, one of the first live hip-hop bands in Israel. The High Fiber label and PR Troopers followed, and gave Peled, Lukach and Ortega their first stage. In 2010 Gad formed the electro-swing band Dirty Honkers in Berlin, made three albums with it and toured abroad.",
+   "Gad co-founded PatchWorld, a music making app for Meta Quest, and led the product. Today Gad runs Jambl, a beat making app for iPhone and Android, and makes music tools as FUMU.",
+   "On stage Gad plays as DJ Patchy, including live XR shows on instruments that only exist in PatchWorld, and as Voice of Gad, a solo live looping show. Gad also co-founded Polyjam, which builds installations where the crowd is the band, made a sound installation for Yves Saint Laurent, gives workshops, and makes small browser games.",
+   "The thread through all of it: being spontaneous, getting into the flow, and making music together."
+  ],
+  "sameAs": [
+   "https://www.wikidata.org/wiki/Q135648667",
+   "https://he.wikipedia.org/wiki/%D7%92%D7%93_%D7%91%D7%A8%D7%95%D7%9A_%D7%97%D7%99%D7%A0%D7%A7%D7%99%D7%A1",
+   "https://www.linkedin.com/in/gadhinkis/",
+   "https://www.instagram.com/gad_baruch_hinkis/",
+   "https://www.tiktok.com/@voiceofgad",
+   "https://voiceofgad.substack.com/",
+   "https://www.facebook.com/gadbaruch"
+  ]
+ },
+ "groups": [
+  {
+   "id": "hire",
+   "title": "Book or hire",
+   "projects": [
+    {
+     "id": "producer",
+     "name": "Music production",
+     "type": "Service",
+     "page": "producer/?lang=en",
+     "what": "Beats, songwriting, coaching for rappers and mixing, from the idea to the final mix.",
+     "role": "Producer",
+     "facts": [
+      "Producing since 2000: hip-hop, electro-swing, punk and things without a name.",
+      "Bring a song, a sketch or half an idea.",
+      "The producer page is in Hebrew and English."
+     ]
+    },
+    {
+     "id": "patchy",
+     "name": "DJ Patchy",
+     "type": "Performance",
+     "page": "live/#patchy",
+     "what": "DJ sets that follow the crowd, and live XR shows played in a headset on instruments that only exist in PatchWorld.",
+     "role": "Performer",
+     "links": {
+      "Video of the XR show": "https://www.youtube.com/watch?v=8Qjd0Ogv3xQ"
+     }
+    },
+    {
+     "id": "dirty-honkers",
+     "name": "Dirty Honkers",
+     "type": "MusicGroup",
+     "page": "music/dirty-honkers/",
+     "what": "Electro-swing band formed in Berlin in 2010: swing, rap and heavy electronics, with horns.",
+     "role": "Founder, producer and vocalist",
+     "founded": "2010",
+     "genre": "Electro-swing",
+     "facts": [
+      "Albums: Death by Swing (2010), Superskrunk (2013), Self Portrait in 3 Colors (2016).",
+      "On stage: Screechy 2 Shoes Taylor (vocals), Flapjack Melone (sax), DJ Neckbreaka (keytar)."
+     ],
+     "links": {
+      "Bandcamp": "https://dirty-honkers.bandcamp.com/",
+      "YouTube": "https://www.youtube.com/channel/UC6m-oIk-Wf67kQzAN5MTxdw",
+      "Instagram": "https://www.instagram.com/dirtyhonkers/",
+      "A live show": "https://www.youtube.com/watch?v=BseLa7Lgs6o"
+     }
+    },
+    {
+     "id": "voice-of-gad",
+     "name": "Voice of Gad",
+     "type": "Performance",
+     "page": "music/voice-of-gad/",
+     "what": "Solo live looping show: beatbox, loops and characters, made on the spot from one voice.",
+     "role": "Performer",
+     "facts": [
+      "Suits festivals, events and unusual venues."
+     ],
+     "links": {
+      "TikTok": "https://www.tiktok.com/@voiceofgad",
+      "Instagram": "https://www.instagram.com/voice_of_gad/",
+      "Substack": "https://voiceofgad.substack.com/"
+     }
+    },
+    {
+     "id": "workshops",
+     "name": "Workshops",
+     "type": "Service",
+     "page": "live/#workshops",
+     "what": "Sessions on music and technology for schools, festivals, cultural institutions and studios.",
+     "role": "Teacher",
+     "facts": [
+      "Human creativity after AI: seminar, 2 to 3 hours.",
+      "Making music in VR: workshop, half a day.",
+      "From track to immersive experience: intensive, 2 to 4 days.",
+      "Counter-technology music rituals: long-term project, no screens."
+     ]
+    },
+    {
+     "id": "polyjam",
+     "name": "Polyjam",
+     "type": "Organization",
+     "page": "polyjam/",
+     "what": "Interactive music installations where strangers become an orchestra, with no need to know how to play.",
+     "role": "Co-founder",
+     "facts": [
+      "Shown at Lollapalooza Berlin, the Jerusalem Film Festival and Musrara school in Jerusalem.",
+      "Each installation is built for its space, on commission."
+     ],
+     "links": {
+      "Facebook": "https://www.facebook.com/polyjammer/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "listen",
+   "title": "Listen",
+   "projects": [
+    {
+     "id": "records",
+     "name": "Records",
+     "type": "none",
+     "page": "music/",
+     "what": "Albums Gad produced or took part in, from 2004 to 2024, with a clip of each.",
+     "role": "Producer, rapper, singer",
+     "records": true
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "title": "Make music with",
+   "projects": [
+    {
+     "id": "jambl",
+     "name": "Jambl",
+     "type": "MobileApplication",
+     "os": "iOS, Android",
+     "page": "apps/#jambl",
+     "what": "Make beats and jam with loops on your phone, record your own sounds and share the result. For anyone, whether or not they have made music before.",
+     "role": "Runs the company and leads the product",
+     "price": "Free, with paid extras",
+     "links": {
+      "Website": "https://www.jambl.app/",
+      "iPhone": "https://apps.apple.com/us/app/jambl-dj-band-beat-maker/id1125826534",
+      "Android": "https://play.google.com/store/apps/details?id=com.jambl.app",
+      "Instagram": "https://www.instagram.com/jambl_beats/"
+     }
+    },
+    {
+     "id": "patchworld",
+     "name": "PatchWorld",
+     "type": "SoftwareApplication",
+     "os": "Meta Quest",
+     "page": "apps/#patchworld",
+     "what": "Build worlds, make music and perform live in VR, together. Patch synths, effects and sequencers with your hands and connect them to real gear.",
+     "role": "Co-founder, led the product",
+     "price": "Free trial",
+     "links": {
+      "Website": "https://patchxr.com/",
+      "Meta Quest": "https://www.meta.com/en-gb/experiences/patchworld-build-worlds-music-games/3715150718552632/",
+      "YouTube": "https://www.youtube.com/@patchxr",
+      "Instagram": "https://www.instagram.com/patchworld_vr/",
+      "Discord": "https://discord.gg/gwMVhKWxbr"
+     }
+    },
+    {
+     "id": "fumu",
+     "name": "FUMU",
+     "type": "Brand",
+     "page": "fumu/",
+     "what": "Gad's own label for playful, intuitive music tools, for beginners and pros. It makes the seven tools that follow.",
+     "role": "Founder",
+     "links": {
+      "Instagram": "https://www.instagram.com/future.music.tools/"
+     }
+    },
+    {
+     "id": "infinite-crate",
+     "name": "Infinite Crate",
+     "type": "SoftwareApplication",
+     "os": "macOS 13 or later, Apple Silicon",
+     "page": "fumu/infinite-crate/",
+     "what": "Describe a sound and get a new sample in about ten seconds, made on your own Mac.",
+     "role": "Maker",
+     "maker": "fumu",
+     "price": "Free",
+     "status": "beta",
+     "facts": [
+      "No subscription, no sign-up, no credits. Nothing is uploaded, and it works offline after the first download."
+     ]
+    },
+    {
+     "id": "ten",
+     "name": "TEN",
+     "type": "WebApplication",
+     "ref": "https://gadbaruch.com/ten/#app",
+     "os": "Web browser",
+     "page": "ten/",
+     "what": "A music studio you play on your computer keyboard: nine channels, a looper that keeps what you just played, and a full synthesizer on every channel.",
+     "role": "Maker",
+     "maker": "fumu",
+     "price": "Free",
+     "facts": [
+      "No account and nothing to install.",
+      "An AI agent can make music for a person in TEN without a browser: a whole set, notes and sounds, fits in a link."
+     ],
+     "links": {
+      "Index for AI": "https://gadbaruch.com/ten/llms.txt",
+      "TEN for agents": "https://gadbaruch.com/ten/about/agents.md",
+      "Manual": "https://gadbaruch.com/ten/about/manual.md"
+     }
+    },
+    {
+     "id": "choptube",
+     "name": "ChopTube",
+     "type": "WebApplication",
+     "os": "Web browser",
+     "url": "https://choptube.gadbaruch.com/",
+     "what": "Chop YouTube videos into a beat and play them live.",
+     "role": "Maker",
+     "maker": "fumu",
+     "price": "Free"
+    },
+    {
+     "id": "waverider",
+     "name": "WaveRider",
+     "type": "SoftwareApplication",
+     "os": "macOS (AU and VST3)",
+     "url": "https://3586583270490.gumroad.com/l/WaveRider",
+     "what": "A synth that turns any sample into leads, basses and shifting pads.",
+     "role": "Maker",
+     "maker": "fumu",
+     "price": "From €10"
+    },
+    {
+     "id": "chordmaster",
+     "name": "ChordMaster",
+     "type": "SoftwareApplication",
+     "os": "Ableton Live with Max for Live",
+     "url": "https://3586583270490.gumroad.com/l/ChordMaster",
+     "what": "Every key plays a whole chord, and neighbouring keys sound good together.",
+     "role": "Maker",
+     "maker": "fumu",
+     "price": "Free"
+    },
+    {
+     "id": "superscaler",
+     "name": "SuperScaler",
+     "type": "SoftwareApplication",
+     "os": "Ableton Live with Max for Live",
+     "url": "https://3586583270490.gumroad.com/l/SuperScaler",
+     "what": "Change one chord and every track follows: play the harmony on one track, and bass and melody move to fit it live.",
+     "role": "Maker",
+     "maker": "fumu",
+     "price": "Free"
+    },
+    {
+     "id": "livequantizer",
+     "name": "LiveQuantizer",
+     "type": "SoftwareApplication",
+     "os": "Ableton Live with Max for Live",
+     "url": "https://3586583270490.gumroad.com/l/LiveQuantizer",
+     "what": "Tightens your timing while you play: it catches the notes that land late and leaves the ones you meant.",
+     "role": "Maker",
+     "maker": "fumu",
+     "price": "Free"
+    },
+    {
+     "id": "fullspectra",
+     "name": "Fullspectra",
+     "type": "WebSite",
+     "url": "https://fullspectra.org/",
+     "what": "A guide to more than 2,800 music tools, sorted by how they sound, with demos and prices. Every tool links to its maker, and nobody pays to be picked.",
+     "role": "Maker",
+     "price": "Free"
+    }
+   ]
+  },
+  {
+   "id": "play",
+   "title": "Play",
+   "projects": [
+    {
+     "id": "odd-day",
+     "name": "Odd Day",
+     "type": "VideoGame",
+     "page": "odd-day/",
+     "what": "Daily puzzle. Sixteen badly drawn things, four hidden groups. A new one every day.",
+     "role": "Maker",
+     "price": "Free"
+    },
+    {
+     "id": "hero-glyph",
+     "name": "Hero Glyph",
+     "type": "VideoGame",
+     "page": "hero-glyph/",
+     "what": "Puzzle platformer with no words, only signs. You are carved into an Egyptian wall and climb from prisoner to god.",
+     "role": "Maker",
+     "price": "Free"
+    },
+    {
+     "id": "adam-stone",
+     "name": "Adam Stone and the Clay Name",
+     "type": "VideoGame",
+     "page": "games/adam-stone/",
+     "what": "Point-and-click adventure. London and Prague, November 1989: a quiet restorer, a dead father, and a door that isn't there.",
+     "role": "Maker",
+     "price": "Free",
+     "status": "beta"
+    },
+    {
+     "id": "cyber-ball",
+     "name": "Cyber Ball",
+     "type": "VideoGame",
+     "page": "games/cyber-ball/",
+     "what": "Music game where everything you hear is what you play. Needs a keyboard.",
+     "role": "Maker",
+     "price": "Free"
+    },
+    {
+     "id": "princess",
+     "name": "Princess Dress Studio",
+     "type": "VideoGame",
+     "url": "https://gadbaruch.github.io/princess-dress-studio/",
+     "what": "Dress-up for kids, no reading needed. Twelve cloth-doll princesses.",
+     "role": "Maker",
+     "price": "Free"
+    }
+   ]
+  }
+ ],
+ "articles": [
+  "the-listening-problem",
+  "the-five-eras-of-music",
+  "the-embodied-studio",
+  "the-generative-ethic",
+  "ai-alignment",
+  "political-significance",
+  "social-media-sensation-of-connection",
+  "extended-metaphysics"
+ ]
+}

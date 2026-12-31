@@ -103,14 +103,16 @@
 
   // ── Sound ──────────────────────────────────────────────────
   // The instruments and the tune live in band.js.
-  const { band, loop: TUNE, STEPS, STEP, at, accent } = window.GadBand;
+  const { band, warm, loop: TUNE, STEPS, STEP, at, accent } = window.GadBand;
   let ctx, hit;
   function audio() {
     if (!ctx) {
+      // iPhones mute web sound when the silent switch is on, unless a page says it is playing music.
+      try { navigator.audioSession.type = 'playback'; } catch {}
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       hit = band(ctx, ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') ctx.resume();   // 'interrupted' on iPhones after a call or a locked screen
     return ctx;
   }
 
@@ -286,6 +288,7 @@
     keys.forEach(dress); layout();
     root.classList.add('is-live');
     wake();
+    warm();
     loaded.then(() => keys.forEach(dress)).catch(() => {});
   });
 })();

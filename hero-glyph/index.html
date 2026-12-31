@@ -46,7 +46,10 @@ body:not([data-mode=title]) .t,body:not([data-mode=play]) .p{display:none!import
 @media(orientation:portrait){.pic{left:50%;width:max(100vw,52.95vh);aspect-ratio:18/34;transform:translate(-50%,-50%)}.sun{left:50%;top:51.18%;width:44.8%}.night{background:radial-gradient(circle at 50% 46%,#1a0c0400 0,#1a0c0459 18%,#140903d9 60%)}}
 #load{background:#120a05}#load .slab{position:relative}#load .slab::after{content:"";position:absolute;left:18px;right:18px;bottom:9px;height:4px;border-radius:2px;background:linear-gradient(90deg,#8c2c12 calc(var(--p,0)*100%),#38200f40 0)}
 @media(prefers-reduced-motion:reduce){.sun.up .halo,#title.eager .pic{animation:none}}
-</style></head><body data-mode="title">
+</style>    <!-- facts -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://gadbaruch.com/#gad", "name": "Gad Baruch Hinkis", "url": "https://gadbaruch.com/"}, {"@type": "VideoGame", "@id": "https://gadbaruch.com/#hero-glyph", "name": "Hero Glyph", "description": "Puzzle platformer with no words, only signs. You are carved into an Egyptian wall and climb from prisoner to god.", "url": "https://gadbaruch.com/hero-glyph/", "creator": {"@id": "https://gadbaruch.com/#gad"}, "gamePlatform": "Web browser", "isAccessibleForFree": true}]}</script>
+    <!-- /facts -->
+</head><body data-mode="title">
 <main>
   <canvas id="stage" tabindex="0" aria-label="Hero Glyph: a carved prisoner escaping through an Egyptian wall"></canvas><div id="cue" hidden></div><div id="fade"></div><div id="load" role="status" aria-label="Carving" hidden><div class="slab"><i class="g" data-g="knife"></i><i class="g" data-g="stone"></i></div></div>
   <div class="top p"><div class="card" id="card" role="note"><span id="rank"></span></div><div class="row"><span id="count" class="chip" role="img"></span><button id="redo" aria-label="Restart room"><i class="g" data-g=">redo"></i></button><button class="snd" aria-label="Sound on"><i class="g" data-g=">sound"></i></button><button id="menu" aria-label="Pause"><i class="g" data-g=">pause"></i></button></div></div>

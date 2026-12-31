@@ -8,6 +8,7 @@
   let ac, out, noise, bus = null; // bus: where the next sound goes, if not straight out
   function audio() {
     if (!ac) {
+      try { navigator.audioSession.type = 'playback'; } catch {} // or the iPhone silent switch mutes it
       ac = new (window.AudioContext || window.webkitAudioContext)();
       const limit = ac.createDynamicsCompressor();
       limit.threshold.value = -14; limit.ratio.value = 6;

@@ -196,7 +196,7 @@ window.GadBand = (function () {
       });
     },
   ];
-  let kitRate = 44100;
+  const kitRate = 44100;
 
   // ── Play it ────────────────────────────────────────────────
   // A letter cuts its own last hit; the two basses also cut each other.
@@ -204,12 +204,26 @@ window.GadBand = (function () {
   const LEVEL = [.62, .5, .62, .62, .42, .6, .5, .5, .42, .36, .3, .5, .8, .5, .72];
   const ROOM = [0, .05, .18, .22, .4, .3, .35, .3, .2, .02, .15, .25, 0, .35, .1];
   const DRUMS = new Set([2, 9, 10, 11, 12, 14]);
+  // The sounds are made one at a time while the page is idle, so the first tap
+  // does not have to wait for all of them. Whatever is missing by then is made on the spot.
+  const made = [], kit = { ...make(kitRate), sr: kitRate };
+  function sample(i) {
+    if (!made[i]) {
+      const a = SOUNDS[i](kit), top = a.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
+      made[i] = a.map(x => x / top * LEVEL[i]);
+    }
+    return made[i];
+  }
+  function warm(i = 0) {
+    if (i >= SOUNDS.length) return;
+    const next = () => { sample(i); warm(i + 1); };
+    window.requestIdleCallback ? requestIdleCallback(next, { timeout: 1500 }) : setTimeout(next, 60);
+  }
   function band(ctx, dest) {
-    const sr = kitRate = ctx.sampleRate, kit = { ...make(sr), sr };
-    const buffers = SOUNDS.map((sound, i) => {
-      const a = sound(kit), top = a.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
-      const b = ctx.createBuffer(1, a.length, sr);
-      b.getChannelData(0).set(a.map(x => x / top * LEVEL[i]));
+    const sr = ctx.sampleRate;
+    const buffers = SOUNDS.map((_, i) => {
+      const a = sample(i), b = ctx.createBuffer(1, a.length, kitRate);
+      b.getChannelData(0).set(a);
       return b;
     });
 
@@ -248,5 +262,5 @@ window.GadBand = (function () {
   // Swung time and accent of a step.
   const at = s => (s % 2 ? LATE : 0);
   const accent = (i, s) => (i !== 9 ? (s % 2 ? 0.88 : 1) : s % 4 === 0 ? 1 : s % 2 ? 0.55 : 0.8);
-  return { band, loop, STEPS: 64, STEP, at, accent };
+  return { band, warm, loop, STEPS: 64, STEP, at, accent };
 })();

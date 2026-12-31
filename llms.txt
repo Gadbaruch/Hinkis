@@ -1,16 +1,65 @@
-# gadbaruch.com
+# Gad Baruch Hinkis
 
-> The website of Gad Baruch Hinkis, who makes music and the tools to make it with. TEN is one piece of a larger body of work: music, apps and instruments, live shows, installations, games and ideas.
+> Gad Baruch Hinkis is a music producer, app and instrument maker and live performer. A producer since 2000, co-founder of PatchWorld and Polyjam, head of Jambl, and the maker of the music tools at FUMU.
 
-Only TEN is described in detail here for now. The rest of the site is being rebuilt and will be added when it is ready. Until then, start at https://gadbaruch.com/.
+The name in Hebrew: גד ברוך חינקיס. This is the official website. Everything below in one file, with the articles in full: https://gadbaruch.com/llms-full.txt
 
-## TEN
+## Book or hire
 
-TEN is a free music studio you play on your computer keyboard, in the browser: nine channels, a looper that keeps what you just played, and a full synthesizer on every channel. No account and nothing to install. It runs at https://gadbaruch.com/ten/.
+- [Music production](https://gadbaruch.com/producer/?lang=en): Beats, songwriting, coaching for rappers and mixing, from the idea to the final mix. Gad: producer.
+- [DJ Patchy](https://gadbaruch.com/live/#patchy): DJ sets that follow the crowd, and live XR shows played in a headset on instruments that only exist in PatchWorld. Gad: performer.
+- [Dirty Honkers](https://gadbaruch.com/music/dirty-honkers/): Electro-swing band formed in Berlin in 2010: swing, rap and heavy electronics, with horns. Gad: founder, producer and vocalist.
+- [Voice of Gad](https://gadbaruch.com/music/voice-of-gad/): Solo live looping show: beatbox, loops and characters, made on the spot from one voice. Gad: performer.
+- [Workshops](https://gadbaruch.com/live/#workshops): Sessions on music and technology for schools, festivals, cultural institutions and studios. Gad: teacher.
+- [Polyjam](https://gadbaruch.com/polyjam/): Interactive music installations where strangers become an orchestra, with no need to know how to play. Gad: co-founder.
 
-An AI agent can make music for a person in TEN without a browser: a whole set, notes and sounds, fits in a link. Read "TEN for agents" first.
+## Listen
 
-- [TEN, index for AI](https://gadbaruch.com/ten/llms.txt): everything there is to read about TEN
-- [TEN for agents](https://gadbaruch.com/ten/about/agents.md): how to write a set and hand it over as a link
-- [The manual](https://gadbaruch.com/ten/about/manual.md): what TEN is, why it exists, how to play it, every feature with its keys
-- [The about page](https://gadbaruch.com/ten/about/): the manual as a web page
+- [Records](https://gadbaruch.com/music/): Albums Gad produced or took part in, from 2004 to 2024, with a clip of each. Gad: producer, rapper, singer.
+
+## Make music with
+
+- [Jambl](https://gadbaruch.com/apps/#jambl): Make beats and jam with loops on your phone, record your own sounds and share the result. For anyone, whether or not they have made music before. Gad: runs the company and leads the product. Runs on: iOS, Android. Free, with paid extras.
+- [PatchWorld](https://gadbaruch.com/apps/#patchworld): Build worlds, make music and perform live in VR, together. Patch synths, effects and sequencers with your hands and connect them to real gear. Gad: co-founder, led the product. Runs on: Meta Quest. Free trial.
+- [FUMU](https://gadbaruch.com/fumu/): Gad's own label for playful, intuitive music tools, for beginners and pros. It makes the seven tools that follow. Gad: founder.
+- [Infinite Crate](https://gadbaruch.com/fumu/infinite-crate/): Describe a sound and get a new sample in about ten seconds, made on your own Mac. Gad: maker. Runs on: macOS 13 or later, Apple Silicon. Free, beta.
+- [TEN](https://gadbaruch.com/ten/): A music studio you play on your computer keyboard: nine channels, a looper that keeps what you just played, and a full synthesizer on every channel. Gad: maker. Runs on: Web browser. Free.
+- [ChopTube](https://choptube.gadbaruch.com/): Chop YouTube videos into a beat and play them live. Gad: maker. Runs on: Web browser. Free.
+- [WaveRider](https://3586583270490.gumroad.com/l/WaveRider): A synth that turns any sample into leads, basses and shifting pads. Gad: maker. Runs on: macOS (AU and VST3). From €10.
+- [ChordMaster](https://3586583270490.gumroad.com/l/ChordMaster): Every key plays a whole chord, and neighbouring keys sound good together. Gad: maker. Runs on: Ableton Live with Max for Live. Free.
+- [SuperScaler](https://3586583270490.gumroad.com/l/SuperScaler): Change one chord and every track follows: play the harmony on one track, and bass and melody move to fit it live. Gad: maker. Runs on: Ableton Live with Max for Live. Free.
+- [LiveQuantizer](https://3586583270490.gumroad.com/l/LiveQuantizer): Tightens your timing while you play: it catches the notes that land late and leaves the ones you meant. Gad: maker. Runs on: Ableton Live with Max for Live. Free.
+- [Fullspectra](https://fullspectra.org/): A guide to more than 2,800 music tools, sorted by how they sound, with demos and prices. Every tool links to its maker, and nobody pays to be picked. Gad: maker. Free.
+
+To make music for someone in TEN, start with [TEN for agents](https://gadbaruch.com/ten/about/agents.md).
+
+## Play
+
+- [Odd Day](https://gadbaruch.com/odd-day/): Daily puzzle. Sixteen badly drawn things, four hidden groups. A new one every day. Gad: maker. Free.
+- [Hero Glyph](https://gadbaruch.com/hero-glyph/): Puzzle platformer with no words, only signs. You are carved into an Egyptian wall and climb from prisoner to god. Gad: maker. Free.
+- [Adam Stone and the Clay Name](https://gadbaruch.com/games/adam-stone/): Point-and-click adventure. London and Prague, November 1989: a quiet restorer, a dead father, and a door that isn't there. Gad: maker. Free, beta.
+- [Cyber Ball](https://gadbaruch.com/games/cyber-ball/): Music game where everything you hear is what you play. Needs a keyboard. Gad: maker. Free.
+- [Princess Dress Studio](https://gadbaruch.github.io/princess-dress-studio/): Dress-up for kids, no reading needed. Twelve cloth-doll princesses. Gad: maker. Free.
+
+## Read
+
+- [The Listening Problem](https://gadbaruch.com/ideas/the-listening-problem/): For almost all of human history, music was something you did, not something you consumed. Recorded sound changed that — and XR may be the first practical path back.
+- [The Five Eras of Music](https://gadbaruch.com/ideas/the-five-eras-of-music/): Musical history is a series of eras defined by the deep exploration of one primary element: rhythm, melody, harmony, timbre. We are now at the threshold of a fifth: interaction.
+- [The Embodied Studio](https://gadbaruch.com/ideas/the-embodied-studio/): Producers are moving back to hardware because physicality changes the creative process. VR preserves everything that makes hardware valuable — and removes the constraints that make it impractical.
+- [The Generative Ethic](https://gadbaruch.com/ideas/the-generative-ethic/): What is goodness, structurally? A framework that begins with two forces — connection and separation — and follows the consequences all the way up to ethics, politics, and AI.
+- [AI Alignment](https://gadbaruch.com/ideas/ai-alignment/): AI alignment as a structural problem: how to install, through deliberate design, what biological consciousness built through suffering and selection across billions of years.
+- [Political Significance](https://gadbaruch.com/ideas/political-significance/): What makes political arrangements legitimate? A structural argument for designing institutions that keep producing better answers — instead of locking in a final one.
+- [Social Media and the Sensation of Connection](https://gadbaruch.com/ideas/social-media-sensation-of-connection/): The problem with social media isn't the content. It's the architecture — a system that delivers the sensation of connection at scale while quietly eroding the capacity to generate it.
+- [Extended Metaphysics](https://gadbaruch.com/ideas/extended-metaphysics/): If reality emerges from connection and separation, what does that imply about origins, consciousness, and the world's religious traditions? The speculative layer of the framework.
+
+## About and contact
+
+- [About Gad](https://gadbaruch.com/about/)
+- [Write to Gad](https://gadbaruch.com/#contact): shows, workshops, records, apps, press
+- https://www.wikidata.org/wiki/Q135648667
+- https://he.wikipedia.org/wiki/%D7%92%D7%93_%D7%91%D7%A8%D7%95%D7%9A_%D7%97%D7%99%D7%A0%D7%A7%D7%99%D7%A1
+- https://www.linkedin.com/in/gadhinkis/
+- https://www.instagram.com/gad_baruch_hinkis/
+- https://www.tiktok.com/@voiceofgad
+- https://voiceofgad.substack.com/
+- https://www.facebook.com/gadbaruch

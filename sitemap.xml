@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TEN only for now. The rest of the site joins when it is rebuilt. -->
+<!-- Written by _build/build.py -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gadbaruch.com/</loc></url>
+  <url><loc>https://gadbaruch.com/apps/</loc></url>
+  <url><loc>https://gadbaruch.com/live/</loc></url>
+  <url><loc>https://gadbaruch.com/music/</loc></url>
+  <url><loc>https://gadbaruch.com/games/</loc></url>
+  <url><loc>https://gadbaruch.com/about/</loc></url>
+  <url><loc>https://gadbaruch.com/music/dirty-honkers/</loc></url>
+  <url><loc>https://gadbaruch.com/music/voice-of-gad/</loc></url>
+  <url><loc>https://gadbaruch.com/polyjam/</loc></url>
+  <url><loc>https://gadbaruch.com/fumu/</loc></url>
+  <url><loc>https://gadbaruch.com/fumu/infinite-crate/</loc></url>
   <url><loc>https://gadbaruch.com/ten/</loc></url>
   <url><loc>https://gadbaruch.com/ten/about/</loc></url>
+  <url><loc>https://gadbaruch.com/odd-day/</loc></url>
+  <url><loc>https://gadbaruch.com/hero-glyph/</loc></url>
+  <url><loc>https://gadbaruch.com/games/adam-stone/</loc></url>
+  <url><loc>https://gadbaruch.com/games/cyber-ball/</loc></url>
+  <url><loc>https://gadbaruch.com/ideas/the-listening-problem/</loc></url>
+  <url><loc>https://gadbaruch.com/ideas/the-five-eras-of-music/</loc></url>
+  <url><loc>https://gadbaruch.com/ideas/the-embodied-studio/</loc></url>
+  <url><loc>https://gadbaruch.com/ideas/the-generative-ethic/</loc></url>
+  <url><loc>https://gadbaruch.com/ideas/ai-alignment/</loc></url>
+  <url><loc>https://gadbaruch.com/ideas/political-significance/</loc></url>
+  <url><loc>https://gadbaruch.com/ideas/social-media-sensation-of-connection/</loc></url>
+  <url><loc>https://gadbaruch.com/ideas/extended-metaphysics/</loc></url>
 </urlset>
