@@ -172,11 +172,15 @@
 /* ── About, and the articles that sit on other pages ─────── */
 .page-about { --top: var(--purple); }
 .page-about .page-top, .page-about .book { color: #fff; }
+.page-about .page-say { align-self: center; }
+.page-about .page-say h1 { font: 700 clamp(2.8rem, 5vw, 5.6rem)/1.05 var(--font-body); letter-spacing: -.02em; text-transform: none; margin: 0; }
 .row-text a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .row-text a:hover { text-decoration-thickness: 4px; }
-/* The shirt is cut on the right in the photo, so it sits on the page edge. */
-.me { display: block; align-self: end; justify-self: end; width: auto; max-width: none; height: calc(100% - clamp(16px, 1.6vw, 30px)); min-height: 0; }
+.me { display: block; align-self: center; justify-self: center; width: auto; max-width: calc(100% - 2 * clamp(12px, 1.6vw, 30px)); height: calc(100% - clamp(48px, 5vw, 90px)); min-height: 0; object-fit: cover; border: clamp(8px, .8vw, 14px) solid #fff; transform: rotate(2.5deg); }
 .row-start { align-items: start; }
+.row-start h2 { font: 700 clamp(1.9rem, 3vw, 3.4rem)/1.1 var(--font-body); letter-spacing: -.02em; text-transform: none; }
+.row-start .row-text:first-child { margin-top: 0; }
+.keep { white-space: nowrap; }
 .row-start > * > .row-what:first-child, .row-read .row-what { margin-top: 0; }
 .shop h3 a:hover, .row-read h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .row-read .row-main { align-items: center; }
@@ -190,7 +194,7 @@
   .page-say { padding: 1.4rem var(--pad) 0; }
   .type { flex: none; height: clamp(150px, 42vw, 330px); }
   .pile, .page-apps .pile { height: 66vw; margin: 4vw var(--pad) 0; }
-  .me { width: 78vw; height: auto; margin-top: 4vw; }
+  .me { width: calc(100% - 2 * var(--pad)); max-width: none; height: auto; margin: 7vw 0 9vw; }
   .page-live .pile, .page-games .pile { height: 72vw; }
   .page-music .pile { height: 72vw; margin-top: 8vw; }
   .row-pic { order: -1; }
