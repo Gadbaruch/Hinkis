@@ -22,6 +22,7 @@
   --aqua:        #00CCEE;
   --aqua-dim:    rgba(0,204,238,0.10);
   --magenta:     #EE1888;
+  --green:       #35D461;
   --music:       #DB0F78; /* a deeper magenta, so white text on it is easy to read */
   --magenta-dim: rgba(238,24,136,0.10);
   --purple:      #A020EE;
@@ -259,7 +260,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .nav-apps  { --tab: var(--yellow); }
 .nav-live  { --tab: var(--aqua); }
 .nav-music { --tab: var(--music); --tab-ink: #fff; }
-.nav-games { --tab: #AAB8EA; }
+.nav-games { --tab: var(--green); }
 .nav-ideas { --tab: #FF7A1A; }
 .nav-about { --tab: var(--purple); --tab-ink: #fff; }
 .nav-link:hover { color: var(--tab-ink, var(--ink)); background: var(--tab, var(--yellow)); }

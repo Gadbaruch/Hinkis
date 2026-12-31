@@ -1,51 +1,35 @@
-// Gad's Games: point at a window and it opens onto a silent clip of the game.
-// On a phone the window you've scrolled to opens. The door picks a game for you.
+// Games: point at a picture and it plays a silent clip of the game.
+// On a phone the picture you have scrolled to plays.
 (function () {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const games = [...document.querySelectorAll('.game')];
-  let open = null;
-  function show(g) {
-    if (open === g) return;
-    if (open) { open.classList.remove('is-open', 'is-live'); open.querySelector('video').pause(); }
-    open = g;
-    if (!g) return;
-    g.classList.add('is-open');
-    if (calm) return;
-    const v = g.querySelector('video');
+  let live = null;
+  function show(pic) {
+    if (live === pic) return;
+    if (live) { live.classList.remove('is-live'); live.querySelector('video').pause(); }
+    live = pic;
+    if (!pic || calm) return;
+    const v = pic.querySelector('video');
     v.currentTime = 0;
-    v.play().then(() => { if (open === g) g.classList.add('is-live'); else v.pause(); }).catch(() => {});
+    v.play().then(() => { if (live === pic) pic.classList.add('is-live'); else v.pause(); }).catch(() => {});
   }
-  const shut = g => { if (open === g) show(null); };
-  games.forEach(g => {
-    g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(g); });
-    g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') shut(g); });
-    g.addEventListener('focus', () => show(g));
-    g.addEventListener('blur', () => shut(g));
+  const hide = pic => { if (live === pic) show(null); };
+  const pics = document.querySelectorAll('.game-pic');
+  pics.forEach(p => {
+    p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(p); });
+    p.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(p); });
   });
   if (matchMedia('(hover: none)').matches) {
-    const seen = new IntersectionObserver(es => es.forEach(e => {
-      const g = e.target.closest('.game');
-      e.isIntersecting ? show(g) : shut(g);
-    }), { rootMargin: '-25% 0px -25% 0px', threshold: 0.6 });
-    games.forEach(g => seen.observe(g.querySelector('.window')));
+    const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? show(e.target) : hide(e.target)), { rootMargin: '-15% 0px -15% 0px', threshold: .8 });
+    pics.forEach(p => seen.observe(p));
   }
 
   // Counts which games get opened. Away from gadbaruch.com nothing is sent:
   // window.gameStats lists it instead.
   // The page is about to be left, so the count can't wait in PostHog's queue.
   const log = window.gameStats = [];
-  function count(game, how) {
-    const e = ['game_opened', { game, how }];
+  document.querySelectorAll('[data-game]').forEach(a => a.addEventListener('click', () => {
+    const e = ['game_opened', { game: a.dataset.game, how: a.classList.contains('btn') ? 'button' : 'picture' }];
     log.push(e);
     if (location.hostname === 'gadbaruch.com') try { window.posthog.capture(...e, { send_instantly: true, transport: 'sendBeacon' }); } catch {}
-  }
-  games.forEach(g => g.addEventListener('click', () => count(g.dataset.game, 'window')));
-
-  const keys = matchMedia('(hover: hover)').matches;
-  document.querySelectorAll('[data-door]').forEach(b => b.addEventListener('click', () => {
-    const pool = games.filter(g => keys || g.dataset.needs !== 'keyboard');
-    const g = pool[Math.floor(Math.random() * pool.length)];
-    count(g.dataset.game, 'door');
-    location.href = g.href;
   }));
 })();
