@@ -122,6 +122,9 @@
 .m-superskrunk { --x: 66%; --y: 55%; --w: 31%; --r: 9deg; }
 .m-abagada { --x: 25%; --y: 26%; --w: 31%; --r: -4deg; }
 .m-lamp { --x: 37%; --y: 38%; --w: 36%; --r: 4deg; }
+/* The gold record */
+.pile .m-gold { --x: -5%; --y: 57%; --w: 29%; --r: -9deg; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; text-decoration: none; color: var(--ink); white-space: nowrap; font-size: clamp(.75rem, 3cqw, 1.4rem); line-height: 1.15; z-index: 1; background: repeating-radial-gradient(circle,rgba(90,55,0,.16) 0 1px,transparent 1px 5px),conic-gradient(from 20deg,#f7d560,#d9a21b,#ffe99a,#dca51f,#f7d560,#c98f12,#ffe99a,#d9a21b,#f7d560); }
+.m-gold b { display: block; font-size: 1.2em; line-height: 1.05; }
 .row-producer { padding-bottom: 0; }
 .row-producer .row-main > div { padding-bottom: clamp(1.6rem, 3vw, 3rem); }
 /* The picture runs off the left edge of the page, so the cut shoulder does too.
